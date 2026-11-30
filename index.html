@@ -4274,7 +4274,7 @@ body.ck-lock>header,body.ck-lock>main,body.ck-lock #mobile-nav{visibility:hidden
 .ck-bs-q{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
 .ck-bs-q button{height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:transparent;color:#d4d4e8;font-size:.78rem;font-weight:600;cursor:pointer}.ck-bs-q button:hover{background:rgba(255,255,255,.05)}
 .ck-bs-q .dn{color:#ff6b85;border-color:rgba(232,0,45,.4)}.ck-bs-q .dn:hover{background:rgba(232,0,45,.1)}
-@media (max-width:760px){.ckx-ix.ck-colbar{grid-template-columns:1fr 1fr}.ck-bs-b{width:min(290px,calc(100vw - 32px))}}
+@media (max-width:760px){.ckx-ix.ck-colbar{grid-template-columns:1fr 1fr}.ck-bs-b{width:min(290px,calc(100vw - 32px));left:0;right:auto}}
 .ck-bulk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}.ck-bulk .dn{color:#ff8aa8;box-shadow:inset 0 0 0 1px rgba(240,72,122,.5)}.ck-lkw{position:relative}.ck-lk{position:absolute;top:-6px;left:-6px;z-index:5;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;background:#0b0a14;box-shadow:0 0 0 2px #ffd36b}
 .tw-live{position:relative;margin:14px 0 18px;padding:14px;border-radius:24px;isolation:isolate;overflow:hidden;background:radial-gradient(80% 120% at 0 0,rgba(145,70,255,.32),transparent 60%),radial-gradient(70% 120% at 100% 100%,rgba(240,72,122,.22),transparent 60%),linear-gradient(170deg,#15122b,#0b0a14 72%);box-shadow:inset 0 0 0 1px rgba(145,70,255,.45),0 30px 70px -40px #9146ff}
 .tw-live::before{content:'';position:absolute;inset:-2px;z-index:-1;border-radius:inherit;padding:2px;background:conic-gradient(from var(--twa,0deg),#9146ff,#f0487a,#6f74e8,#9146ff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:twSpin 6s linear infinite;opacity:.9}
@@ -37767,7 +37767,7 @@ async function _ckPackGuard() { document.querySelectorAll('#toast-stack .toast')
   try { const sd = await dbGet('settings', 'ckSpecials'); if (JSON.stringify((sd && sd.value && sd.value.list) || []) !== window._ckSpSig) window._ckPoolC = null; } catch (e) {} return true; }
 // New-version check. APP_BUILD is stamped on every commit (git pre-commit hook). Any device running a newer build records it in
 // settings/appBuild; a device whose own build is older than that number knows it's out of date. Only a real newer build can trigger it.
-const APP_BUILD = 1795794025;
+const APP_BUILD = 1796036831;
 window._appUpd = window._appUpd || { pending: false };
 async function _appVerCheck() { try { const d = await dbGet('settings', 'appBuild'), live = +((d && d.value) || 0);
     if (APP_BUILD > live) { await dbSet('settings', 'appBuild', { value: APP_BUILD }); return; }
