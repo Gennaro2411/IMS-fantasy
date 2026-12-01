@@ -37802,7 +37802,7 @@ async function _ckPackGuard() { document.querySelectorAll('#toast-stack .toast')
   try { const sd = await dbGet('settings', 'ckSpecials'); if (JSON.stringify((sd && sd.value && sd.value.list) || []) !== window._ckSpSig) window._ckPoolC = null; } catch (e) {} return true; }
 // New-version check. APP_BUILD is stamped on every commit (git pre-commit hook). Any device running a newer build records it in
 // settings/appBuild; a device whose own build is older than that number knows it's out of date. Only a real newer build can trigger it.
-const APP_BUILD = 1796144927;
+const APP_BUILD = 1796145114;
 window._appUpd = window._appUpd || { pending: false };
 async function _appVerCheck() { try { const d = await dbGet('settings', 'appBuild'), live = +((d && d.value) || 0);
     if (APP_BUILD > live) { await dbSet('settings', 'appBuild', { value: APP_BUILD }); return; }
@@ -39428,7 +39428,7 @@ async function renderGFGame(el) {
   if (!window._gfLockAt || _now() - window._gfLockAt > 120e3) { const lk = await dbGet('settings', 'gamesLock').catch(() => null); window._gamesLock = (lk && lk.value) || {}; window._gfLockAt = _now(); }
   const pool = await _gfPool(), mode = _gfGetMode(), locked = !!(window._gamesLock || {}).gf && !adminLoggedIn && !_gamesAccess(); window._gfLocked = locked;
   if (mode === 'duel') { const topD = `<div class="wd-top"><button class="wd-back" onclick="openGame('hub')" title="Back to Games">←</button><div class="wd-brand"><img src="icons/icon-192.png?v=3" alt="IMS"><span>PADDOCK <em>GOLF</em></span></div><div class="wd-meta">${typeof _ptSndBtn === 'function' ? _ptSndBtn() : ''}</div></div>${[['daily', '📅', 'DAILY'], ['inf', '∞', 'PRACTICE'], ['duel', '⚔️', 'DUEL']].map(([m, i, l]) => `<button class="${mode === m ? 'on' : ''}" onclick="setGFMode('${m}')"><span>${i}</span>${l}</button>`).join('').replace(/^/, '<div class="wd-modes">') + '</div>'}`;
-    el.innerHTML = `<div class="wd-wrap">${locked ? topD + '<div class="wd-panel" style="text-align:center">Golf duels open when Paddock Golf is unlocked.</div>' : await _gdgBody(pool, topD)}<div class="wd-info"><h3>Golf duel</h3><p><b>Same 3 holes, head to head.</b> On each hole you both pick a driver at the same time, blind, with ${GDG_TURN / 1000} seconds on the clock. Then both shots are revealed. Every place off the target rank is 1 stroke. Run out of time and it's +${GDG_MISS}. <b>Lowest total wins</b> — level on strokes, most holes in one wins. Win duels for IM$.</p></div></div>`; return; }
+    el.innerHTML = `<div class="wd-wrap">${locked ? topD + '<div class="wd-panel" style="text-align:center">Golf duels open when Paddock Golf is unlocked.</div>' : await _gdgBody(pool, topD)}<div class="wd-info"><h3>Golf duel</h3><p><b>Same 3 holes, head to head.</b> On each hole you both pick a driver at the same time, blind, with ${GDG_TURN / 1000} seconds on the clock. Then both shots are revealed for ${GDG_GAP / 1000} seconds — if you both press <b>Next hole</b>, you move on straight away. Every place off the target rank is 1 stroke. Run out of time and it's +${GDG_MISS}. <b>Lowest total wins</b> — level on strokes, most holes in one wins. Win duels for IM$.</p></div></div>`; return; }
   const st = _gfState(mode, pool), D = (id) => pool.find(p => p.id === id) || { id, name: '?' };
   const tabs = `<div class="wd-modes">${[['daily', '📅', 'DAILY'], ['inf', '∞', 'PRACTICE'], ['duel', '⚔️', 'DUEL']].map(([m, i, l]) => `<button class="${mode === m ? 'on' : ''}" onclick="setGFMode('${m}')"><span>${i}</span>${l}</button>`).join('')}</div>`;
   const tot = st ? _gfTotal(st) : 0, cur = st && !st.done ? st.picks.length : -1;
@@ -39459,7 +39459,7 @@ async function renderGFGame(el) {
 // ===== PADDOCK GOLF DUEL =====
 // Same 3 holes for both players. Each hole: both pick a driver at the same time (blind), then both shots are shown.
 // hostAns / guestAns: one driver id per hole ('' = ran out of time).
-const GDG_TURN = 40e3, GDG_GRACE = 12e3, GDG_MISS = 30;
+const GDG_TURN = 40e3, GDG_GRACE = 12e3, GDG_MISS = 30, GDG_GAP = 15e3; // GAP: time to look at both shots before the next hole (both can skip)
 const _gdgKey = () => { try { return JSON.parse(localStorage.getItem('imsGFDuel') || 'null'); } catch (e) { return null; } };
 const _gdgSet = (v) => { try { v ? localStorage.setItem('imsGFDuel', JSON.stringify(v)) : localStorage.removeItem('imsGFDuel'); } catch (e) {} };
 const _gdgHole = (l) => { const h = l.hostAns || [], g = l.guestAns || [], n = (l.holes || []).length; for (let r = 0; r < n; r++) if (h.length <= r || g.length <= r) return { r, host: h.length > r, guest: g.length > r }; return null; };
@@ -39492,11 +39492,15 @@ window.gdgSuggest = function(v) { const box = document.getElementById('gdg-sugg'
   const pool = (window._gfPoolC && window._gfPoolC.list) || [], c = r.cat;
   box.innerHTML = pool.filter(p => searchFold(_ppNm(p.name)).includes(k) || searchFold(p.name).includes(k)).sort((a, b) => (searchFold(_ppNm(a.name)).startsWith(k) ? 0 : 1) - (searchFold(_ppNm(b.name)).startsWith(k) ? 0 : 1) || (b.st || 0) - (a.st || 0)).slice(0, 7)
     .map(p => c && !c.f(p) ? `<button disabled>${_wdAv(p, 28)}<b>${esc(_ppNm(p.name))}</b><small style="color:#f87171">doesn't fit</small></button>` : `<button onclick="gdgPick('${esc(p.id)}')">${_wdAv(p, 28)}<b>${esc(_ppNm(p.name))}</b><small>${esc(p.team || '')}</small></button>`).join('') || '<div class="gf-none">No driver found</div>'; };
+// Both press "Next hole" → the gap ends early.
+window.gdgGo = async function() { const r = window._gdgRef; if (!r || window._gdgBusy) return; window._gdgBusy = true;
+  try { dbInvalidate('wordleDuels'); const l = await dbGet('wordleDuels', r.code).catch(() => null); if (!l || l.done) return; const t = _gdgHole(l); if (!t || (l.turnAt || 0) <= _now()) return;
+    const opp = r.role === 'host' ? 'guest' : 'host', upd = { [r.role + 'Go']: t.r }; if (l[opp + 'Go'] === t.r) upd.turnAt = _now(); await dbSet('wordleDuels', r.code, upd); } finally { window._gdgBusy = false; renderGames(); } };
 window.gdgPickFirst = function() { const b = document.querySelector('#gdg-sugg button:not([disabled])'); if (b) b.click(); };
 window.gdgPick = async function(id) { const r = window._gdgRef; if (!r || !r.myTurn || window._gdgBusy) return; window._gdgBusy = true;
   try { dbInvalidate('wordleDuels'); const l = await dbGet('wordleDuels', r.code).catch(() => null); if (!l || l.done) return; const t = _gdgHole(l); if (!t || t.r !== r.r || t[r.role]) return;
     const a = (l[r.role + 'Ans'] || []).slice(); a[t.r] = id || ''; const upd = { [r.role + 'Ans']: a }, nl = Object.assign({}, l, upd), t2 = _gdgHole(nl);
-    if (!t2) upd.done = true; else if (t2.r !== t.r) upd.turnAt = _now() + 2500; // next hole: a moment to see both shots first
+    if (!t2) upd.done = true; else if (t2.r !== t.r) upd.turnAt = _now() + GDG_GAP; // next hole: 15s to look at both shots first
     try { _ptSnd.tick && _ptSnd.tick(); } catch (e) {} await dbSet('wordleDuels', r.code, upd); } finally { window._gdgBusy = false; renderGames(); } };
 function _gdgTimer(l, role, t) { clearInterval(window._gdgCd); if (!t || l.done) return; const opp = role === 'host' ? 'guest' : 'host';
   window._gdgCd = setInterval(async () => { if (!document.getElementById('gdg-duel')) { clearInterval(window._gdgCd); return; } const left = (l.turnAt || 0) + GDG_TURN - _now(), el = document.getElementById('gdg-cd'), fl = document.getElementById('gdg-cd-fill');
@@ -39504,7 +39508,7 @@ function _gdgTimer(l, role, t) { clearInterval(window._gdgCd); if (!t || l.done)
     const sec = Math.ceil(left / 1000); if (sec !== window._gdgLastSec) { window._gdgLastSec = sec; if (!t[role] && sec > 0 && sec <= 5) try { _ptSnd.tick(sec <= 3); } catch (e) {} }
     if (!t[role] && left <= 0) { clearInterval(window._gdgCd); return gdgPick(''); }
     if (t[role] && !t[opp] && left <= -GDG_GRACE) { clearInterval(window._gdgCd); dbInvalidate('wordleDuels'); const l2 = await dbGet('wordleDuels', l.id).catch(() => null), t2 = l2 && _gdgHole(l2);
-      if (t2 && t2.r === t.r && !t2[opp] && !l2.done) { const a = (l2[opp + 'Ans'] || []).slice(); a[t.r] = ''; const upd = { [opp + 'Ans']: a }, t3 = _gdgHole(Object.assign({}, l2, upd)); if (!t3) upd.done = true; else upd.turnAt = _now() + 2500; await dbSet('wordleDuels', l.id, upd); }
+      if (t2 && t2.r === t.r && !t2[opp] && !l2.done) { const a = (l2[opp + 'Ans'] || []).slice(); a[t.r] = ''; const upd = { [opp + 'Ans']: a }, t3 = _gdgHole(Object.assign({}, l2, upd)); if (!t3) upd.done = true; else upd.turnAt = _now() + GDG_GAP; await dbSet('wordleDuels', l.id, upd); }
       renderGames(); } }, 250); }
 // The two shots on a hole, side by side (like the TV graphic).
 function _gdgPair(lob, role, r, pool, names) { const opp = role === 'host' ? 'guest' : 'host', h = lob.holes[r], c = _gfCat(pool, h.c) || { q: '', u: '' };
@@ -39536,7 +39540,7 @@ async function _gdgBody(pool, top) { const me = _wdMe(), mine = _gdgKey(); let l
     window._gdgPollBusy = true; try { dbInvalidate('wordleDuels'); dbGet._lastFailed = false; const l2 = await dbGet('wordleDuels', lob.id).catch(() => undefined); if (l2) window._duelPrefetch = { id: lob.id, at: Date.now(), d: l2 };
       if (l2 === undefined || dbGet.readFailed()) return; if (!l2) { _gdgSet(null); renderGames(); return; }
       if (l2.status === 'waiting' && role === 'host' && _now() - (l2.hostSeen || 0) > 10e3) dbSet('wordleDuels', lob.id, { hostSeen: _now() }).catch(() => {}); else if (l2.status === 'playing' && !l2.done && _now() - (l2[role + 'Seen'] || 0) > 10e3) dbSet('wordleDuels', lob.id, { [role + 'Seen']: _now() }).catch(() => {});
-      const sig = (x) => [x.status, x.round || 1, JSON.stringify(x.hostAns || []), JSON.stringify(x.guestAns || []), !!x.done, x.guestName || '', !!x.hostRematch, !!x.guestRematch, !!x.hostLeft, !!x.guestLeft, !!x.hostQuit, !!x.guestQuit].join('|');
+      const sig = (x) => [x.status, x.round || 1, JSON.stringify(x.hostAns || []), JSON.stringify(x.guestAns || []), !!x.done, x.guestName || '', !!x.hostRematch, !!x.guestRematch, !!x.hostLeft, !!x.guestLeft, !!x.hostQuit, !!x.guestQuit, x.hostGo, x.guestGo, x.turnAt].join('|');
       if (sig(l2) !== sig(lob)) await renderGames(); } finally { window._gdgPollBusy = false; } }, 1000);
   const V = `style="${_duelVars(lob, role)}"`, bigCard = (p, side, st) => `<div class="wd-fc ${side}"><div class="wd-fc-av">${_wdAv({ name: p.name, photo: p.av }, 96)}</div><b>${esc(p.name)}</b><div class="wd-fc-st">${st}</div></div>`;
   if (lob.status === 'waiting') return top + `<div id="gdg-duel" class="wd-face wait" ${V}>${bigCard(meP, 'l', '<span>Golf duel</span>')}<div class="wd-face-mid"><div class="wd-code">${esc(lob.id)}</div><small>${lob.public ? 'Public lobby' : 'Private — share this code'}</small></div>
@@ -39556,6 +39560,11 @@ async function _gdgBody(pool, top) { const me = _wdMe(), mine = _gdgKey(); let l
   const lastR = done ? lob.holes.length - 1 : cur - 1;
   if (!done && t) { const H = lob.holes[t.r], c = _gfCat(pool, H.c) || { q: '?', ic: '⛳' }, myTurn = !t[role], left = Math.max(0, (lob.turnAt || 0) + GDG_TURN - _now()), wait = (lob.turnAt || 0) > _now();
     window._gdgRef = { code: lob.id, role, r: t.r, myTurn: myTurn && !wait, cat: c }; if (wait) setTimeout(() => { if (document.getElementById('gdg-duel')) renderGames(); }, (lob.turnAt - _now()) + 50);
+    if (wait && lastR >= 0) { const gl = lob.turnAt - _now(), meGo = lob[role + 'Go'] === t.r, opGo = lob[opp + 'Go'] === t.r;
+      clearInterval(window._gdgCd); window._gdgCd = setInterval(() => { const e = document.getElementById('gdg-gap'), f = document.getElementById('gdg-gap-fill'); if (!e) { clearInterval(window._gdgCd); return; } const ms = lob.turnAt - _now(); e.textContent = Math.max(0, Math.ceil(ms / 1000)); if (f) f.style.width = Math.max(0, ms / GDG_GAP * 100) + '%'; }, 200);
+      return html + _gdgPair(lob, role, lastR, pool, names) + `<div class="gf-hole gdg-gap"><small>NEXT UP · HOLE ${t.r + 1} OF ${lob.holes.length}</small><div class="pd-cd" style="margin-top:10px"><span id="gdg-gap-fill" style="width:${Math.min(100, gl / GDG_GAP * 100)}%"></span></div>
+        <div class="pd-cdn">Next hole in <b id="gdg-gap">${Math.ceil(gl / 1000)}</b>s${opGo && !meGo ? ` · <b style="color:#4ade80">${esc(opP.name)} is ready</b>` : ''}</div>
+        <button class="pt-go" style="margin-top:12px" onclick="gdgGo()" ${meGo ? 'disabled' : ''}>${meGo ? `Waiting for ${esc(opP.name)}…` : opGo ? '▶ Next hole — they\'re ready' : '▶ Next hole'}</button></div><div style="text-align:center;margin-top:12px"><button class="pt-skip" onclick="gfDuelLeave()">🏳️ Forfeit duel</button></div></div>`; }
     html += `<div class="gf-hole"><div class="gf-flag">⛳</div><small>HOLE ${t.r + 1} OF ${lob.holes.length}</small><div class="gf-q"><b>${_gfOrd(H.rk)}</b> ${c.q}</div>
       <div class="pd-cd${left < 8e3 ? ' low' : ''}" style="margin-top:12px"><span id="gdg-cd-fill" style="width:${Math.min(100, left / GDG_TURN * 100)}%"></span></div><div class="pd-cdn"><b id="gdg-cd">${Math.min(GDG_TURN / 1000, Math.ceil(left / 1000))}</b>s · ${myTurn ? (t[opp] ? `<b style="color:#4ade80">${esc(opP.name)} has played</b> · your shot` : 'both playing · pick your driver') : `shot played · waiting for ${esc(opP.name)}…`}</div>
       ${myTurn ? `<div class="wd-search gf-search" style="margin-top:12px"><span class="wd-search-ico">🔍</span><input id="gdg-input" type="text" placeholder="${wait ? 'Get ready…' : 'Search a driver…'}" ${wait ? 'disabled' : ''} autocomplete="off" oninput="gdgSuggest(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();gdgPickFirst();}"><div id="gdg-sugg" class="gdg-sugg"></div></div>` : '<div class="pd-wait"><span class="wd-spin"></span></div>'}</div>
