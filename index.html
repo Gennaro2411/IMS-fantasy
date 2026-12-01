@@ -1753,6 +1753,39 @@
 .tr-tips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.tr-tips span{font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(124,134,255,.1);border:1px solid rgba(124,134,255,.28);color:#c7cbff}
 .tr-acts{display:flex;gap:8px;margin-top:20px}.tr-btn{flex:1;border:0;border-radius:12px;padding:12px 14px;font-weight:800;font-size:.9rem;color:#fff;cursor:pointer;background:linear-gradient(100deg,#6f74e8,#a779e6,#f0487a);box-shadow:0 6px 18px rgba(167,121,230,.3)}.tr-btn.ghost{flex:0 0 auto;background:rgba(255,255,255,.06);box-shadow:none;border:1px solid rgba(255,255,255,.1)}
 @media(max-width:600px){#tour-overlay{align-items:flex-end}#tour-box{max-width:none;border-radius:22px 22px 16px 16px}}
+.gf-arena{display:flex;flex-direction:column;gap:14px}
+.gf-card{border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(74,222,128,.10),rgba(39,244,210,.04));box-shadow:inset 0 0 0 1px rgba(74,222,128,.28)}
+.gf-row{display:grid;grid-template-columns:72px repeat(3,1fr) 70px;align-items:center;text-align:center;border-top:1px solid rgba(255,255,255,.06)}.gf-row:first-child{border-top:0}
+.gf-row>span{padding:9px 4px;font-size:.8rem;min-height:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}.gf-row>span:first-child{font:800 .62rem/1 system-ui;letter-spacing:1.4px;color:#8fd9b0;text-align:left;align-items:flex-start;padding-left:12px}
+.gf-row>span.on{background:rgba(74,222,128,.16);box-shadow:inset 0 0 0 1px rgba(74,222,128,.45)}
+.gf-hd>span{font:900 .95rem/1 'Barlow Condensed',sans-serif;letter-spacing:1px;color:#e6fff0}
+.gf-row b{font:italic 900 1.15rem/1 'Barlow Condensed',sans-serif}.gf-row small{font-size:.6rem;color:#9fb8aa;text-transform:uppercase;letter-spacing:.8px;margin-top:2px}.gf-row i{color:#5d7a6a;font-style:normal;font-weight:800}
+.gf-tot{font:italic 900 1.4rem/1 'Barlow Condensed',sans-serif!important;color:#fff}
+.gf-t{display:inline-block;font:italic 900 .95rem/1 'Barlow Condensed',sans-serif;padding:4px 9px;border-radius:8px;letter-spacing:.5px}.gf-t.ace{background:linear-gradient(135deg,#ffd84a,#ffb020);color:#2a1d00;box-shadow:0 0 14px rgba(255,200,40,.5)}.gf-t.g{background:#1f9d55;color:#fff}.gf-t.a{background:#d98a14;color:#fff}.gf-t.r{background:#d9344f;color:#fff}
+.gf-hole{position:relative;padding:20px 18px 18px;border-radius:20px;text-align:center;background:radial-gradient(120% 90% at 50% 0%,rgba(74,222,128,.22),rgba(12,11,21,.2) 60%),#0f1714;box-shadow:inset 0 0 0 1px rgba(74,222,128,.3);overflow:visible}
+.gf-flag{font-size:1.9rem;line-height:1;margin-bottom:6px;animation:gfFlag 2.4s ease-in-out infinite;transform-origin:30% 100%}@keyframes gfFlag{50%{transform:rotate(-6deg)}}
+.gf-hole>small{font:800 .62rem/1 system-ui;letter-spacing:2px;color:#8fd9b0}
+.gf-q{margin-top:8px;font:italic 900 clamp(1.5rem,5.5vw,2.1rem)/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fff}.gf-q b{color:#4ade80;font-size:1.25em}
+.gf-sub{margin:8px auto 14px;font-size:.8rem;color:#b9c9c0;max-width:40ch}
+.gf-search{text-align:left}#gf-sugg{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;border-radius:14px;overflow:hidden;background:#15141f;box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.1)}#gf-sugg:empty{display:none}
+#gf-sugg button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border:0;border-top:1px solid rgba(255,255,255,.05);background:none;color:#fff;cursor:pointer;text-align:left;font-family:inherit}#gf-sugg button:hover{background:rgba(74,222,128,.12)}#gf-sugg b{font-size:.88rem}#gf-sugg small{margin-left:auto;font-size:.72rem;color:var(--muted)}.gf-none{padding:12px;color:var(--muted);font-size:.84rem}
+.gf-shots{display:flex;flex-direction:column;gap:8px}
+.gf-shot{border-radius:16px;padding:10px 12px;background:#12111b;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);border-left:4px solid #555}.gf-shot.ace{border-left-color:#ffc83a;box-shadow:inset 0 0 0 1px rgba(255,200,58,.4),0 0 24px -8px rgba(255,200,58,.6)}.gf-shot.g{border-left-color:#22c55e}.gf-shot.a{border-left-color:#f59e0b}.gf-shot.r{border-left-color:#ef4444}
+.gf-shot.pop{animation:gfPop .45s cubic-bezier(.2,1.4,.4,1)}@keyframes gfPop{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.gf-sh-h{font:800 .6rem/1 system-ui;letter-spacing:1.3px;color:#8a8aa8;text-transform:uppercase;margin-bottom:8px}
+.gf-sh-b{display:flex;align-items:center;gap:10px}.gf-sh-n{display:flex;flex-direction:column;min-width:0}.gf-sh-n b{font:italic 900 1.15rem/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gf-sh-n small{font-size:.74rem;color:#a9a9c4;margin-top:2px}
+.gf-sh-s{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}.gf-sh-s small{font-size:.66rem;color:var(--muted)}
+.gf-fin{text-align:center;padding:18px;border-radius:20px;background:radial-gradient(100% 120% at 50% 0%,rgba(74,222,128,.25),transparent 70%),#0f1714;box-shadow:inset 0 0 0 1px rgba(74,222,128,.35)}.gf-fin small{font:800 .62rem/1 system-ui;letter-spacing:2px;color:#8fd9b0}.gf-fin b{display:block;font:italic 900 3.4rem/1 'Barlow Condensed',sans-serif;margin:6px 0 2px;background:linear-gradient(90deg,#4ade80,#27f4d2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}.gf-fin span{font-size:.85rem;color:#c3d6cc}
+@media(max-width:600px){.gf-row{grid-template-columns:54px repeat(3,1fr) 66px}.gf-hd>span:last-child{font-size:.72rem}.gf-tot{font-size:1.2rem!important}.gf-row>span:first-child{padding-left:8px;font-size:.55rem}}
+.gf-simt{width:100%;border-collapse:collapse;font-size:.8rem}.gf-simt th{font:800 .6rem/1 system-ui;letter-spacing:1px;text-transform:uppercase;color:#8a8aa8;padding:6px;text-align:center}.gf-simt td{padding:8px 6px;border-top:1px solid rgba(255,255,255,.07);text-align:center}.gf-simt td:first-child{text-align:left}.gf-simt small{display:block;font-size:.65rem;color:var(--muted)}.gf-simk{display:flex;gap:6px;flex-wrap:wrap}.gf-simk span{padding:6px 10px;border-radius:10px;background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.25);font-size:.75rem;display:flex;gap:6px}
+.gdg{display:flex;flex-direction:column;gap:14px}.gdg-pr>span:first-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gdg-pr.me>span:first-child{color:var(--cl,#4ade80)}.gdg-pr.op>span:first-child{color:var(--cr,#ff5c8a)}.gdg-pr.win{background:rgba(255,215,74,.08)}
+.gdg-pair{border-radius:18px;padding:12px;background:linear-gradient(180deg,rgba(74,222,128,.12),rgba(12,11,21,.4));box-shadow:inset 0 0 0 1px rgba(74,222,128,.25)}.gdg-ph{font:800 .62rem/1.3 system-ui;letter-spacing:1.2px;text-transform:uppercase;color:#a7d9bb;text-align:center;margin-bottom:10px}.gdg-ph b{color:#fff}.gdg-ph small{display:block;color:#7a9a88;letter-spacing:.8px;margin-top:3px}
+.gdg-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gdg-sh{position:relative;display:flex;flex-direction:column;align-items:center;padding:30px 8px 12px;border-radius:14px;background:#f4f4f0;color:#111;box-shadow:0 0 0 3px var(--c,#4ade80);text-align:center;min-width:0}.gdg-sh.me{--c:var(--cl,#4ade80)}.gdg-sh.op{--c:var(--cr,#ff5c8a)}
+.gdg-who{position:absolute;top:-10px;left:8px;padding:4px 9px;border-radius:7px;background:var(--c);color:#fff;font:italic 900 .78rem/1 'Barlow Condensed',sans-serif;letter-spacing:.5px;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.gdg-rk{position:absolute;top:8px;right:8px;padding:3px 7px;border-radius:6px;background:#fff;border:2px solid #111;font:italic 900 .85rem/1 'Barlow Condensed',sans-serif}.gdg-sh .gf-t{position:absolute;top:34px;right:8px}
+.gdg-av{width:64px;height:64px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#ddd;font-size:1.6rem}.gdg-nm{margin-top:8px;padding:4px 10px;border-radius:8px;background:#fff;border:2px solid #111;font:italic 900 1rem/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gdg-sh small{margin-top:4px;font-size:.68rem;color:#555}
+#gdg-sugg{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;border-radius:14px;overflow:hidden;background:#15141f;box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.1)}#gdg-sugg:empty{display:none}#gdg-sugg button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border:0;border-top:1px solid rgba(255,255,255,.05);background:none;color:#fff;cursor:pointer;text-align:left;font-family:inherit}#gdg-sugg button:hover{background:rgba(74,222,128,.12)}#gdg-sugg button[disabled]{opacity:.45;cursor:default}#gdg-sugg small{margin-left:auto;font-size:.72rem;color:var(--muted)}
 </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/sql-wasm.js"></script>
 </head>
@@ -9556,7 +9589,7 @@ window._wlPill = async function() { const el = document.getElementById('wallet-a
       if (el) { if (v && typeof v.balance === 'number') el.textContent = _wlShort(v.balance); else setTimeout(() => window._wlPill && window._wlPill(), 0); } } } catch (e) {}
     return r; };
   w._wlWrapped = true; window.dbSet = w; try { dbSet = w; } catch (e) {} })();
-const WL_GAMES = { wd: ['🟩', 'PaddockDle'], gr: ['🔢', 'PaddockDle Grid'], hl: ['⬆️', 'Higher or Lower'], cn: ['🧩', 'Connections'], pt: ['🎯', 'Pointless'], tq: ['🧠', 'Trivia'], cp: ['🛣️', 'Career Path'], st: ['⚖️', 'Steward Simulator'], qs: ['⏱️', 'Quali Shootout'], wf: ['🏁', 'Who Finished Where?'], pp: ['🔗', 'Pit Lane Pairs'] };
+const WL_GAMES = { wd: ['🟩', 'PaddockDle'], gr: ['🔢', 'PaddockDle Grid'], hl: ['⬆️', 'Higher or Lower'], cn: ['🧩', 'Connections'], pt: ['🎯', 'Pointless'], tq: ['🧠', 'Trivia'], cp: ['🛣️', 'Career Path'], st: ['⚖️', 'Steward Simulator'], qs: ['⏱️', 'Quali Shootout'], wf: ['🏁', 'Who Finished Where?'], pp: ['🔗', 'Pit Lane Pairs'], gf: ['⛳', 'Paddock Golf'] };
 window.closeWallet = function() { document.getElementById('wallet-modal').classList.add('hidden'); };
 window.openWallet = async function() {
   const M = document.getElementById('wallet-modal'), B = document.getElementById('wallet-body'); if (!M || !B) return; M.classList.remove('hidden');
@@ -34851,7 +34884,7 @@ async function renderConnGame(el) {
 
 // ---- Render ----
 window.openGame = function(g) {
-  if (window._qsArmed && g !== 'qs' && window._qsLeave) { window._qsLeave('left'); if (window._qsArmed) { window._qsArmed.away = true; try { localStorage.setItem('qsArmed', JSON.stringify(window._qsArmed)); } catch (e) {} } } if (g !== window._games.view && _wdGuardLeave(() => openGame(g))) return; if (g !== 'cn' && typeof _cnEndDuel === 'function') _cnEndDuel(false); if (g !== 'hl' && typeof _hdLeave === 'function') _hdLeave(true); if (g !== 'pt' && typeof _pdLeave === 'function') _pdLeave(true); if (g !== 'tq' && typeof _tqdLeave === 'function') _tqdLeave(true); if (g !== 'cp' && typeof _cpdLeave === 'function') _cpdLeave(true); if (g !== 'wordle') _wdEndDuel(false); if (g !== 'grid' && typeof _gdEnd === 'function') _gdEnd(false); window._grSel = null; window._games.view = g; renderGames(); };
+  if (window._qsArmed && g !== 'qs' && window._qsLeave) { window._qsLeave('left'); if (window._qsArmed) { window._qsArmed.away = true; try { localStorage.setItem('qsArmed', JSON.stringify(window._qsArmed)); } catch (e) {} } } if (g !== window._games.view && _wdGuardLeave(() => openGame(g))) return; if (g !== 'cn' && typeof _cnEndDuel === 'function') _cnEndDuel(false); if (g !== 'hl' && typeof _hdLeave === 'function') _hdLeave(true); if (g !== 'pt' && typeof _pdLeave === 'function') _pdLeave(true); if (g !== 'tq' && typeof _tqdLeave === 'function') _tqdLeave(true); if (g !== 'cp' && typeof _cpdLeave === 'function') _cpdLeave(true); if (g !== 'wordle') _wdEndDuel(false); if (g !== 'gf' && typeof _gdgLeave === 'function') _gdgLeave(true); if (g !== 'grid' && typeof _gdEnd === 'function') _gdEnd(false); window._grSel = null; window._games.view = g; renderGames(); };
 // ---- Modes: 'daily' (one shared driver per UK day), 'inf' (random, back to back), 'duel' (1v1 race) ----
 const _wdGetMode = () => { if (window._spec && window._spec.g === 'wd') return 'duel'; try { return localStorage.getItem('imsWordleMode') || 'daily'; } catch (e) { return 'daily'; } };
 window.setWordleMode = function(m) { if (m !== _wdGetMode() && _wdGuardLeave(() => setWordleMode(m))) return; if (m !== 'duel') _wdEndDuel(false); try { localStorage.setItem('imsWordleMode', m); } catch (e) {} clearInterval(window._wdDuelPoll); renderGames(); };
@@ -34933,6 +34966,7 @@ window.renderGames = async function() {
   if (window._games.view === 'wf') { clearInterval(window._wdDuelPoll); return renderWFGame(el); }
   if (window._games.view === 'qs') { clearInterval(window._wdDuelPoll); return renderQSGame(el); }
   if (window._games.view === 'pp') { clearInterval(window._wdDuelPoll); return renderPPGame(el); }
+  if (window._games.view === 'gf') { clearInterval(window._wdDuelPoll); return renderGFGame(el); }
   if (window._games.view === 'cards') { window._games.view = 'hub'; setTimeout(() => showPage('cards'), 0); }
   if (window._games.view !== 'wordle') {
     clearInterval(window._wdDuelPoll);
@@ -34950,6 +34984,7 @@ window.renderGames = async function() {
       ['qs', '⏱️', 'Quali Shootout', 'Predict each division\'s pole time. Closest wins 10,000 IM$, spot on wins 1,000,000.', 'Win IM$', '#ffb020', '#ff5c8a'],
       ['wf', '🏁', 'Who Finished Where?', 'A real IMS race, top 5 shuffled. Put them back in order in 3 tries.', 'Daily · Practice · Duels', '#b184e8', '#6f74e8'],
       ['pp', '🔗', 'Pit Lane Pairs', '7 drivers, 7 clues: teams, teammates, stats and more. Match them all up.', 'Daily · Practice', '#27f4d2', '#7c86ff'],
+      ['gf', '⛳', 'Paddock Golf', 'Hit the target rank: "55th most IMS starts". Pick a driver, the gap is your score. Lowest round wins.', 'Daily · Practice · Duels', '#4ade80', '#27f4d2'],
     ];
     // IMS Card Packs: admin-only until switched on in Settings.
     el.innerHTML = `<div class="xs-hero hx-gb hx-rv" data-k="gmhero"><div class="xs-ghost">${G.length}</div>
@@ -35958,7 +35993,7 @@ async function renderQSGame(el) {
 }
 
 // ---- Admin: lock / unlock games ----
-const GAMES_LIST = [['wordle', '🟩', 'IMS PaddockDle'], ['grid', '🔢', 'IMS PaddockDle Grid'], ['hl', '⬆️', 'IMS Higher or Lower'], ['cn', '🧩', 'IMS Connections'], ['pt', '🎯', 'IMS Pointless'], ['tq', '🧠', 'IMS Trivia'], ['cp', '🛣️', 'IMS Career Path'], ['st', '⚖️', 'IMS Steward Simulator'], ['wf', '🏁', 'IMS Who Finished Where?'], ['qs', '⏱️', 'IMS Quali Shootout'], ['pp', '🔗', 'IMS Pit Lane Pairs']];
+const GAMES_LIST = [['wordle', '🟩', 'IMS PaddockDle'], ['grid', '🔢', 'IMS PaddockDle Grid'], ['hl', '⬆️', 'IMS Higher or Lower'], ['cn', '🧩', 'IMS Connections'], ['pt', '🎯', 'IMS Pointless'], ['tq', '🧠', 'IMS Trivia'], ['cp', '🛣️', 'IMS Career Path'], ['st', '⚖️', 'IMS Steward Simulator'], ['wf', '🏁', 'IMS Who Finished Where?'], ['qs', '⏱️', 'IMS Quali Shootout'], ['pp', '🔗', 'IMS Pit Lane Pairs'], ['gf', '⛳', 'IMS Paddock Golf']];
 window.renderAdminGames = async function() {
   const box = document.getElementById('admin-games-locks'); if (!box) return;
   const lk = await dbGet('settings', 'gamesLock').catch(() => null); const L = (lk && lk.value) || {};
@@ -36035,7 +36070,7 @@ async function _gameCoins(kind, amount) {
   try { const c = await _betLoadCoins(currentUser.userId); const now = Date.now(); const g = c.gameRewards || {};
     let give = 0;
     if (/-daily$|-hidden$/.test(kind)) amount = 75; else if (/-win$/.test(kind)) amount = 150; else if (/^duel-/.test(kind)) amount = 50; // game rewards (buffed)
-    if (/^(wd|gr|hl|cn|pt|tq|cp|st|qs|wf|pp)-(daily|win|hidden)$/.test(kind)) { const day = _wdDayKey() + (_wdSalt() ? '#' + _wdSalt() : ''); if (g[kind] === day) return 0; g[kind] = day; give = amount; if (/-daily$/.test(kind)) _gmMeterTick(c); }
+    if (/^(wd|gr|hl|cn|pt|tq|cp|st|qs|wf|pp|gf)-(daily|win|hidden)$/.test(kind)) { const day = _wdDayKey() + (_wdSalt() ? '#' + _wdSalt() : ''); if (g[kind] === day) return 0; g[kind] = day; give = amount; if (/-daily$/.test(kind)) _gmMeterTick(c); }
     else if (/^duel-/.test(kind)) { /* duel wins: +50 each, up to 500 IM$ a day per duel game (UK day) */ const day = _ckDay(), DD = g.duelDay && g.duelDay.d === day && g.duelDay.by ? g.duelDay : { d: day, by: {} }, a0 = DD.by[kind] || 0;
       give = Math.max(0, Math.min(amount, 500 - a0)); if (!give) return 0; DD.by[kind] = a0 + give; g.duelDay = DD; }
     else { const log = (g[kind] || []).filter(x => now - x.t < 864e5); const used = log.reduce((a, x) => a + x.a, 0); give = Math.max(0, Math.min(amount, 25 - used));
@@ -37767,7 +37802,7 @@ async function _ckPackGuard() { document.querySelectorAll('#toast-stack .toast')
   try { const sd = await dbGet('settings', 'ckSpecials'); if (JSON.stringify((sd && sd.value && sd.value.list) || []) !== window._ckSpSig) window._ckPoolC = null; } catch (e) {} return true; }
 // New-version check. APP_BUILD is stamped on every commit (git pre-commit hook). Any device running a newer build records it in
 // settings/appBuild; a device whose own build is older than that number knows it's out of date. Only a real newer build can trigger it.
-const APP_BUILD = 1796036831;
+const APP_BUILD = 1796144927;
 window._appUpd = window._appUpd || { pending: false };
 async function _appVerCheck() { try { const d = await dbGet('settings', 'appBuild'), live = +((d && d.value) || 0);
     if (APP_BUILD > live) { await dbSet('settings', 'appBuild', { value: APP_BUILD }); return; }
@@ -39272,6 +39307,267 @@ async function renderPPGame(el) {
   if (document.getElementById('pt-timer')) { const until = _now() + _wdMsToMidnight(); clearInterval(window._wdTick);
     const tk = () => { const t = document.getElementById('pt-timer'); if (!t) { clearInterval(window._wdTick); return; } const ms = until - _now(); if (ms <= 0) { clearInterval(window._wdTick); renderGames(); return; }
       t.textContent = [Math.floor(ms / 36e5), Math.floor(ms / 6e4) % 60, Math.floor(ms / 1e3) % 60].map(x => String(x).padStart(2, '0')).join(':'); }; tk(); window._wdTick = setInterval(tk, 1000); } }
+// ===== PADDOCK GOLF =====
+// Footy Golf for IMS. Each hole is a rank: "55th most IMS starts". Pick a driver; your strokes are how far their
+// number is from the 55th driver's number (exact = hole in one). 3 holes, each driver once. Lowest round wins.
+const GF_N = 3;
+// Hole types, Pointless-style: a group of drivers + a stat to rank them by. Rank ranges stay inside ~60% of the group
+// and the target number has to be big enough that ties don't swallow the hole.
+function _gfCats(pool) { if (window._gfCatC && window._gfCatC.pool === pool) return window._gfCatC.list;
+  // Only stats where 50+ drivers have at least 1, then any depth down to the last driver who has one.
+  const C = [], DV = ['D0', 'D1', 'D2', 'D3', 'D4'], add = (id, g, q, ic, u, f, val) => { const n = pool.filter(p => f(p) && val(p) > 0).length; if (n >= 50) C.push({ id, g, q, ic, u, f, val, min: 1, hi: n }); };
+  const all = () => true;
+  add('st', 'all', 'most IMS starts', '🏁', 'starts', all, p => p.st || 0, 15, 90);
+  add('p', 'all', 'most IMS points', '⭐', 'points', all, p => Math.round(p.p || 0), 150, 90);
+  add('pd', 'all', 'most IMS podiums', '🏆', 'podiums', all, p => p.pd || 0, 4, 45);
+  add('w', 'all', 'most IMS wins', '🥇', 'wins', all, p => p.w || 0, 3, 30);
+  add('pl', 'all', 'most IMS poles', '⏱️', 'poles', all, p => p.pl || 0, 3, 28);
+  DV.forEach(d => { add('dh' + d, 'div', `most <b>${d}</b> appearances`, '🏁', d + ' starts', all, p => (p.dh || {})[d] || 0, 8, 60);
+    add('dw' + d, 'div', `most <b>${d}</b> wins`, '🥇', d + ' wins', all, p => (p.dw || {})[d] || 0, 2, 20);
+    add('cd' + d, 'div', `most IMS points among drivers <b>currently in ${d}</b>`, '⭐', 'points', p => !p.res && p.div === d, p => Math.round(p.p || 0), 50, 25); });
+  const tms = {}; pool.forEach(p => Object.entries(p.tn || {}).forEach(([k, n]) => { tms[k] = tms[k] || (p.th || {})[k] || k; }));
+  Object.entries(tms).forEach(([k, n]) => add('t' + k, 'team', `most appearances for <b>${esc(n)}</b>`, '🏎️', 'starts for ' + n, all, p => (p.tn || {})[k] || 0, 6, 40));
+  const nats = {}; pool.forEach(p => { if (p.nat) nats[p.nat] = 1; });
+  Object.keys(nats).forEach(n => { const fl = typeof _wdFlag === 'function' ? _wdFlag(n) : '';
+    add('ns' + n, 'nat', `most IMS starts by a <b>${esc(n)}</b> ${fl} driver`, '🏁', 'starts', p => p.nat === n, p => p.st || 0, 10, 40);
+    add('np' + n, 'nat', `most IMS points by a <b>${esc(n)}</b> ${fl} driver`, '⭐', 'points', p => p.nat === n, p => Math.round(p.p || 0), 100, 40); });
+  window._gfCatC = { pool, list: C }; return C; }
+const _gfCat = (pool, id) => _gfCats(pool).find(c => c.id === id);
+const _gfTag = (c) => !c ? '' : c.g === 'all' ? c.u : c.g === 'div' ? (c.id.slice(-2) + (c.id.startsWith('dw') ? ' wins' : c.id.startsWith('cd') ? ' pts' : ' starts')) : c.g === 'team' ? 'Team' : 'Nation';
+const _gfOrd = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+const _gfGetMode = () => window._gfMode || (_gdgKey() ? 'duel' : 'daily');
+window.setGFMode = function(m) { if (m !== 'duel') _gdgLeave(true); window._gfMode = m; renderGames(); };
+const _gfLoadSt = () => { try { return JSON.parse(localStorage.getItem('imsGfDaily2') || 'null'); } catch (e) { return null; } };
+const _gfSave = (st) => { try { localStorage.setItem('imsGfDaily2', JSON.stringify(st)); } catch (e) {} };
+const _gfDayNum = () => { const p = _wdDayKey().split('/'); return Math.max(1, Math.round((Date.UTC(+p[2], +p[1] - 1, +p[0]) - Date.UTC(2026, 11, 0)) / 864e5)); }; // 1 Dec 2026 = #1
+async function _gfPool() { if (window._gfPoolC && _now() - window._gfPoolC.at < 10 * 60e3) return window._gfPoolC.list;
+  const { gridPool } = await _wdLoad(); const list = (gridPool || []).filter(p => p && p.id && p.name && (p.st || 0) > 0); window._gfPoolC = { at: _now(), list }; return list; }
+// Rank of a number in a stat (1 + how many drivers have more), and the number sitting at a given rank.
+// Rank inside the hole's group: 1 + how many in the group have more. Ties share a rank.
+const _gfRankOf = (pool, c, v) => 1 + pool.filter(p => c.f(p) && c.val(p) > v).length;
+function _gfBuild(pool, rnd) { const C = _gfCats(pool); if (C.length < GF_N) return null;
+  // One "all drivers" hole, then two from different kinds (division / team / nationality / all).
+  const by = {}; C.forEach(c => (by[c.g] = by[c.g] || []).push(c)); const kinds = Object.keys(by);
+  for (let t = 0; t < 60; t++) { const ks = ['all'].concat(kinds.filter(k => k !== 'all').map(k => [rnd(), k]).sort((a, b) => a[0] - b[0]).map(x => x[1]).slice(0, 2)); if (rnd() < .3) ks[2] = 'all';
+    const holes = [], used = new Set();
+    for (const k of ks) { const L = by[k] || []; for (let u = 0; u < 30; u++) { const c = L[Math.floor(rnd() * L.length)]; if (!c || used.has(c.id)) continue;
+        const vals = pool.filter(c.f).map(c.val).sort((a, b) => b - a), rk = 3 + Math.floor(rnd() * Math.max(1, c.hi - 2)), v = vals[rk - 1];
+        if (v == null || v < c.min || vals.filter(x => x === v).length > 4) continue; used.add(c.id); holes.push({ c: c.id, rk: _gfRankOf(pool, c, v), v }); break; } }
+    if (holes.length === GF_N) return { holes: holes.map((h, i) => [rnd(), h]).sort((a, b) => a[0] - b[0]).map(x => x[1]), picks: [] }; }
+  return null; }
+function _gfState(mode, pool) {
+  if (mode === 'inf') { if (!window._gfInf) { const P = _gfBuild(pool, Math.random); if (!P) return null; window._gfInf = Object.assign(P, { done: false }); } return window._gfInf; }
+  const key = _dailyKey(); let st = _gfLoadSt(); if (st && st.key === key && _gfOk(st, pool)) return st;
+  const P = _gfBuild(pool, _grRng(_wdHash('imsgf' + key))); if (!P) return null; st = Object.assign(P, { key, done: false }); _gfSave(st); return st; }
+const _gfCur = () => _gfGetMode() === 'inf' ? window._gfInf : _gfLoadSt();
+const _gfOk = (st, pool) => st && st.holes && st.holes.every(h => _gfCat(pool, h.c));
+// Strokes = how many places off the target rank (ties share a rank: everyone on 1 pole is joint 64th). Same number as the target = hole in one.
+const _gfStrokes = (h, v, rk) => v === h.v ? 0 : Math.abs(rk - h.rk);
+// Par: deeper targets are harder to land near, so they get more strokes. Score is strokes against par.
+const _gfPar = () => 0;
+const _gfRel = (st, i) => st.picks[i].sc - _gfPar(st.holes[i]);
+const _gfTotal = (st) => st.picks.reduce((a, x, i) => a + (x ? _gfRel(st, i) : 0), 0);
+const _gfParTot = (st) => st.holes.reduce((a, h) => a + _gfPar(h), 0);
+const _gfFmt = (n) => n === 0 ? 'E' : n > 0 ? '+' + n : '−' + Math.abs(n);
+const _gfTone = (sc) => sc === 0 ? 'ace' : sc <= 3 ? 'g' : sc <= 10 ? 'a' : 'r';
+window.gfSuggest = function(v) { const box = document.getElementById('gf-sugg'); if (!box) return; const k = searchFold(v || ''); if (!k) { box.innerHTML = ''; return; }
+  const st = _gfCur(), pool = (window._gfPoolC && window._gfPoolC.list) || [];
+  const m = pool.filter(p => (searchFold(_ppNm(p.name)).includes(k) || searchFold(p.name).includes(k))).sort((a, b) => (searchFold(_ppNm(a.name)).startsWith(k) ? 0 : 1) - (searchFold(_ppNm(b.name)).startsWith(k) ? 0 : 1) || (b.st || 0) - (a.st || 0)).slice(0, 7);
+  box.innerHTML = m.length ? m.map(p => `<button onclick="gfPick('${esc(p.id)}')">${_wdAv(p, 28)}<b>${esc(_ppNm(p.name))}</b><small>${esc(p.team || '')}</small></button>`).join('') : '<div class="gf-none">No driver found</div>'; };
+window.gfPickFirst = function() { const b = document.querySelector('#gf-sugg button'); if (b) b.click(); };
+window.gfPick = async function(id) { if (window._gfLocked) return; const st = _gfCur(); if (!st || st.done) return; const pool = (window._gfPoolC && window._gfPoolC.list) || [], d = pool.find(p => p.id === id); if (!d) return;
+  const i = st.picks.length, h = st.holes[i], c = _gfCat(pool, h.c); if (!c) return;
+  if (!c.f(d)) { const g = document.getElementById('gf-input'); if (g) g.value = ''; gfSuggest(''); return showToast(`${_ppNm(d.name)} doesn't fit this hole — pick someone who does.`, 'error'); }
+  const v = c.val(d), rk = _gfRankOf(pool, c, v), sc = _gfStrokes(h, v, rk);
+  st.picks.push({ id, v, rk, j: pool.filter(p => c.f(p) && c.val(p) === v).length, sc }); window._gfNew = i; if (st.picks.length >= GF_N) { st.done = true; st.t1 = Date.now(); }
+  if (_gfGetMode() === 'daily') _gfSave(st);
+  try { sc === 0 ? _ptSnd.pointless() : sc <= 3 ? _ptSnd.ding() : _ptSnd.wrong(); } catch (e) {}
+  if (sc === 0) setTimeout(() => { try { fireConfetti({ count: 80 }); } catch (e) {} }, 250);
+  renderGames(); if (st.done && _gfGetMode() === 'daily') { await _gfRecord(st); window._gfLb = null; renderGames(); } };
+// Admin: simulate thousands of rounds on the real driver data. A simulated player "knows" every driver's numbers
+// only roughly (each number off by a random amount up to the noise %), ranks the group with those guesses and
+// picks whoever they think sits at the target rank.
+window.gfSim = async function() { if (!adminLoggedIn) return; const pool = await _gfPool(), N = 2000, lv = [['Expert', .1], ['Decent', .25], ['Casual', .5]], out = [];
+  const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  for (const [nm, nz] of lv) { const tots = [], kind = {}; let aces = 0, holes = 0;
+    for (let r = 0; r < N; r++) { const R = _gfBuild(pool, Math.random); if (!R) continue; let t = 0;
+      for (const h of R.holes) { const c = _gfCat(pool, h.c), G = pool.filter(c.f), est = G.map(p => [p, c.val(p) * Math.exp(gauss() * nz)]).sort((a, b) => b[1] - a[1]), pick = est[Math.min(est.length - 1, h.rk - 1)][0];
+        const v = c.val(pick), sc = _gfStrokes(h, v, _gfRankOf(pool, c, v)), rel = sc - _gfPar(h); t += rel; holes++; if (!sc) aces++; (kind[c.g] = kind[c.g] || []).push(rel); }
+      tots.push(t); }
+    tots.sort((a, b) => a - b); const avg = tots.reduce((a, b) => a + b, 0) / tots.length, pc = (q) => tots[Math.floor(tots.length * q)];
+    out.push({ nm, nz, avg, med: pc(.5), p25: pc(.25), p75: pc(.75), u10: tots.filter(x => x <= 10).length / tots.length, u15: tots.filter(x => x <= 20).length / tots.length, u20: tots.filter(x => x <= 30).length / tots.length, ace: aces / holes, kind: Object.fromEntries(Object.entries(kind).map(([k, a]) => [k, a.reduce((x, y) => x + y, 0) / a.length])) }); }
+  const pct = (x) => Math.round(x * 100) + '%', kn = { all: 'All-time', div: 'Division', team: 'Team', nat: 'Nation' };
+  document.getElementById('gf-sim')?.remove(); const o = document.createElement('div'); o.id = 'gf-sim'; o.className = 'ck-ov in ctc-pk'; o.onclick = e => { if (e.target === o) o.remove(); };
+  o.innerHTML = `<div class="ctc-pkb" style="max-width:620px"><button class="ma-x" onclick="document.getElementById('gf-sim').remove()">✕</button><div class="ck-k">🧪 Paddock Golf simulation</div><div class="ck-ttl" style="font-size:1.3rem">${N.toLocaleString()} rounds per player type</div>
+    <div style="overflow:auto;margin-top:10px"><table class="gf-simt"><tr><th>Player</th><th>Average</th><th>Middle half</th><th>≤ +10</th><th>≤ +20</th><th>≤ +30</th><th>Aces</th></tr>
+    ${out.map(r => `<tr><td><b>${r.nm}</b><small>numbers ±${Math.round(r.nz * 100)}%</small></td><td><b>${r.avg > 0 ? '+' : ''}${r.avg.toFixed(1)}</b></td><td>${_gfFmt(r.p25)} to ${_gfFmt(r.p75)}</td><td>${pct(r.u10)}</td><td>${pct(r.u15)}</td><td>${pct(r.u20)}</td><td>${pct(r.ace)}</td></tr>`).join('')}</table></div>
+    <div class="ck-k" style="margin:12px 0 6px">Average strokes per hole, by kind (Decent player)</div><div class="gf-simk">${Object.entries(out[1].kind).map(([k, v]) => `<span>${kn[k] || k}<b>${v > 0 ? '+' : ''}${v.toFixed(1)}</b></span>`).join('')}</div>
+    <div class="ck-fine">A simulated player knows each driver's numbers only roughly (off by about the ± amount), ranks the group with those guesses and picks whoever they think is at the target rank. Real players are smarter about safe picks, so treat these as a rough guide. Run it again for fresh rounds.</div></div>`;
+  document.body.appendChild(o); };
+window.gfAgain = function() { window._gfInf = null; renderGames(); };
+async function _gfRecord(st) { const me = _wdMe(), id = _wdScoreId(me.uid), tot = _gfTotal(st), aces = st.picks.filter(x => x.sc === 0).length;
+  try { dbInvalidate('wordleScores'); const cur = await dbGet('wordleScores', id).catch(() => null) || {}; if (cur.gfDay === st.key) return;
+    const doc = { uid: me.uid, name: me.name, points: cur.points || 0, gfDay: st.key, gfDayPts: tot, gfDays: (cur.gfDays || 0) + 1, gfTot: (cur.gfTot || 0) + tot, gfBest: cur.gfBest != null ? Math.min(cur.gfBest, tot) : tot, gfAces: (cur.gfAces || 0) + aces };
+    await dbSet('wordleScores', id, doc); window._gfMine = Object.assign({}, cur, doc); } catch (e) {}
+  await _gameCoins('gf-daily', 10); if (tot <= 25) await _gameCoins('gf-win', 10); }
+async function _gfLeaderboardHtml() { const me = _wdMe().uid, day = _dailyKey();
+  if (!window._gfLbRows || _now() - window._gfLbRows.at > 5 * 60e3) window._gfLbRows = { at: _now(), rows: await dbGetAll('wordleScores').catch(() => []) };
+  let all = window._gfLbRows.rows.slice(); if (window._gfMine) { all = all.filter(r => !r || r.uid !== me); all.push(window._gfMine); }
+  const rows = (await _gmNoTest(all)).filter(r => r && r.uid && r.gfDay === day);
+  rows.sort((a, b) => (a.gfDayPts || 0) - (b.gfDayPts || 0) || (b.gfAces || 0) - (a.gfAces || 0));
+  const avg = (r) => r.gfDays ? (r.gfTot / r.gfDays > 0 ? '+' : '') + (r.gfTot / r.gfDays).toFixed(1) : '—', mi = rows.findIndex(r => r.uid === me);
+  const head = `<div class="ptb-row cpb-row ptb-head"><span>#</span><span>Player</span><span class="c">Today</span><span class="c">Avg</span><span class="c">Best</span><span class="c">Aces</span><span class="c">Rounds</span></div>`;
+  const line = (r, i) => `<div class="ptb-row cpb-row${r.uid === me ? ' me' : ''}${i < 3 ? ' top' : ''}"><span class="pos">${['🥇', '🥈', '🥉'][i] || i + 1}</span><span class="nm">${esc(r.name || 'Player')}</span><span class="c best">${_gfFmt(r.gfDayPts || 0)}</span><span class="c">${avg(r)}</span><span class="c pz">${r.gfBest != null ? _gfFmt(r.gfBest) : '—'}</span><span class="c">${r.gfAces || 0}</span><span class="c">${r.gfDays || 0}</span></div>`;
+  return `<div class="wd-lb" style="margin-top:18px"><div class="wd-lb-h"><span>⛳ Today's leaderboard</span><small>Lowest round wins</small></div>
+    ${rows.length ? head + rows.slice(0, 15).map(line).join('') + (mi >= 15 ? '<div style="text-align:center;color:var(--muted)">⋯</div>' + line(rows[mi], mi) : '') : '<p class="text-muted" style="margin:6px 0 0">Nobody has played today yet.</p>'}
+    <div class="hlb-key"><b>Today</b> today's round · <b>Avg</b> average round · <b>Best</b> best round · <b>Aces</b> holes in one all-time</div></div>`; }
+window.gfShare = function() { const st = _gfCur(); if (!st || !st.done) return; const t = _gfTotal(st), em = { ace: '🟨', g: '🟩', a: '🟧', r: '🟥' };
+  const txt = `IMS Paddock Golf ${_gfGetMode() === 'daily' ? '#' + _gfDayNum() : '∞'} · ${_gfFmt(t)}\n${st.picks.map((x, i) => em[_gfTone(x.sc, _gfRel(st, i))]).join('')}\nhttps://fantasy.ims-league.com`;
+  if (navigator.share && /Mobi|Android/i.test(navigator.userAgent)) navigator.share({ text: txt }).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => showToast('📋 Copied — paste it in Discord!', 'success')).catch(() => prompt('Copy your result:', txt)); else prompt('Copy your result:', txt); };
+async function renderGFGame(el) {
+  if (!window._gfLockAt || _now() - window._gfLockAt > 120e3) { const lk = await dbGet('settings', 'gamesLock').catch(() => null); window._gamesLock = (lk && lk.value) || {}; window._gfLockAt = _now(); }
+  const pool = await _gfPool(), mode = _gfGetMode(), locked = !!(window._gamesLock || {}).gf && !adminLoggedIn && !_gamesAccess(); window._gfLocked = locked;
+  if (mode === 'duel') { const topD = `<div class="wd-top"><button class="wd-back" onclick="openGame('hub')" title="Back to Games">←</button><div class="wd-brand"><img src="icons/icon-192.png?v=3" alt="IMS"><span>PADDOCK <em>GOLF</em></span></div><div class="wd-meta">${typeof _ptSndBtn === 'function' ? _ptSndBtn() : ''}</div></div>${[['daily', '📅', 'DAILY'], ['inf', '∞', 'PRACTICE'], ['duel', '⚔️', 'DUEL']].map(([m, i, l]) => `<button class="${mode === m ? 'on' : ''}" onclick="setGFMode('${m}')"><span>${i}</span>${l}</button>`).join('').replace(/^/, '<div class="wd-modes">') + '</div>'}`;
+    el.innerHTML = `<div class="wd-wrap">${locked ? topD + '<div class="wd-panel" style="text-align:center">Golf duels open when Paddock Golf is unlocked.</div>' : await _gdgBody(pool, topD)}<div class="wd-info"><h3>Golf duel</h3><p><b>Same 3 holes, head to head.</b> On each hole you both pick a driver at the same time, blind, with ${GDG_TURN / 1000} seconds on the clock. Then both shots are revealed. Every place off the target rank is 1 stroke. Run out of time and it's +${GDG_MISS}. <b>Lowest total wins</b> — level on strokes, most holes in one wins. Win duels for IM$.</p></div></div>`; return; }
+  const st = _gfState(mode, pool), D = (id) => pool.find(p => p.id === id) || { id, name: '?' };
+  const tabs = `<div class="wd-modes">${[['daily', '📅', 'DAILY'], ['inf', '∞', 'PRACTICE'], ['duel', '⚔️', 'DUEL']].map(([m, i, l]) => `<button class="${mode === m ? 'on' : ''}" onclick="setGFMode('${m}')"><span>${i}</span>${l}</button>`).join('')}</div>`;
+  const tot = st ? _gfTotal(st) : 0, cur = st && !st.done ? st.picks.length : -1;
+  let body = `<div class="wd-top"><button class="wd-back" onclick="openGame('hub')" title="Back to Games">←</button><div class="wd-brand"><img src="icons/icon-192.png?v=3" alt="IMS"><span>PADDOCK <em>GOLF</em></span></div><div class="wd-meta">${mode === 'daily' ? `<span class="wd-pill">#${_gfDayNum()}</span>` : ''}<span class="wd-pill">⛳ ${st ? Math.min(st.picks.length + (st.done ? 0 : 1), GF_N) : 1}/${GF_N}</span>${typeof _ptSndBtn === 'function' ? _ptSndBtn() : ''}</div></div>
+    ${adminLoggedIn ? '<button class="wd-pill" style="cursor:pointer;margin:0 auto 10px;display:block" onclick="gfSim()">🧪 Simulate scores</button>' : ''}${(window._gamesLock || {}).gf ? `<div class="wd-lockbar">🔒 <b>Paddock Golf is locked</b><span>${locked ? 'It\'ll open soon.' : 'Locked for players — you can still play.'}</span></div>` : ''}${tabs}`;
+  if (!st) body += '<div class="alert alert-warning">Not enough driver data to build a round yet.</div>';
+  else { const H = st.holes[Math.max(0, cur)], S = cur >= 0 ? _gfCat(pool, H.c) : null, short = (c) => c ? c.u.replace(/^.* (starts|wins|points)$/, (m, x) => x).replace(/^starts for .*/, 'team') : '';
+    const card = `<div class="gf-card"><div class="gf-row gf-hd"><span>HOLE</span>${st.holes.map((h, i) => `<span class="${i === cur ? 'on' : ''}">${i + 1}</span>`).join('')}<span>TOTAL</span></div>
+      <div class="gf-row"><span>TARGET</span>${st.holes.map((h, i) => `<span class="${i === cur ? 'on' : ''}">${i <= cur || st.done || i < st.picks.length ? `<b>${_gfOrd(h.rk)}</b><small>${esc(_gfTag(_gfCat(pool, h.c)))}</small>` : '<i>?</i>'}</span>`).join('')}<span></span></div>
+      <div class="gf-row gf-me"><span>YOU</span>${st.holes.map((h, i) => { const x = st.picks[i]; return `<span>${x ? `<em class="gf-t ${_gfTone(x.sc, _gfRel(st, i))}">${_gfFmt(_gfRel(st, i))}</em>` : ''}</span>`; }).join('')}<span><b class="gf-tot">${st.picks.length ? _gfFmt(tot) : '—'}</b></span></div></div>`;
+    const shots = st.picks.map((x, i) => { const h = st.holes[i], S2 = _gfCat(pool, h.c) || { q: '', u: '' }, d = D(x.id), rel = _gfRel(st, i), t = _gfTone(x.sc, rel);
+      return `<div class="gf-shot ${t}${window._gfNew === i ? ' pop' : ''}"><div class="gf-sh-h">HOLE ${i + 1} · ${_gfOrd(h.rk)} ${S2.q}</div><div class="gf-sh-b">${_wdAv(d, 44)}<div class="gf-sh-n"><b>${esc(_ppNm(d.name))}</b><small>${x.j > 1 ? 'joint ' : ''}${_gfOrd(x.rk)} · ${x.v.toLocaleString()} ${esc(S2.u)}${x.j > 1 ? ` (tied with ${x.j - 1})` : ''}</small></div><div class="gf-sh-s"><em class="gf-t ${t}">${x.sc === 0 ? 'HOLE IN ONE' : _gfFmt(rel)}</em><small>${x.sc ? x.sc + ' place' + (x.sc === 1 ? '' : 's') + ' off · ' : ''}target ${_gfOrd(h.rk)} · ${h.v.toLocaleString()}</small></div></div></div>`; }).reverse().join('');
+    body += `<div class="pt-arena gf-arena">${card}
+      ${st.done ? `<div class="gf-fin"><small>ROUND COMPLETE</small><b>${_gfFmt(tot)}</b><span>${tot === 0 ? 'A perfect round!' : tot <= 5 ? 'Superb round.' : tot <= 20 ? 'Solid round.' : 'Tough day on the course.'}</span></div>`
+      : `<div class="gf-hole"><div class="gf-flag">⛳</div><small>HOLE ${cur + 1} OF ${GF_N}</small><div class="gf-q"><b>${_gfOrd(H.rk)}</b> ${S.q}</div><div class="gf-sub">${S.ic} Name a driver ranked as close to ${_gfOrd(H.rk)} as you can · 1 place off = 1 stroke</div>
+        <div class="wd-search gf-search"><span class="wd-search-ico">🔍</span><input id="gf-input" type="text" placeholder="${locked ? 'Locked for now' : 'Search a driver…'}" autocomplete="off" ${locked ? 'disabled' : ''} oninput="gfSuggest(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();gfPickFirst();}"><div id="gf-sugg"></div></div></div>`}
+      ${shots ? `<div class="gf-shots">${shots}</div>` : ''}
+      ${st.done ? `<button class="pt-go" style="background:linear-gradient(135deg,#5865f2,#4752c4);color:#fff" onclick="gfShare()">📤 SHARE RESULT</button>${mode === 'inf' ? '<button class="pt-go" onclick="gfAgain()">PLAY AGAIN</button>' : '<div class="pt-next"><small>NEXT ROUND IN</small><b id="pt-timer">--:--:--</b></div>'}` : ''}</div>`; }
+  if (mode === 'daily') body += (st && st.done || !window._gfLb) ? (window._gfLb = await _gfLeaderboardHtml()) : window._gfLb;
+  el.innerHTML = `<div class="wd-wrap">${body}<div class="wd-info"><h3>How to play</h3><p><b>3 holes.</b> Each hole is a rank, like <b>“25th most IMS starts”</b>. Name any driver. Every place their rank is from the target is <b>1 stroke</b>.</p>
+    <p>Pick someone ranked 31st on a 25th hole and that's <b>+6</b>. Pick someone with the same number as 25th place and it's a <b>hole in one</b>. Drivers on the same number share a rank, so everyone on 1 pole might be joint 64th. Holes mix all-time stats (starts, points, podiums, wins, poles) with division, team and nationality ones, like <b>“3rd most D2 wins”</b> or <b>“8th most appearances for Ferrari”</b>. For a group hole your driver has to be in that group. You can use the same driver on more than one hole. <b>Lowest total wins.</b></p>
+    <p><b>📅 Daily</b> — the same course for everyone. <b>∞ Practice</b> — unlimited rounds.</p>
+    <p style="margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(247,207,85,.08);border:1px solid rgba(247,207,85,.35);font-size:.84rem"><span class="imc"></span> <b>Earn IM$:</b> play the daily for <b>+75 IM$</b>, finish on <b>+25 or better</b> for <b>another +150 IM$</b>. Log in to earn.</p></div></div>`;
+  window._gfNew = null; if (!st || !st.done) setTimeout(() => { const i = document.getElementById('gf-input'); if (i && !/Mobi|Android/i.test(navigator.userAgent)) i.focus(); }, 50);
+  if (document.getElementById('pt-timer')) { const until = _now() + _wdMsToMidnight(); clearInterval(window._wdTick);
+    const tk = () => { const t = document.getElementById('pt-timer'); if (!t) { clearInterval(window._wdTick); return; } const ms = until - _now(); if (ms <= 0) { clearInterval(window._wdTick); renderGames(); return; }
+      t.textContent = [Math.floor(ms / 36e5), Math.floor(ms / 6e4) % 60, Math.floor(ms / 1e3) % 60].map(x => String(x).padStart(2, '0')).join(':'); }; tk(); window._wdTick = setInterval(tk, 1000); } }
+// ===== PADDOCK GOLF DUEL =====
+// Same 3 holes for both players. Each hole: both pick a driver at the same time (blind), then both shots are shown.
+// hostAns / guestAns: one driver id per hole ('' = ran out of time).
+const GDG_TURN = 40e3, GDG_GRACE = 12e3, GDG_MISS = 30;
+const _gdgKey = () => { try { return JSON.parse(localStorage.getItem('imsGFDuel') || 'null'); } catch (e) { return null; } };
+const _gdgSet = (v) => { try { v ? localStorage.setItem('imsGFDuel', JSON.stringify(v)) : localStorage.removeItem('imsGFDuel'); } catch (e) {} };
+const _gdgHole = (l) => { const h = l.hostAns || [], g = l.guestAns || [], n = (l.holes || []).length; for (let r = 0; r < n; r++) if (h.length <= r || g.length <= r) return { r, host: h.length > r, guest: g.length > r }; return null; };
+function _gdgShot(l, ro, r, pool) { const a = (l[ro + 'Ans'] || [])[r]; if (a == null) return null; const h = l.holes[r], c = _gfCat(pool, h.c), d = a && pool.find(p => p.id === a);
+  if (!c || !d || !c.f(d)) return { id: '', sc: GDG_MISS, miss: true }; const v = c.val(d), rk = _gfRankOf(pool, c, v); return { id: a, v, rk, j: pool.filter(p => c.f(p) && c.val(p) === v).length, sc: _gfStrokes(h, v, rk) }; }
+function _gdgResult(l, pool) { const T = { host: 0, guest: 0 }, A = { host: 0, guest: 0 };
+  ['host', 'guest'].forEach(ro => (l.holes || []).forEach((h, r) => { const x = _gdgShot(l, ro, r, pool); if (x) { T[ro] += x.sc; if (!x.sc) A[ro]++; } }));
+  const w = T.host !== T.guest ? (T.host < T.guest ? 'host' : 'guest') : A.host !== A.guest ? (A.host > A.guest ? 'host' : 'guest') : 'draw'; return { T, A, w }; }
+window.gfDuelCreate = async function(pub) { await _clockSync(); if (window._gfLocked) return; const me = _wdMe(), R = _gfBuild(await _gfPool(), Math.random); if (!R) return showToast('Couldn\'t build a course — try again.', 'error');
+  let code = _wdCode(); for (let i = 0; i < 4 && await dbGet('wordleDuels', code).catch(() => null); i++) code = _wdCode();
+  await dbSet('wordleDuels', code, { game: 'gf', public: !!pub, status: 'waiting', createdAt: _now(), hostSeen: _now(), holes: R.holes, round: 1, hostAns: [], guestAns: [], turnAt: 0,
+    hostUid: me.uid, hostName: me.name, hostAvatar: me.avatar || '', hostColor: _myDuelColour(), guestUid: '', guestName: '', guestAvatar: '' });
+  _gdgSet({ code, role: 'host' }); renderGames(); };
+window.gfDuelJoin = async function(code) { await _clockSync(); if (window._gfLocked) return; const msg = document.getElementById('gdg-msg'), say = (t) => { if (msg) msg.innerHTML = '<div class="alert alert-error">' + t + '</div>'; };
+  code = String(code || '').trim().toUpperCase(); if (!code) return say('Enter a lobby code.');
+  dbInvalidate('wordleDuels'); const l = await dbGet('wordleDuels', code).catch(() => null); if (!l || l.game !== 'gf') return say('No Paddock Golf lobby with that code.');
+  const me = _wdMe(); if (l.hostUid === me.uid) { _gdgSet({ code, role: 'host' }); return renderGames(); }
+  if (l.status !== 'waiting' || (l.guestUid && l.guestUid !== me.uid)) return say('That duel has already started.');
+  if (_now() - (l.hostSeen || l.createdAt || 0) > 30e3) return say('That lobby has closed — the host left.');
+  const st = _now() + 5300; await dbSet('wordleDuels', code, { guestUid: me.uid, guestName: me.name, guestAvatar: me.avatar || '', guestColor: _myDuelColour(), status: 'playing', startedAt: st, turnAt: st });
+  _gdgSet({ code, role: 'guest' }); renderGames(); };
+function _gdgLeave(silent) { const k = _gdgKey(); if (!k) return; clearInterval(window._gdgPoll); clearInterval(window._gdgCd); _gdgSet(null); const s = window._gdgLive || {};
+  if (s.status === 'waiting' && k.role === 'host') dbDelete('wordleDuels', k.code).catch(() => {});
+  else if (s.status === 'playing' && !s.done) dbSet('wordleDuels', k.code, { [k.role + 'Left']: true, [k.role + 'Quit']: true, done: true }).catch(() => {});
+  else if (s.status === 'playing') dbSet('wordleDuels', k.code, { [k.role + 'Left']: true }).catch(() => {});
+  if (!silent) { window._gfMode = 'duel'; setTimeout(() => renderGames(), 150); } }
+window.gfDuelLeave = () => { const s = window._gdgLive || {}; if (s.status === 'playing' && !s.done) return customConfirm('Leave the duel? You\'ll forfeit and your opponent wins.', () => _gdgLeave(false)); _gdgLeave(false); };
+window.gfDuelRematch = async function() { const r = window._gdgRef; if (r) { await dbSet('wordleDuels', r.code, { [r.role + 'Rematch']: true }); renderGames(); } };
+window.gdgSuggest = function(v) { const box = document.getElementById('gdg-sugg'), r = window._gdgRef; if (!box || !r) return; const k = searchFold(v || ''); if (!k) { box.innerHTML = ''; return; }
+  const pool = (window._gfPoolC && window._gfPoolC.list) || [], c = r.cat;
+  box.innerHTML = pool.filter(p => searchFold(_ppNm(p.name)).includes(k) || searchFold(p.name).includes(k)).sort((a, b) => (searchFold(_ppNm(a.name)).startsWith(k) ? 0 : 1) - (searchFold(_ppNm(b.name)).startsWith(k) ? 0 : 1) || (b.st || 0) - (a.st || 0)).slice(0, 7)
+    .map(p => c && !c.f(p) ? `<button disabled>${_wdAv(p, 28)}<b>${esc(_ppNm(p.name))}</b><small style="color:#f87171">doesn't fit</small></button>` : `<button onclick="gdgPick('${esc(p.id)}')">${_wdAv(p, 28)}<b>${esc(_ppNm(p.name))}</b><small>${esc(p.team || '')}</small></button>`).join('') || '<div class="gf-none">No driver found</div>'; };
+window.gdgPickFirst = function() { const b = document.querySelector('#gdg-sugg button:not([disabled])'); if (b) b.click(); };
+window.gdgPick = async function(id) { const r = window._gdgRef; if (!r || !r.myTurn || window._gdgBusy) return; window._gdgBusy = true;
+  try { dbInvalidate('wordleDuels'); const l = await dbGet('wordleDuels', r.code).catch(() => null); if (!l || l.done) return; const t = _gdgHole(l); if (!t || t.r !== r.r || t[r.role]) return;
+    const a = (l[r.role + 'Ans'] || []).slice(); a[t.r] = id || ''; const upd = { [r.role + 'Ans']: a }, nl = Object.assign({}, l, upd), t2 = _gdgHole(nl);
+    if (!t2) upd.done = true; else if (t2.r !== t.r) upd.turnAt = _now() + 2500; // next hole: a moment to see both shots first
+    try { _ptSnd.tick && _ptSnd.tick(); } catch (e) {} await dbSet('wordleDuels', r.code, upd); } finally { window._gdgBusy = false; renderGames(); } };
+function _gdgTimer(l, role, t) { clearInterval(window._gdgCd); if (!t || l.done) return; const opp = role === 'host' ? 'guest' : 'host';
+  window._gdgCd = setInterval(async () => { if (!document.getElementById('gdg-duel')) { clearInterval(window._gdgCd); return; } const left = (l.turnAt || 0) + GDG_TURN - _now(), el = document.getElementById('gdg-cd'), fl = document.getElementById('gdg-cd-fill');
+    if (el) el.textContent = Math.max(0, Math.min(GDG_TURN / 1000, Math.ceil(left / 1000))); if (fl) { fl.style.width = Math.max(0, Math.min(100, left / GDG_TURN * 100)) + '%'; fl.parentNode.classList.toggle('low', left < 8e3); }
+    const sec = Math.ceil(left / 1000); if (sec !== window._gdgLastSec) { window._gdgLastSec = sec; if (!t[role] && sec > 0 && sec <= 5) try { _ptSnd.tick(sec <= 3); } catch (e) {} }
+    if (!t[role] && left <= 0) { clearInterval(window._gdgCd); return gdgPick(''); }
+    if (t[role] && !t[opp] && left <= -GDG_GRACE) { clearInterval(window._gdgCd); dbInvalidate('wordleDuels'); const l2 = await dbGet('wordleDuels', l.id).catch(() => null), t2 = l2 && _gdgHole(l2);
+      if (t2 && t2.r === t.r && !t2[opp] && !l2.done) { const a = (l2[opp + 'Ans'] || []).slice(); a[t.r] = ''; const upd = { [opp + 'Ans']: a }, t3 = _gdgHole(Object.assign({}, l2, upd)); if (!t3) upd.done = true; else upd.turnAt = _now() + 2500; await dbSet('wordleDuels', l.id, upd); }
+      renderGames(); } }, 250); }
+// The two shots on a hole, side by side (like the TV graphic).
+function _gdgPair(lob, role, r, pool, names) { const opp = role === 'host' ? 'guest' : 'host', h = lob.holes[r], c = _gfCat(pool, h.c) || { q: '', u: '' };
+  const one = (ro) => { const x = _gdgShot(lob, ro, r, pool); if (!x) return ''; const d = x.id && pool.find(p => p.id === x.id), t = x.miss ? 'r' : _gfTone(x.sc);
+    return `<div class="gdg-sh ${ro === role ? 'me' : 'op'}"><span class="gdg-who">${esc(names[ro])}</span><span class="gdg-rk">${x.miss ? '—' : (x.j > 1 ? '=' : '') + _gfOrd(x.rk)}</span><em class="gf-t ${t}">${x.miss ? '+' + GDG_MISS : x.sc ? '+' + x.sc : 'ACE'}</em>
+      <div class="gdg-av">${d ? _wdAv(d, 64) : '<span>⏱</span>'}</div><b class="gdg-nm">${d ? esc(_ppNm(d.name)) : 'Out of time'}</b><small>${d ? x.v.toLocaleString() + ' ' + esc(c.u) : ''}</small></div>`; };
+  return `<div class="gdg-pair"><div class="gdg-ph">HOLE ${r + 1} · ${_gfOrd(h.rk)} ${c.q} <small>target ${h.v.toLocaleString()}</small></div><div class="gdg-two">${one(role)}${one(opp)}</div></div>`; }
+async function _gdgBody(pool, top) { const me = _wdMe(), mine = _gdgKey(); let lob = null;
+  if (mine && mine.code) { dbInvalidate('wordleDuels'); lob = _duelPre(mine.code) || await dbGet('wordleDuels', mine.code).catch(() => null); if (!lob) _gdgSet(null); }
+  if (!lob) { clearInterval(window._gdgPoll); clearInterval(window._gdgCd); const all = await dbGetAll('wordleDuels', { fresh: true }).catch(() => []), now = _now();
+    const open = all.filter(l => l && l.game === 'gf' && l.public && l.status === 'waiting' && now - (l.hostSeen || l.createdAt || 0) < 30e3 && l.hostUid !== me.uid).sort((a, b) => b.createdAt - a.createdAt);
+    window._gdgPoll = setInterval(() => { if (!document.getElementById('gdg-lobbies')) { clearInterval(window._gdgPoll); return; } if (!document.activeElement || document.activeElement.id !== 'gdg-join-code') renderGames(); }, 6000);
+    return top + `<div class="wd-duel-grid"><div class="wd-panel"><h4>⚔️ Start a golf duel</h4><p>Same three holes, head to head. Both of you pick a driver for each hole at the same time, then the shots are revealed side by side. <b>Lowest total wins.</b></p>
+        <div class="wd-btns"><button class="btn btn-primary" onclick="gfDuelCreate(true)">🌍 Public lobby</button><button class="btn btn-secondary" onclick="gfDuelCreate(false)">🔒 Private lobby</button></div>
+        <h4 style="margin-top:18px">🔑 Join with a code</h4><div class="wd-btns"><input id="gdg-join-code" type="text" maxlength="5" placeholder="CODE" style="text-transform:uppercase;letter-spacing:4px;font-weight:800;max-width:140px" onkeydown="if(event.key==='Enter')gfDuelJoin(this.value)"><button class="btn btn-secondary" onclick="gfDuelJoin(document.getElementById('gdg-join-code').value)">Join</button></div>
+        <div id="gdg-msg" style="margin-top:8px"></div>${_duelPickerHtml()}</div>
+      <div class="wd-panel" id="gdg-lobbies"><h4>🌍 Open lobbies <small>${open.length}</small></h4>${open.length ? open.map(l => `<div class="wd-lob"><span style="display:inline-flex;align-items:center;gap:8px;min-width:0">${_wdAv({ name: l.hostName || 'Player', photo: l.hostAvatar || '' }, 30)}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(l.hostName || 'Player')}</span></span><small>${Math.max(1, Math.round((now - l.createdAt) / 60e3))} min ago</small><button class="btn btn-primary btn-sm" onclick="gfDuelJoin('${esc(l.id)}')">Join</button></div>`).join('') : '<p class="text-muted" style="margin:6px 0 0">No open lobbies — start one and wait for someone to join.</p>'}</div></div>`
+      + await _h2hBoardHtml('h2hGf', 'Paddock Golf H2H records'); }
+  const role = mine.role, opp = role === 'host' ? 'guest' : 'host', round = lob.round || 1, rk = lob.id + '_g' + round;
+  const P = (r) => ({ uid: lob[r + 'Uid'], name: lob[r + 'Name'] || 'Player', av: lob[r + 'Avatar'] || '' }), meP = P(role), opP = P(opp), names = { [role]: 'YOU', [opp]: String(opP.name).toUpperCase() };
+  const quit = lob.hostQuit ? 'host' : lob.guestQuit ? 'guest' : '', done = lob.status === 'playing' && (!!lob.done || !!quit || !_gdgHole(lob)), t = done ? null : _gdgHole(lob);
+  const R = _gdgResult(lob, pool), winner = done ? (quit ? (quit === 'host' ? 'guest' : 'host') : R.w) : ''; window._gdgLive = { status: lob.status, done };
+  if (done && winner === role && !_wdLS('gdgCoin_' + rk)) { _wdLS('gdgCoin_' + rk, 1); _gameCoins('duel-gf', 10); setTimeout(() => { try { fireConfetti({ count: 200 }); } catch (e) {} }, 300); }
+  if (done && winner !== 'draw' && winner && role === (quit ? winner : 'host') && (lob.recR || 0) !== round && !_wdLS('gdgRec_' + rk)) { _wdLS('gdgRec_' + rk, 1); _duelRecordBoth(lob, round, winner, quit, 'gfW', 'gfL', 'h2hGf'); }
+  if (done && role === 'host' && lob.hostRematch && lob.guestRematch && !lob[opp + 'Left']) { const N = _gfBuild(pool, Math.random);
+    if (N) { const st = _now() + 1500; await dbSet('wordleDuels', lob.id, { holes: N.holes, round: round + 1, hostAns: [], guestAns: [], done: false, hostQuit: false, guestQuit: false, hostRematch: false, guestRematch: false, hostLeft: false, guestLeft: false, startedAt: st, turnAt: st }); setTimeout(() => renderGames(), 200); } }
+  clearInterval(window._gdgPoll); window._gdgPollBusy = false;
+  window._gdgPoll = setInterval(async () => { if (!document.getElementById('gdg-duel') || window._gdgPollBusy || window._gdgBusy) { if (!document.getElementById('gdg-duel')) clearInterval(window._gdgPoll); return; }
+    window._gdgPollBusy = true; try { dbInvalidate('wordleDuels'); dbGet._lastFailed = false; const l2 = await dbGet('wordleDuels', lob.id).catch(() => undefined); if (l2) window._duelPrefetch = { id: lob.id, at: Date.now(), d: l2 };
+      if (l2 === undefined || dbGet.readFailed()) return; if (!l2) { _gdgSet(null); renderGames(); return; }
+      if (l2.status === 'waiting' && role === 'host' && _now() - (l2.hostSeen || 0) > 10e3) dbSet('wordleDuels', lob.id, { hostSeen: _now() }).catch(() => {}); else if (l2.status === 'playing' && !l2.done && _now() - (l2[role + 'Seen'] || 0) > 10e3) dbSet('wordleDuels', lob.id, { [role + 'Seen']: _now() }).catch(() => {});
+      const sig = (x) => [x.status, x.round || 1, JSON.stringify(x.hostAns || []), JSON.stringify(x.guestAns || []), !!x.done, x.guestName || '', !!x.hostRematch, !!x.guestRematch, !!x.hostLeft, !!x.guestLeft, !!x.hostQuit, !!x.guestQuit].join('|');
+      if (sig(l2) !== sig(lob)) await renderGames(); } finally { window._gdgPollBusy = false; } }, 1000);
+  const V = `style="${_duelVars(lob, role)}"`, bigCard = (p, side, st) => `<div class="wd-fc ${side}"><div class="wd-fc-av">${_wdAv({ name: p.name, photo: p.av }, 96)}</div><b>${esc(p.name)}</b><div class="wd-fc-st">${st}</div></div>`;
+  if (lob.status === 'waiting') return top + `<div id="gdg-duel" class="wd-face wait" ${V}>${bigCard(meP, 'l', '<span>Golf duel</span>')}<div class="wd-face-mid"><div class="wd-code">${esc(lob.id)}</div><small>${lob.public ? 'Public lobby' : 'Private — share this code'}</small></div>
+      <div class="wd-fc r empty"><div class="wd-fc-av"><span class="wd-spin big"></span></div><b>Waiting for opponent…</b><div class="wd-fc-st"><span>${lob.public ? 'Listed in public lobbies' : 'Send them the code'}</span></div></div></div><div style="text-align:center;margin-top:12px"><button class="btn btn-secondary" onclick="gfDuelLeave()">Cancel lobby</button></div>`;
+  const faceLeft = lob.startedAt ? lob.startedAt - _now() : 0;
+  if (faceLeft > 0 && !(lob.hostAns || []).length && !(lob.guestAns || []).length) { setTimeout(() => { if (document.getElementById('gdg-duel')) renderGames(); }, faceLeft + 50);
+    const st2 = await _wdStatsFor([meP.uid, opP.uid]), h = _h2hVs(st2, meP.uid, opP.uid, 'h2hGf'), rec = (p) => { const x = st2[p.uid] || {}; return `<span><i>${x.gfW || 0}–${x.gfL || 0}</i>Duels W–L</span>`; };
+    clearInterval(window._wdTick); window._wdTick = setInterval(() => { const c = document.getElementById('gdg-count'); if (!c) { clearInterval(window._wdTick); return; } const ms = lob.startedAt - _now(); c.textContent = ms > 0 ? Math.ceil(ms / 1000) : 'GO!'; }, 200);
+    return top + `<div id="gdg-duel" class="wd-face go" ${V}>${bigCard(meP, 'l', rec(meP))}<div class="wd-face-mid"><span class="wd-vs-big">VS</span><div class="wd-h2h"><b style="color:${h[0] > h[1] ? '#4ade80' : h[0] < h[1] ? '#f87171' : '#9ca3af'}">${h[0]}–${h[1]}</b><small>Head to head</small></div><div id="gdg-count" class="wd-count">${Math.ceil(faceLeft / 1000)}</div></div>${bigCard(opP, 'r', rec(opP))}</div>`; }
+  // Scorecard: both players, like the TV graphic. A hole's shots only show once both have played it.
+  const cur = t ? t.r : -1, shown = (r) => done || r < cur, cellOf = (ro, r) => { if (!shown(r)) return ''; const x = _gdgShot(lob, ro, r, pool); return x ? `<em class="gf-t ${x.miss ? 'r' : _gfTone(x.sc)}">${x.miss ? '+' + GDG_MISS : x.sc ? '+' + x.sc : 'ACE'}</em>` : ''; };
+  const totShown = (ro) => lob.holes.reduce((a, h, r) => { const x = shown(r) && _gdgShot(lob, ro, r, pool); return a + (x ? x.sc : 0); }, 0);
+  const card = `<div class="gf-card gdg-card"><div class="gf-row gf-hd"><span>HOLE</span>${lob.holes.map((h, i) => `<span class="${i === cur ? 'on' : ''}">${i + 1}</span>`).join('')}<span>TOTAL</span></div>
+    <div class="gf-row"><span>TARGET</span>${lob.holes.map((h, i) => `<span class="${i === cur ? 'on' : ''}">${i <= cur || done ? `<b>${_gfOrd(h.rk)}</b><small>${esc(_gfTag(_gfCat(pool, h.c)))}</small>` : '<i>?</i>'}</span>`).join('')}<span></span></div>
+    ${[role, opp].map(ro => `<div class="gf-row gdg-pr ${ro === role ? 'me' : 'op'}${done && winner === ro ? ' win' : ''}"><span>${esc(ro === role ? 'YOU' : opP.name)}</span>${lob.holes.map((h, i) => `<span>${cellOf(ro, i)}</span>`).join('')}<span><b class="gf-tot">+${totShown(ro)}</b></span></div>`).join('')}</div>`;
+  let html = top + `<div id="gdg-duel" class="gdg" ${V}>${card}`;
+  const lastR = done ? lob.holes.length - 1 : cur - 1;
+  if (!done && t) { const H = lob.holes[t.r], c = _gfCat(pool, H.c) || { q: '?', ic: '⛳' }, myTurn = !t[role], left = Math.max(0, (lob.turnAt || 0) + GDG_TURN - _now()), wait = (lob.turnAt || 0) > _now();
+    window._gdgRef = { code: lob.id, role, r: t.r, myTurn: myTurn && !wait, cat: c }; if (wait) setTimeout(() => { if (document.getElementById('gdg-duel')) renderGames(); }, (lob.turnAt - _now()) + 50);
+    html += `<div class="gf-hole"><div class="gf-flag">⛳</div><small>HOLE ${t.r + 1} OF ${lob.holes.length}</small><div class="gf-q"><b>${_gfOrd(H.rk)}</b> ${c.q}</div>
+      <div class="pd-cd${left < 8e3 ? ' low' : ''}" style="margin-top:12px"><span id="gdg-cd-fill" style="width:${Math.min(100, left / GDG_TURN * 100)}%"></span></div><div class="pd-cdn"><b id="gdg-cd">${Math.min(GDG_TURN / 1000, Math.ceil(left / 1000))}</b>s · ${myTurn ? (t[opp] ? `<b style="color:#4ade80">${esc(opP.name)} has played</b> · your shot` : 'both playing · pick your driver') : `shot played · waiting for ${esc(opP.name)}…`}</div>
+      ${myTurn ? `<div class="wd-search gf-search" style="margin-top:12px"><span class="wd-search-ico">🔍</span><input id="gdg-input" type="text" placeholder="${wait ? 'Get ready…' : 'Search a driver…'}" ${wait ? 'disabled' : ''} autocomplete="off" oninput="gdgSuggest(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();gdgPickFirst();}"><div id="gdg-sugg" class="gdg-sugg"></div></div>` : '<div class="pd-wait"><span class="wd-spin"></span></div>'}</div>
+      ${lastR >= 0 ? _gdgPair(lob, role, lastR, pool, names) : ''}<div style="text-align:center;margin-top:12px"><button class="pt-skip" onclick="gfDuelLeave()">🏳️ Forfeit duel</button></div>`;
+    _gdgTimer(lob, role, t); setTimeout(() => { const i = document.getElementById('gdg-input'); if (i && !i.disabled && !('ontouchstart' in window)) i.focus(); }, 0);
+  } else { clearInterval(window._gdgCd); if (window._gdgEndK !== rk) { window._gdgEndK = rk; setTimeout(() => { try { winner === role ? _ptSnd.win() : winner === 'draw' ? _ptSnd.ding() : _ptSnd.lose(); } catch (e) {} }, 300); }
+    const msg = quit ? (winner === role ? `${esc(opP.name)} left — you win!` : 'You left the duel.') : winner === 'draw' ? 'All square — it\'s a draw!' : winner === role ? (R.T.host === R.T.guest ? 'You win on holes in one!' : 'You win!') : `${esc(opP.name)} wins`;
+    window._gdgRef = { code: lob.id, role };
+    html += `<div class="gf-fin"><small>${winner === role ? 'WINNER' : winner === 'draw' ? 'DRAW' : 'FULL TIME'}</small><b>+${R.T[role]} · +${R.T[opp]}</b><span>${msg}</span></div>
+      ${lob.holes.map((h, r) => _gdgPair(lob, role, r, pool, names)).reverse().join('')}
+      <div class="wd-btns" style="justify-content:center;margin-top:14px">${lob[opp + 'Left'] ? `<span class="text-muted">${esc(opP.name)} left</span>` : `<button class="pt-go" style="width:auto;padding:12px 22px;margin:0" onclick="gfDuelRematch()" ${lob[role + 'Rematch'] ? 'disabled' : ''}>${lob[role + 'Rematch'] ? (lob[opp + 'Rematch'] ? 'Starting…' : 'Waiting for opponent…') : (lob[opp + 'Rematch'] ? '🔁 Accept rematch' : '🔁 Rematch')}</button>`}<button class="btn btn-secondary" onclick="gfDuelLeave()">Leave</button></div>`; }
+  return html + '</div>'; }
 // ===== WHO FINISHED WHERE? =====
 // A real IMS race: the top 5 finishers of one division, shuffled. Tap two drivers to swap them, then
 // lock in. Green = right spot (stays locked), amber = one place out, red = further. 3 tries.
