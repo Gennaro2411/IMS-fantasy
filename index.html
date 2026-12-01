@@ -37811,7 +37811,7 @@ async function _ckPackGuard() { document.querySelectorAll('#toast-stack .toast')
   try { const sd = await dbGet('settings', 'ckSpecials'); if (JSON.stringify((sd && sd.value && sd.value.list) || []) !== window._ckSpSig) window._ckPoolC = null; } catch (e) {} return true; }
 // New-version check. APP_BUILD is stamped on every commit (git pre-commit hook). Any device running a newer build records it in
 // settings/appBuild; a device whose own build is older than that number knows it's out of date. Only a real newer build can trigger it.
-const APP_BUILD = 1796166965;
+const APP_BUILD = 1796167069;
 window._appUpd = window._appUpd || { pending: false };
 async function _appVerCheck() { try { const d = await dbGet('settings', 'appBuild'), live = +((d && d.value) || 0);
     if (APP_BUILD > live) { await dbSet('settings', 'appBuild', { value: APP_BUILD }); return; }
@@ -38532,8 +38532,17 @@ function _ctcIdea(diff, pool) { const D = { easy: { s: [3, 5], lo: 0, hi: 64, nr
     const want = ri(D.nr[0], D.nr[1]), reqs = D.must.filter(k => C[k]).map(k => C[k]); shuf(D.opt.filter(k => C[k])).forEach(k => { if (reqs.length < Math.max(want, D.must.length)) reqs.push(C[k]); });
     // Perfect: name 5 of the squad's rarest cards (specials first, then highest rated) as must-haves.
     // Perfect: name the obscure ones — lowest rated, retired, no wins — so you need cards most people sold long ago.
-    if (PF) { sq.filter(c => !c.sp).sort((a, b) => (a.cur ? 1 : 0) - (b.cur ? 1 : 0) || a.r - b.r || (a.w || 0) - (b.w || 0)).slice(0, 3).forEach(pk => reqs.push({ ty: 'card', v: pk.k, l: _ctcCardL(pk), op: 'min', n: 1 }));
-      sq.filter(c => c.sp).slice(0, 1).forEach(pk => reqs.push({ ty: 'card', v: pk.k, l: _ctcCardL(pk), op: 'min', n: 1 })); }
+    // Perfect is a puzzle, not a shopping list: clues that only obscure cards fit, instead of naming them.
+    if (PF) { const ex = [], lowR = Math.min(...sq.filter(c => !c.sp).map(c => c.r)) + 3;
+      ex.push({ ty: 'maxr', v: lowR, op: 'exact', n: sq.filter(c => c.r <= lowR).length });
+      const spT = cntOf(sq.filter(c => c.sp), c => c.sp)[0]; if (spT) ex.push({ ty: 'sp', v: spT[0], op: 'exact', n: spT[1] });
+      ex.push({ ty: 'sp', v: 'any', op: 'exact', n: sq.filter(c => c.sp).length });
+      const pts = _ctcSum(sq, c => c.p); if (pts > 0) ex.push({ ty: 'pts', op: 'max', n: Math.ceil(pts * 1.05 / 50) * 50 });
+      ex.push({ ty: 'nowin', op: 'exact', n: sq.filter(c => !(c.w > 0)).length });
+      const sn = _ctcTop(sq, c => c.nat); if (sn >= 2) ex.push({ ty: 'samenat', op: 'exact', n: sn }); const st2 = _ctcTop(sq, _ctcTm); if (st2 >= 2) ex.push({ ty: 'sameteam', op: 'exact', n: st2 });
+      shuf(ex).slice(0, 4).forEach(r => { if (!reqs.some(x => x.ty === r.ty && x.v === r.v)) reqs.push(r); });
+      // at most one named card, and only sometimes
+      if (Math.random() < .35) { const pk = sq.filter(c => !c.sp).sort((a, b) => a.r - b.r)[0]; if (pk) reqs.push({ ty: 'card', v: pk.k, l: _ctcCardL(pk), op: 'min', n: 1 }); } }
     if (reqs.length < Math.min(want, D.nr[0])) continue;
     const val = sq.reduce((a, c) => a + _ckSellV(c), 0), tn = T ? byT[T][0].team : '';
     const nm = PF ? rnd([`Deep Cuts: ${A}`, `The Forgotten ${A}`, tn ? `${tn} Archives` : `The ${A} Archives`, `Back of the Grid: ${A}`, `Hidden Gems: ${A}`, `Bargain Bin: ${A}`]) : IN ? rnd([`Nightmare: ${A}`, tn ? `${tn} Gauntlet` : `${A} Gauntlet`, `Final Boss: ${A}`, `The ${A} Impossible`, tn ? `${tn} Black Box` : `Black Box: ${A}`]) : rnd(diff === 'easy' ? [`${A} Roll Call`, `${A} Starter`, `First Steps: ${A}`] : diff === 'medium' ? [`${A} Connection`, tn ? `${tn} Academy` : `${A} United`, `${A} Midfield`] : XH ? [`Puzzle Box: ${A}`, tn ? `The ${tn} Files` : `The ${A} Files`, `${A} Masterclass`, tn ? `${tn} Enigma` : `${A} Enigma`, `Paddock Cipher: ${A}`] : [tn ? `${A} × ${tn} Elite` : `${A} Elite`, `Grid Legends: ${A}`, tn ? `${tn} Dynasty` : `${A} Dynasty`]);
