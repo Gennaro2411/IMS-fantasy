@@ -37811,7 +37811,7 @@ async function _ckPackGuard() { document.querySelectorAll('#toast-stack .toast')
   try { const sd = await dbGet('settings', 'ckSpecials'); if (JSON.stringify((sd && sd.value && sd.value.list) || []) !== window._ckSpSig) window._ckPoolC = null; } catch (e) {} return true; }
 // New-version check. APP_BUILD is stamped on every commit (git pre-commit hook). Any device running a newer build records it in
 // settings/appBuild; a device whose own build is older than that number knows it's out of date. Only a real newer build can trigger it.
-const APP_BUILD = 1796166063;
+const APP_BUILD = 1796166301;
 window._appUpd = window._appUpd || { pending: false };
 async function _appVerCheck() { try { const d = await dbGet('settings', 'appBuild'), live = +((d && d.value) || 0);
     if (APP_BUILD > live) { await dbSet('settings', 'appBuild', { value: APP_BUILD }); return; }
@@ -38901,12 +38901,14 @@ window.ctcBCheck = async function() { const B = window._ctcB, box = document.get
   const pool = await _ckPool(), ch = { slots: B.slots, reqs: B.reqs };
   // The squad the idea generator built (or the last squad found) still works? Then it's possible — no need to search.
   const prev = (B.lastSq || ((B.proof && B.proof.sq) || []).map(x => x && x.k)).map(k => pool.by[k]).filter(Boolean);
+  let why = ''; if (prev.length) { const bad = _ctcEval(prev, ch).reqs.filter(x => !x.ok).map(x => _ctcReqTxt(x.r)), lost = ((B.proof && B.proof.sq) || []).length - prev.length, np = prev.filter(c => c.ctc || c.np).map(c => c.n);
+    why = [lost > 0 ? `${lost} card${lost === 1 ? '' : 's'} from the shown squad no longer exist${lost === 1 ? 's' : ''}` : '', np.length ? 'not in packs any more: ' + np.join(', ') : '', bad.length ? 'the shown squad fails: ' + bad.join(' · ') : ''].filter(Boolean).join('. '); }
   if (prev.length === B.slots && _ctcEval(prev, ch).reqs.every(x => x.ok) && prev.every(c => !c.ctc && !c.np)) { B.proof = _ctcProofOf(prev, ch, { sp: prev.some(c => c.sp) }); if (box) box.innerHTML = _ctcProofHtml(B.proof); return; }
   // Very specific challenges (Insane / Perfect) need a longer search.
   const ms = (B.reqs || []).length >= 9 ? 6000 : 1500;
   let R = _ctcSolve(ch, _ctcPackable(pool), ms), sp = false; if (!R.ok && pool.list.some(c => c.sp && !c.ctc && !c.np)) { R = _ctcSolve(ch, _ctcPackable(pool, true), ms); sp = R.ok; }
   if (R.ok) B.lastSq = R.sq.map(c => c.k);
-  B.proof = R.ok ? _ctcProofOf(R.sq, ch, { sp }) : { ok: false }; if (box) box.innerHTML = _ctcProofHtml(B.proof); };
+  B.proof = R.ok ? _ctcProofOf(R.sq, ch, { sp }) : { ok: false, why: why ? 'Why: ' + why + '.' : (prev.length ? '' : 'There was no saved squad to test (ideas made before the last update don\'t have one — press 🎲 for a fresh idea).') }; if (box) box.innerHTML = _ctcProofHtml(B.proof); };
 // Admin: if the challenge can't be done with the cards in the game any more, try the smallest changes that make it possible
 // (loosen one number by 1–2, turn an "exactly" into "at least/at most", or drop a single named card), then two-step combos.
 window.ctcBTweak = async function() { if (!adminLoggedIn) return; const B = window._ctcB, box = document.getElementById('ctc-proof'); if (!B) return;
