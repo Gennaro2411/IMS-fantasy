@@ -37811,7 +37811,7 @@ async function _ckPackGuard() { document.querySelectorAll('#toast-stack .toast')
   try { const sd = await dbGet('settings', 'ckSpecials'); if (JSON.stringify((sd && sd.value && sd.value.list) || []) !== window._ckSpSig) window._ckPoolC = null; } catch (e) {} return true; }
 // New-version check. APP_BUILD is stamped on every commit (git pre-commit hook). Any device running a newer build records it in
 // settings/appBuild; a device whose own build is older than that number knows it's out of date. Only a real newer build can trigger it.
-const APP_BUILD = 1796147102;
+const APP_BUILD = 1796166063;
 window._appUpd = window._appUpd || { pending: false };
 async function _appVerCheck() { try { const d = await dbGet('settings', 'appBuild'), live = +((d && d.value) || 0);
     if (APP_BUILD > live) { await dbSet('settings', 'appBuild', { value: APP_BUILD }); return; }
@@ -38457,7 +38457,9 @@ function _ctcSolve(ch, cand, ms) { const t0 = Date.now(), n = ch.slots, rnd = A 
   const foc = cand.filter(c => (ch.reqs || []).some(r => { const q = CTC_RQ[r.ty]; return q && q.f && r.op !== 'max' && q.f(c, r.v); }));
   const grp = f => { const m = {}; cand.forEach(c => { const v = f(c); if (v) (m[v] = m[v] || []).push(c); }); return m; }, byN = grp(c => c.nat), byT = grp(_ctcTm), byD = grp(c => c.div);
   let best = null, bestP = Infinity;
-  while (Date.now() - t0 < (ms || 1200) && bestP > 0) { const sq = [], used = new Set(); let g = 0;
+  // Named cards ("must include X") go in from the start — random search almost never finds them on its own.
+  const must = (ch.reqs || []).filter(r => r.ty === 'card' && r.op !== 'max' && CTC_RQ.card && CTC_RQ.card.f).map(r => cand.find(c => CTC_RQ.card.f(c, r.v))).filter(Boolean);
+  while (Date.now() - t0 < (ms || 1200) && bestP > 0) { const sq = [], used = new Set(); let g = 0; must.forEach(c => { if (sq.length < n && !used.has(_ctcBk(c))) { used.add(_ctcBk(c)); sq.push(c); } });
     while (sq.length < n && g++ < 5000) { const c = rnd(foc.length && Math.random() < .5 ? foc : cand); if (used.has(_ctcBk(c))) continue; used.add(_ctcBk(c)); sq.push(c); }
     if (sq.length < n) break; let p = pen(sq); if (p < bestP) { bestP = p; best = sq.slice(); }
     for (let it = 0; it < 3000 && bestP > 0; it++) { if ((it & 63) === 63 && Date.now() - t0 > (ms || 1200)) break;
@@ -38870,7 +38872,7 @@ function _ctcProofHtml(P) { if (!P) return ''; if (P.busy) return '<div class="c
   if (!P.ok) return `<div class="ctc-pf bad">❌ <b>No squad found.</b> ${esc(P.why || 'With the cards players can pack, these requirements look impossible (or very close to it). Loosen one and check again.')}</div>`;
   return `<div class="ctc-pf ok">✅ <b>Proven possible${P.diff ? ' · ' + ({ xhard: 'EXTRA HARD', insane: 'INSANE', perfect: 'PERFECT', drv: 'DRIVER THEMED' }[P.diff] || P.diff.toUpperCase()) + ' idea' : ''}</b> — this squad completes it${P.sp ? ' (needs special cards)' : ''}: chemistry ${P.chem}, squad rating ${P.avg}, worth about ${Number(P.val).toLocaleString()} IM$ if sold.
     <div class="ctc-pfl">${P.sq.map(c => `<span><b>${c.r}</b> ${esc(c.n)}<small>${esc([c.nat, c.team, c.div].filter(Boolean).join(' · '))}</small></span>`).join('')}</div></div>`; }
-const _ctcProofOf = (sq, ch, extra) => { const ev = _ctcEval(sq, ch); return Object.assign({ ok: true, sq: sq.map(c => ({ r: c.r, n: c.n, nat: c.nat, team: c.team, div: c.div })), chem: ev.chem.tot + ' / ' + ev.max, avg: Math.round(sq.reduce((a, c) => a + c.r, 0) / sq.length * 10) / 10, val: sq.reduce((a, c) => a + _ckSellV(c), 0) }, extra || {}); };
+const _ctcProofOf = (sq, ch, extra) => { const ev = _ctcEval(sq, ch); return Object.assign({ ok: true, sq: sq.map(c => ({ k: c.k, r: c.r, n: c.n, nat: c.nat, team: c.team, div: c.div })), chem: ev.chem.tot + ' / ' + ev.max, avg: Math.round(sq.reduce((a, c) => a + c.r, 0) / sq.length * 10) / 10, val: sq.reduce((a, c) => a + _ckSellV(c), 0) }, extra || {}); };
 async function _ctcBDraw() { const el = document.getElementById('ctc-b'); if (!el) return; el.innerHTML = _ctcBHtml(await _ckPool()); ctcBReqUI(); }
 window.ctcBReqUI = async function() { const el = document.getElementById('ctc-rq-in'), ty = (document.getElementById('ctc-rq-ty') || {}).value, q = CTC_RQ[ty]; if (!el || !q) return; const pool = await _ckPool(), B = window._ctcB || _ctcBNew();
   const ops = (q.ops || ['min', 'exact', 'max']).map(o => `<option value="${o}">${CTC_OP[o]}</option>`).join('');
@@ -38896,7 +38898,14 @@ window.ctcBPartDel = function() { const B = window._ctcB; if (B.parts.length < 2
 window.ctcBKind = function(k) { const B = window._ctcB = window._ctcB || _ctcBNew(); B.kind = k === 'grp' ? 'grp' : 'ch'; if (B.kind === 'grp') { B.name = ''; B.desc = ''; B.parts = null; B.reqs = []; B.slots = 5; B.proof = null; _ctcBP(B); } B.proof = null; _ctcBDraw(); };
 window.ctcBReset = function() { window._ctcB = _ctcBNew(); _ctcBDraw(); };
 window.ctcBCheck = async function() { const B = window._ctcB, box = document.getElementById('ctc-proof'); if (!B) return; B.proof = { busy: 1 }; if (box) box.innerHTML = _ctcProofHtml(B.proof); await new Promise(r => setTimeout(r, 30));
-  const pool = await _ckPool(), ch = { slots: B.slots, reqs: B.reqs }; let R = _ctcSolve(ch, _ctcPackable(pool), 1500), sp = false; if (!R.ok && pool.list.some(c => c.sp && !c.ctc && !c.np)) { R = _ctcSolve(ch, _ctcPackable(pool, true), 1500); sp = R.ok; }
+  const pool = await _ckPool(), ch = { slots: B.slots, reqs: B.reqs };
+  // The squad the idea generator built (or the last squad found) still works? Then it's possible — no need to search.
+  const prev = (B.lastSq || ((B.proof && B.proof.sq) || []).map(x => x && x.k)).map(k => pool.by[k]).filter(Boolean);
+  if (prev.length === B.slots && _ctcEval(prev, ch).reqs.every(x => x.ok) && prev.every(c => !c.ctc && !c.np)) { B.proof = _ctcProofOf(prev, ch, { sp: prev.some(c => c.sp) }); if (box) box.innerHTML = _ctcProofHtml(B.proof); return; }
+  // Very specific challenges (Insane / Perfect) need a longer search.
+  const ms = (B.reqs || []).length >= 9 ? 6000 : 1500;
+  let R = _ctcSolve(ch, _ctcPackable(pool), ms), sp = false; if (!R.ok && pool.list.some(c => c.sp && !c.ctc && !c.np)) { R = _ctcSolve(ch, _ctcPackable(pool, true), ms); sp = R.ok; }
+  if (R.ok) B.lastSq = R.sq.map(c => c.k);
   B.proof = R.ok ? _ctcProofOf(R.sq, ch, { sp }) : { ok: false }; if (box) box.innerHTML = _ctcProofHtml(B.proof); };
 // Admin: if the challenge can't be done with the cards in the game any more, try the smallest changes that make it possible
 // (loosen one number by 1–2, turn an "exactly" into "at least/at most", or drop a single named card), then two-step combos.
