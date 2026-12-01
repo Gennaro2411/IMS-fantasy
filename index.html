@@ -37812,7 +37812,7 @@ async function _ckPackGuard() { document.querySelectorAll('#toast-stack .toast')
   try { const sd = await dbGet('settings', 'ckSpecials'); if (JSON.stringify((sd && sd.value && sd.value.list) || []) !== window._ckSpSig) window._ckPoolC = null; } catch (e) {} return true; }
 // New-version check. APP_BUILD is stamped on every commit (git pre-commit hook). Any device running a newer build records it in
 // settings/appBuild; a device whose own build is older than that number knows it's out of date. Only a real newer build can trigger it.
-const APP_BUILD = 1796167554;
+const APP_BUILD = 1796167815;
 window._appUpd = window._appUpd || { pending: false };
 async function _appVerCheck() { try { const d = await dbGet('settings', 'appBuild'), live = +((d && d.value) || 0);
     if (APP_BUILD > live) { await dbSet('settings', 'appBuild', { value: APP_BUILD }); return; }
@@ -38476,11 +38476,11 @@ const _ctcPackable = (pool, withSp) => pool.list.filter(c => !c.ctc && !c.np && 
 // difficulty), then writes the requirements FROM that squad — so every idea comes with a squad that completes it.
 function _ctcIdea(diff, pool, obs) { const D = { easy: { s: [3, 5], lo: 0, hi: 64, nr: [1, 2], chem: .55, slack: 2, must: ['nat'], opt: ['avg', 'team', 'tier', 'div'], ims: 150, packs: { gold: 1 } },
     medium: { s: [5, 7], lo: 50, hi: 80, nr: [3, 3], chem: .8, slack: 1, must: ['nat', 'chem'], opt: ['team', 'avg', 'minr', 'nats', 'div', 'win'], ims: 500, packs: { supersonic: 1 } },
-    hard: { s: [8, 10], lo: 45, hi: 86, nr: [5, 6], chem: .95, slack: 0, must: ['nat', 'team', 'chem', 'avg'], opt: ['nats', 'minr', 'champ', 'win', 'div', 'tierf', 'rare', 'retired', 'teams', 'card'], ims: 1500, packs: { supersonic: 2 } },
+    hard: { s: [8, 10], lo: 45, hi: 86, nr: [5, 6], chem: .95, slack: 0, must: ['nat', 'team', 'chem', 'avg'], opt: ['nats', 'minr', 'champ', 'win', 'div', 'tierf', 'rare', 'retired', 'teams'], ims: 1500, packs: { supersonic: 2 } },
     // Extra Hard: a full squad and 7–9 requirements — exact counts, a must-have card, a low-rated card to fit in, per-driver chemistry…
-    xhard: { s: [9, 10], lo: 40, hi: 90, nr: [7, 9], chem: 1, slack: 0, must: ['nat', 'team', 'chem', 'avg', 'each', 'card'], opt: ['divsx', 'champx', 'maxr', 'tierf', 'rare', 'retired', 'nowin', 'wins', 't5s', 'natsx', 'teams', 'samediv', 'minr'], ims: 4000, packs: { supersonic: 3 } },
+    xhard: { s: [9, 10], lo: 40, hi: 90, nr: [7, 9], chem: 1, slack: 0, must: ['nat', 'team', 'chem', 'avg', 'each'], opt: ['divsx', 'champx', 'maxr', 'tierf', 'rare', 'retired', 'nowin', 'wins', 't5s', 'natsx', 'teams', 'samediv', 'minr'], ims: 4000, packs: { supersonic: 3 } },
     // Insane: built from high-rated cards (specials allowed) — full 10-card squad, 10–12 requirements, nearly all exact, 85+ count, top avg.
-    insane: { s: [10, 10], lo: 40, hi: 93, nr: [10, 12], chem: 1, slack: 0, must: ['nat', 'team', 'chem', 'each', 'card', 'maxr', 'natsx', 'divsx'], opt: ['champx', 'avg', 'tierf', 'rare', 'retired', 'nowin', 'wins', 't5s', 'teams', 'samediv'], ims: 12000, packs: { supersonic: 5 } },
+    insane: { s: [10, 10], lo: 40, hi: 93, nr: [10, 12], chem: 1, slack: 0, must: ['nat', 'team', 'chem', 'each', 'maxr', 'natsx', 'divsx'], opt: ['champx', 'avg', 'tierf', 'rare', 'retired', 'nowin', 'wins', 't5s', 'teams', 'samediv'], ims: 12000, packs: { supersonic: 5 } },
     // Perfect: NOT about owning the best cards. Built around obscure drivers (low-rated, retired — bronzes most people never
     // kept), with 3–4 of them named outright, and exact chemistry from a mixed squad so it's a real puzzle to put together.
     perfect: { s: [10, 10], lo: 85, hi: 99, nr: [11, 13], chem: 1, slack: 0, must: ['nat', 'team', 'chem', 'avg', 'each', 'minr', 'natsx', 'divsx', 'champx', 'tierf'], opt: ['maxr', 'rare', 'retired', 'nowin', 'wins', 't5s', 'teams', 'samediv'], ims: 25000, packs: { supersonic: 8 } } }[diff] || null; if (!D) return null;
@@ -38539,7 +38539,12 @@ function _ctcIdea(diff, pool, obs) { const D = { easy: { s: [3, 5], lo: 0, hi: 6
     // Perfect: name 5 of the squad's rarest cards (specials first, then highest rated) as must-haves.
     // Perfect: name the obscure ones — lowest rated, retired, no wins — so you need cards most people sold long ago.
     // Perfect is a puzzle, not a shopping list: clues that only obscure cards fit, instead of naming them.
-    if (PF && !OB) sq.slice().sort((a, b) => (b.sp ? 1 : 0) - (a.sp ? 1 : 0) || b.r - a.r).slice(0, 5).forEach(pk => reqs.push({ ty: 'card', v: pk.k, l: _ctcCardL(pk), op: 'min', n: 1 }));
+    // Normal Perfect: clues about the rare cards instead of a list of them (at most one is ever named).
+    if (PF && !OB) { const ex = []; cntOf(sq.filter(c => c.sp), c => c.sp).forEach(([t, k]) => ex.push({ ty: 'sp', v: t, op: 'exact', n: k }));
+      ex.push({ ty: 'sp', v: 'any', op: 'exact', n: sq.filter(c => c.sp).length }); const hi2 = Math.max(...sq.map(c => c.r)) - 2; ex.push({ ty: 'minr', v: hi2, op: 'exact', n: sq.filter(c => c.r >= hi2).length });
+      const w = _ctcSum(sq, c => c.w); if (w > 0) ex.push({ ty: 'wins', op: 'max', n: Math.ceil(w * 1.05) }); const sn = _ctcTop(sq, c => c.nat); if (sn >= 2) ex.push({ ty: 'samenat', op: 'exact', n: sn });
+      shuf(ex).slice(0, 4).forEach(r => reqs.push(r));
+      if (Math.random() < .35) { const pk = sq.filter(c => c.sp).sort((a, b) => b.r - a.r)[0]; if (pk) reqs.push({ ty: 'card', v: pk.k, l: _ctcCardL(pk), op: 'min', n: 1 }); } }
     if (OB) { const ex = [], lowR = Math.min(...sq.filter(c => !c.sp).map(c => c.r)) + 3;
       ex.push({ ty: 'maxr', v: lowR, op: 'exact', n: sq.filter(c => c.r <= lowR).length });
       const spT = cntOf(sq.filter(c => c.sp), c => c.sp)[0]; if (spT) ex.push({ ty: 'sp', v: spT[0], op: 'exact', n: spT[1] });
@@ -38549,12 +38554,12 @@ function _ctcIdea(diff, pool, obs) { const D = { easy: { s: [3, 5], lo: 0, hi: 6
       const sn = _ctcTop(sq, c => c.nat); if (sn >= 2) ex.push({ ty: 'samenat', op: 'exact', n: sn }); const st2 = _ctcTop(sq, _ctcTm); if (st2 >= 2) ex.push({ ty: 'sameteam', op: 'exact', n: st2 });
       shuf(ex).slice(0, { easy: 1, medium: 2, hard: 3 }[diff] || 4).forEach(r => { if (!reqs.some(x => x.ty === r.ty && x.v === r.v)) reqs.push(r); });
       // at most one named card, and only sometimes
-      if (XH && Math.random() < .35) { const pk = sq.filter(c => !c.sp).sort((a, b) => a.r - b.r)[0]; if (pk) reqs.push({ ty: 'card', v: pk.k, l: _ctcCardL(pk), op: 'min', n: 1 }); } }
+      if (PF && Math.random() < .25) { const pk = sq.filter(c => !c.sp).sort((a, b) => a.r - b.r)[0]; if (pk) reqs.push({ ty: 'card', v: pk.k, l: _ctcCardL(pk), op: 'min', n: 1 }); } }
     { const seen = new Set(); for (let i = reqs.length - 1; i >= 0; i--) { const r = reqs[i], key = r.ty === 'card' ? 'card' + r.v : ['maxr', 'nats', 'teams', 'divs', 'chem', 'sp'].includes(r.ty) ? r.ty + (r.ty === 'sp' ? r.v : '') : r.ty + '|' + r.op + '|' + r.v; if (seen.has(key)) reqs.splice(i, 1); else seen.add(key); } }
     if (reqs.length < Math.min(want, D.nr[0])) continue;
     const val = sq.reduce((a, c) => a + _ckSellV(c), 0), tn = T ? byT[T][0].team : '';
     const nm = OB ? rnd([`Deep Cuts: ${A}`, `The Forgotten ${A}`, tn ? `${tn} Archives` : `The ${A} Archives`, `Back of the Grid: ${A}`, `Hidden Gems: ${A}`, `Bargain Bin: ${A}`]) : PF ? rnd([`Perfection: ${A}`, `The Holy Grail: ${A}`, tn ? `${tn} Vault` : `The ${A} Vault`, `One of One: ${A}`, `Museum Piece: ${A}`]) : IN ? rnd([`Nightmare: ${A}`, tn ? `${tn} Gauntlet` : `${A} Gauntlet`, `Final Boss: ${A}`, `The ${A} Impossible`, tn ? `${tn} Black Box` : `Black Box: ${A}`]) : rnd(diff === 'easy' ? [`${A} Roll Call`, `${A} Starter`, `First Steps: ${A}`] : diff === 'medium' ? [`${A} Connection`, tn ? `${tn} Academy` : `${A} United`, `${A} Midfield`] : XH ? [`Puzzle Box: ${A}`, tn ? `The ${tn} Files` : `The ${A} Files`, `${A} Masterclass`, tn ? `${tn} Enigma` : `${A} Enigma`, `Paddock Cipher: ${A}`] : [tn ? `${A} × ${tn} Elite` : `${A} Elite`, `Grid Legends: ${A}`, tn ? `${tn} Dynasty` : `${A} Dynasty`]);
-    const ch = { name: nm, desc: OB ? `Forgotten cards — the drivers most people sold long ago${OBX ? ', mixed with a special, and the chemistry has to fit exactly' : ''}. ${n} cards, ${reqs.length} requirements.` : PF ? `Perfect difficulty. You need these exact rare cards — no substitutes. ${n} cards, ${reqs.length} requirements.` : IN ? `Insane difficulty. Only the very best collections stand a chance. ${n} cards, ${reqs.length} requirements, almost all exact.` : XH ? `Only the sharpest collections will crack this one. ${n} cards, ${reqs.length} requirements.` : `Trade in ${n} card${_ctcS(n)} that fit the brief.`, slots: n, reqs, rew: { ims: Math.max(D.ims, Math.round(val * (PF ? 3 : IN ? 2.2 : XH ? 1.8 : 1.4) / 50) * 50), packs: Object.assign({}, D.packs), cards: [] } };
+    const ch = { name: nm, desc: OB ? `Forgotten cards — the drivers most people sold long ago${OBX ? ', mixed with a special, and the chemistry has to fit exactly' : ''}. ${n} cards, ${reqs.length} requirements.` : PF ? `Perfect difficulty. Work out which rare cards fit — every clue counts. ${n} cards, ${reqs.length} requirements.` : IN ? `Insane difficulty. Only the very best collections stand a chance. ${n} cards, ${reqs.length} requirements, almost all exact.` : XH ? `Only the sharpest collections will crack this one. ${n} cards, ${reqs.length} requirements.` : `Trade in ${n} card${_ctcS(n)} that fit the brief.`, slots: n, reqs, rew: { ims: Math.max(D.ims, Math.round(val * (PF ? 3 : IN ? 2.2 : XH ? 1.8 : 1.4) / 50) * 50), packs: Object.assign({}, D.packs), cards: [] } };
     if (!_ctcEval(sq, ch).ok) continue; // the squad it was built from must complete it
     return { ch, sq: sq.slice().sort((a, b) => b.r - a.r), val, diff }; }
   return null; }
