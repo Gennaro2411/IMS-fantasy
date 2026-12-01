@@ -37811,7 +37811,7 @@ async function _ckPackGuard() { document.querySelectorAll('#toast-stack .toast')
   try { const sd = await dbGet('settings', 'ckSpecials'); if (JSON.stringify((sd && sd.value && sd.value.list) || []) !== window._ckSpSig) window._ckPoolC = null; } catch (e) {} return true; }
 // New-version check. APP_BUILD is stamped on every commit (git pre-commit hook). Any device running a newer build records it in
 // settings/appBuild; a device whose own build is older than that number knows it's out of date. Only a real newer build can trigger it.
-const APP_BUILD = 1796166301;
+const APP_BUILD = 1796166500;
 window._appUpd = window._appUpd || { pending: false };
 async function _appVerCheck() { try { const d = await dbGet('settings', 'appBuild'), live = +((d && d.value) || 0);
     if (APP_BUILD > live) { await dbSet('settings', 'appBuild', { value: APP_BUILD }); return; }
@@ -38897,11 +38897,11 @@ window.ctcBPartAdd = function() { const B = window._ctcB; _ctcBSaveP(B); if (B.p
 window.ctcBPartDel = function() { const B = window._ctcB; if (B.parts.length < 2) return; B.parts.splice(B.pi, 1); B.pi = Math.max(0, B.pi - 1); _ctcBLoadP(B); _ctcBDraw(); };
 window.ctcBKind = function(k) { const B = window._ctcB = window._ctcB || _ctcBNew(); B.kind = k === 'grp' ? 'grp' : 'ch'; if (B.kind === 'grp') { B.name = ''; B.desc = ''; B.parts = null; B.reqs = []; B.slots = 5; B.proof = null; _ctcBP(B); } B.proof = null; _ctcBDraw(); };
 window.ctcBReset = function() { window._ctcB = _ctcBNew(); _ctcBDraw(); };
-window.ctcBCheck = async function() { const B = window._ctcB, box = document.getElementById('ctc-proof'); if (!B) return; B.proof = { busy: 1 }; if (box) box.innerHTML = _ctcProofHtml(B.proof); await new Promise(r => setTimeout(r, 30));
+window.ctcBCheck = async function() { const B = window._ctcB, box = document.getElementById('ctc-proof'); if (!B) return; const shown = ((B.proof && B.proof.sq) || []).map(x => x && x.k).filter(Boolean); B.proof = { busy: 1 }; if (box) box.innerHTML = _ctcProofHtml(B.proof); await new Promise(r => setTimeout(r, 30));
   const pool = await _ckPool(), ch = { slots: B.slots, reqs: B.reqs };
   // The squad the idea generator built (or the last squad found) still works? Then it's possible — no need to search.
-  const prev = (B.lastSq || ((B.proof && B.proof.sq) || []).map(x => x && x.k)).map(k => pool.by[k]).filter(Boolean);
-  let why = ''; if (prev.length) { const bad = _ctcEval(prev, ch).reqs.filter(x => !x.ok).map(x => _ctcReqTxt(x.r)), lost = ((B.proof && B.proof.sq) || []).length - prev.length, np = prev.filter(c => c.ctc || c.np).map(c => c.n);
+  const keys = shown.length ? shown : (B.lastSq || []), prev = keys.map(k => pool.by[k]).filter(Boolean);
+  let why = ''; if (prev.length) { const bad = _ctcEval(prev, ch).reqs.filter(x => !x.ok).map(x => _ctcReqTxt(x.r)), lost = keys.length - prev.length, np = prev.filter(c => c.ctc || c.np).map(c => c.n);
     why = [lost > 0 ? `${lost} card${lost === 1 ? '' : 's'} from the shown squad no longer exist${lost === 1 ? 's' : ''}` : '', np.length ? 'not in packs any more: ' + np.join(', ') : '', bad.length ? 'the shown squad fails: ' + bad.join(' · ') : ''].filter(Boolean).join('. '); }
   if (prev.length === B.slots && _ctcEval(prev, ch).reqs.every(x => x.ok) && prev.every(c => !c.ctc && !c.np)) { B.proof = _ctcProofOf(prev, ch, { sp: prev.some(c => c.sp) }); if (box) box.innerHTML = _ctcProofHtml(B.proof); return; }
   // Very specific challenges (Insane / Perfect) need a longer search.
