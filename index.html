@@ -35363,14 +35363,20 @@ window._stImportIncidents = async function() {
     (w.length ? w[0].values : []).forEach(([se, rn, dv, inc, t]) => { if (t) why[`${se}-${rn}-${String(dv || '').toUpperCase()}-${inc}`] = String(t).slice(0, 1200); }); } catch (e) {}
   const thr = {}; try { const t = _imsDb.exec(`SELECT season, round_no, division, incident_id, archive_thread_id FROM fia_incidents WHERE archive_thread_id IS NOT NULL AND archive_thread_id != ''`);
     (t.length ? t[0].values : []).forEach(([se, rn, dv, inc, th]) => { thr[`${se}-${rn}-${String(dv || '').toUpperCase()}-${inc}`] = String(th); }); } catch (e) {} // column only exists once the bot saves it
+  // Penalties and incidents don't always write the incident id or the driver's name the same way ("11" vs "0011",
+  // "OfflineKids" vs "Offlinekids"), which made real penalties show as NOT GUILTY. Match them loosely.
+  const _ik = (k) => String(k).replace(/-([^-]*)$/, (m, inc) => { const d = String(inc).match(/\d+/); return '-' + (d ? String(+d[0]) : String(inc).toLowerCase()); });
+  [pen, det, szr].forEach(M => Object.keys(M).forEach(key => { const nk2 = _ik(key); if (nk2 !== key && !M[nk2]) M[nk2] = M[key]; }));
+  const _pk = (M, k) => M[k] || M[_ik(k)] || {};
+  const _pa = (m, a) => { if (m[a] != null) return m[a]; const q = Object.keys(m).find(x => nk0(x) === nk0(a)); return q != null ? m[q] : undefined; };
   const r = _imsDb.exec(`SELECT incident_channel_id, season, round_no, division, incident_id, session_name, lap, reporter_discord_id, reporter_alias, description, status, reported_discord_ids, reported_aliases, created_at_ts FROM fia_incidents`);
   const J = (x) => { try { const v = JSON.parse(x || '[]'); return Array.isArray(v) ? v.map(String) : []; } catch (e) { return []; } };
   let list = (r.length ? r[0].values : []).map(([chId, se, rn, dv, inc, sess, lap, rid, ral, desc, st, rids, rals, at]) => {
-    const d = String(dv || '').toUpperCase(), k = `${se}-${rn}-${d}-${inc}`, o = pen[k] || {};
-    const drv = [...new Set([...J(rals), ...Object.keys(o)])].filter(Boolean).slice(0, 6), ra = J(rals), ri = J(rids);
+    const d = String(dv || '').toUpperCase(), k = `${se}-${rn}-${d}-${inc}`, o = _pk(pen, k);
+    const drv = [...new Set([...J(rals), ...Object.keys(o).filter(a => !J(rals).some(b => nk0(b) === nk0(a)))])].filter(Boolean).slice(0, 6), ra = J(rals), ri = J(rids);
     ra.forEach((a, i) => { if (ri[i] && !idOf[nk0(a)]) idOf[nk0(a)] = ri[i]; }); if (rid && ral && !idOf[nk0(ral)]) idOf[nk0(ral)] = String(rid);
     return { k, s: Number(se) || 0, r: Number(rn) || 0, d, sess: String(sess || ''), lap: lap == null ? '' : String(lap), rep: String(ral || ''), desc: String(desc || '').slice(0, 900), st: String(st || ''),
-      ids: [...new Set([String(rid || ''), ...J(rids)])].filter(Boolean), drv, o: drv.map(a => o[a] != null ? o[a] : null), od: drv.map(a => ((det[k] || {})[a] || []).join(' · ')), sz: drv.map(a => (szr[k] || {})[a] != null ? szr[k][a] : null), did: drv.map(a => idOf[nk0(a)] || ''), rid: String(rid || ''),
+      ids: [...new Set([String(rid || ''), ...J(rids)])].filter(Boolean), drv, o: drv.map(a => _pa(o, a) != null ? _pa(o, a) : null), od: drv.map(a => (_pa(_pk(det, k), a) || []).join(' · ')), sz: drv.map(a => _pa(_pk(szr, k), a) != null ? _pa(_pk(szr, k), a) : null), did: drv.map(a => idOf[nk0(a)] || ''), rid: String(rid || ''),
       rap: drv.map(a => rapOf(a, Number(se) || 0, Number(rn) || 0, k)), rc: drv.map(a => res[`${se}-${rn}-${d}-${nk(a)}`] || null), rrc: res[`${se}-${rn}-${d}-${nk(ral)}`] || null, hasPen: Object.keys(o).length > 0, at: Number(at) || 0, why: why[k] || '', ch: String(chId || ''), th: thr[k] || '' };
   }).filter(x => x.r > 0 && x.drv.length && x.desc.replace(/\s+/g, ' ').trim().length >= 5 && !(x.st === 'Closed' && !x.hasPen));
   // Clips + transcript-only incidents from the #fia-transcripts export (fia-clips.json, shipped with the app).
@@ -35379,11 +35385,11 @@ window._stImportIncidents = async function() {
     X.forEach(c => { const ex = byK.get(c.k);
       if (ex) { ex.clips = c.clips || []; ex.files = c.files || []; if (!ex.sess && c.sess) ex.sess = c.sess; if (!ex.lap && c.lap) ex.lap = c.lap; return; }
       if (!c.desc || c.desc.trim().length < 5) return;
-      const o = pen[c.k] || {}, pa = Object.keys(o), map = (n) => pa.find(a => nk0(a) === nk0(n)) || n;
+      const o = _pk(pen, c.k), pa = Object.keys(o), map = (n) => pa.find(a => nk0(a) === nk0(n)) || n;
       const drv = [...new Set([...(c.drv || []).map(map), ...pa])].filter(Boolean).slice(0, 6); if (!drv.length) return;
       list.push({ k: c.k, s: c.s, r: c.r, d: c.d, sess: c.sess || '', lap: c.lap || '', rep: c.rep || '', desc: c.desc.slice(0, 900), st: 'Archived', arch: 1,
-        ids: [c.repId].filter(Boolean), drv, o: drv.map(a => o[a] != null ? o[a] : null), od: drv.map(a => ((det[c.k] || {})[a] || []).join(' · ')),
-        sz: drv.map(a => (szr[c.k] || {})[a] != null ? szr[c.k][a] : null), did: drv.map(a => idOf[nk0(a)] || ''), rid: String(c.repId || ''),
+        ids: [c.repId].filter(Boolean), drv, o: drv.map(a => _pa(o, a) != null ? _pa(o, a) : null), od: drv.map(a => (_pa(_pk(det, c.k), a) || []).join(' · ')),
+        sz: drv.map(a => _pa(_pk(szr, c.k), a) != null ? _pa(_pk(szr, c.k), a) : null), did: drv.map(a => idOf[nk0(a)] || ''), rid: String(c.repId || ''),
         rap: drv.map(a => rapOf(a, c.s, c.r, c.k)), rc: drv.map(a => res[`${c.s}-${c.r}-${c.d}-${nk0(a)}`] || null), rrc: res[`${c.s}-${c.r}-${c.d}-${nk0(c.rep)}`] || null,
         hasPen: pa.length > 0, at: 0, why: why[c.k] || '', ch: '', th: thr[c.k] || '', clips: c.clips || [], files: c.files || [] }); });
   } catch (e) { console.warn('fia-clips', e); }
@@ -37805,7 +37811,7 @@ async function _ckPackGuard() { document.querySelectorAll('#toast-stack .toast')
   try { const sd = await dbGet('settings', 'ckSpecials'); if (JSON.stringify((sd && sd.value && sd.value.list) || []) !== window._ckSpSig) window._ckPoolC = null; } catch (e) {} return true; }
 // New-version check. APP_BUILD is stamped on every commit (git pre-commit hook). Any device running a newer build records it in
 // settings/appBuild; a device whose own build is older than that number knows it's out of date. Only a real newer build can trigger it.
-const APP_BUILD = 1796146678;
+const APP_BUILD = 1796147102;
 window._appUpd = window._appUpd || { pending: false };
 async function _appVerCheck() { try { const d = await dbGet('settings', 'appBuild'), live = +((d && d.value) || 0);
     if (APP_BUILD > live) { await dbSet('settings', 'appBuild', { value: APP_BUILD }); return; }
