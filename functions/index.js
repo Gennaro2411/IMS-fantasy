@@ -141,3 +141,29 @@ exports.imsFiaClips = onSchedule({ schedule: 'every 6 hours', region: 'europe-we
   await defDoc.set({ value: D }, { merge: true });
   console.log('[fia clips]', Object.keys(threads).length, 'threads checked,', added, 'incidents updated');
 });
+
+// ===== Profile pictures: every 3 hours, keep everyone's picture current and permanent =====
+// For every team (and driver) linked to Discord: asks Discord for their current avatar with the bot token, copies
+// the image into Storage (avatars/<discordId>_<hash>) and points the app at that copy. So pictures update even for
+// people who never log out, and a picture never disappears: the copy stays until they get a new one. Pictures an
+// admin set by hand (any other link) are never touched. Uses the same DISCORD_BOT_TOKEN secret as the FIA clips.
+exports.imsAvatars = onSchedule({ schedule: 'every 3 hours', region: 'europe-west2', timeoutSeconds: 540, memory: '512MiB', maxInstances: 1, retryCount: 0, secrets: [DISCORD_BOT_TOKEN] }, async () => {
+  const H0 = { Authorization: 'Bot ' + DISCORD_BOT_TOKEN.value(), 'User-Agent': 'IMS-fantasy-avatars (1.0)' };
+  const get = async (url) => { for (let i = 0; i < 5; i++) { const r = await fetch(url, { headers: H0 }); if (r.status === 429) { const w = ((await r.json().catch(() => ({}))).retry_after || 1) * 1000 + 200; await new Promise(res => setTimeout(res, w)); continue; } if (!r.ok) return null; return r.json(); } return null; };
+  const ours = (u) => !u || /cdn\.discordapp\.com\/avatars\//.test(u) || /\/o\/avatars%2F/.test(u);   // only pictures that came from Discord
+  const urlOf = (p) => `https://firebasestorage.googleapis.com/v0/b/fantasy-ims.firebasestorage.app/o/${encodeURIComponent(p)}?alt=media&token=${TOKEN}`;
+  const [have] = await bucket.getFiles({ prefix: 'avatars/' }); const stored = new Set(have.map(f => f.name));
+  const [teams, drivers] = await Promise.all([db.collection('teams').get(), db.collection('drivers').get()]);
+  const ids = new Set(); teams.docs.concat(drivers.docs).forEach(d => { const x = d.data() || {}; if (x.discordId) ids.add(String(x.discordId)); });
+  const pic = {};
+  for (const id of ids) { const u = await get(`${API}/users/${id}`); if (!u || !u.avatar) continue;   // no Discord avatar → keep what they have
+    const ext = u.avatar.startsWith('a_') ? 'gif' : 'png', path = `avatars/${id}_${u.avatar}.${ext}`;
+    if (!stored.has(path)) { try { const r = await fetch(`https://cdn.discordapp.com/avatars/${id}/${u.avatar}.${ext}?size=256`); if (!r.ok) continue;
+        await bucket.file(path).save(Buffer.from(await r.arrayBuffer()), { resumable: false, contentType: 'image/' + ext, metadata: { cacheControl: 'public, max-age=31536000', metadata: { firebaseStorageDownloadTokens: TOKEN } } }); stored.add(path); } catch (e) { continue; } }
+    pic[id] = urlOf(path); await new Promise(res => setTimeout(res, 120)); }
+  let n = 0;
+  for (const [col, snap, field] of [['teams', teams, 'discordAvatar'], ['drivers', drivers, 'discordAvatar']]) for (const d of snap.docs) { const x = d.data() || {}, want = pic[String(x.discordId || '')];
+    if (!want || x[field] === want || !ours(x[field]) || (col === 'drivers' && x.photo)) continue;
+    await d.ref.update({ [field]: want }); await db.collection('_snapQ').doc(`${col}_${d.id}`).set({ col, id: d.id, at: Date.now() }); n++; }
+  console.log(`avatars: ${Object.keys(pic).length} checked, ${n} updated`);
+});

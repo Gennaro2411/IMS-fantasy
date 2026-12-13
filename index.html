@@ -8551,7 +8551,7 @@ async function handleDiscordCallback() {
       const teams = await dbGetAll('teams');
       const team = teams.find(t => t.userId === userId);
       if (team) {
-        await dbSet('teams', team.id, {...team, discordId, discordAvatar, discordUsername});
+        await dbSet('teams', team.id, {...team, discordId, discordAvatar: discordAvatar || team.discordAvatar || null, discordUsername});
         currentUser = { userId: team.userId, name: team.playerName, teamName: team.teamName };
         _saveSession(currentUser);
         document.getElementById('login-overlay').style.display = 'none';
@@ -8571,7 +8571,8 @@ async function handleDiscordCallback() {
     let team = teams.find(t => t.discordId === discordId);
 
     if (team) {
-      await dbSet('teams', team.id, {...team, discordAvatar, discordUsername});
+      // Keep their picture unless Discord gives us a new one (a Discord account with no avatar used to wipe it).
+      await dbSet('teams', team.id, {...team, discordAvatar: discordAvatar || team.discordAvatar || null, discordUsername});
       completeLogin(team);
       return true;
     }
@@ -8579,7 +8580,7 @@ async function handleDiscordCallback() {
     // Check username match
     const usernameMatch = teams.find(t => t.playerName.toLowerCase() === discordUsername.toLowerCase());
     if (usernameMatch) {
-      await dbSet('teams', usernameMatch.id, {...usernameMatch, discordId, discordAvatar, discordUsername});
+      await dbSet('teams', usernameMatch.id, {...usernameMatch, discordId, discordAvatar: discordAvatar || usernameMatch.discordAvatar || null, discordUsername});
       completeLogin(usernameMatch);
       return true;
     }
@@ -37992,7 +37993,7 @@ async function _ckPackGuard() { document.querySelectorAll('#toast-stack .toast')
   try { const sd = await dbGet('settings', 'ckSpecials'); if (JSON.stringify((sd && sd.value && sd.value.list) || []) !== window._ckSpSig) window._ckPoolC = null; } catch (e) {} return true; }
 // New-version check. APP_BUILD is stamped on every commit (git pre-commit hook). Any device running a newer build records it in
 // settings/appBuild; a device whose own build is older than that number knows it's out of date. Only a real newer build can trigger it.
-const APP_BUILD = 1797097177;
+const APP_BUILD = 1797176926;
 window._appUpd = window._appUpd || { pending: false };
 async function _appVerCheck() { try { const d = await dbGet('settings', 'appBuild'), live = +((d && d.value) || 0);
     if (APP_BUILD > live) { await dbSet('settings', 'appBuild', { value: APP_BUILD }); return; }
