@@ -5338,6 +5338,12 @@ body.ck-lock>header,body.ck-lock>main,body.ck-lock #mobile-nav{visibility:hidden
     </div>
     <div id="admin-tab-settings" class="section">
       <div class="card">
+        <div class="card-title"><div class="dot"></div>🏆 End of season rewards</div>
+        <p class="text-muted" style="margin-bottom:10px;font-size:.82rem">Final fantasy standings (same points as the leaderboard, test accounts left out). Ties share the higher position. Press Preview, check it, then Send. Each player can only be paid once per season, so pressing Send twice is safe.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px"><label class="text-muted" style="font-size:.8rem">Season <input id="srw-season" type="number" value="8" style="width:70px;padding:6px;border-radius:8px"></label><button class="btn" onclick="srwPreview()">👀 Preview</button><button class="btn btn-gold" onclick="srwSend()">🎁 Send rewards</button></div>
+        <div id="srw-out"></div>
+      </div>
+      <div class="card">
         <div class="card-title"><div class="dot"></div>🚪 Sign-out reports</div>
         <p class="text-muted" style="margin-bottom:10px">When someone is signed out without pressing Log out, the reason and their device are sent here the next time they sign in.</p>
         <button class="btn btn-secondary btn-sm" style="margin-bottom:8px" onclick="renderSignOutReports()">Load reports</button>
@@ -16350,6 +16356,38 @@ const RW_FROM = Date.UTC(2026, 10, 13, 19, 20); // only rounds settled after thi
 // [from, to, packs, label, IM$]
 const RW_TABLE = [[1, 1, ['jumbo', 'supersonic', 'pickSp'], '🏆 Round winner', 10000], [2, 2, ['supersonic', 'supersonic', 'pickG'], '🥈 2nd', 6500], [3, 3, ['supersonic', 'gold', 'pickG'], '🥉 3rd', 4500],
   [4, 5, ['supersonic', 'gold'], '4th–5th', 3000], [6, 10, ['supersonic', 'gold'], '6th–10th', 2000], [11, 25, ['gold', 'gold'], '11th–25th', 1000], [26, 50, ['gold', 'mixed'], '26th–50th', 500], [51, 9999, ['mixed', 'silver'], '51st+', 250]];
+// ── End of season rewards: [from, to, packs, label, IM$] ──
+const SRW_TABLE = [
+  [1, 1, ['jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'chpk', 'chpk', 'chpk', 'chpk', 'chpk', 'chpk', 'chpk', 'chpk', 'chpk', 'chpk', 'pickSp', 'pickSp', 'pickSp', 'pickSp', 'pickSp', 'pickSp', 'pickSp', 'pickSp', 'pickSp', 'pickSp', 'spcl', 'spcl', 'spcl', 'spcl', 'spcl', 'spcl', 'spcl', 'spcl', 'spcl', 'spcl', 'p83', 'p83', 'p83', 'p83', 'p83'], '🏆 Season Champion', 5000000],
+  [2, 2, ['jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'chpk', 'chpk', 'chpk', 'chpk', 'chpk', 'chpk', 'chpk', 'pickSp', 'pickSp', 'pickSp', 'pickSp', 'pickSp', 'pickSp', 'spcl', 'spcl', 'spcl', 'spcl', 'spcl', 'spcl', 'spcl', 'p83', 'p83', 'p83', 'p83'], '🥈 2nd', 3500000],
+  [3, 3, ['jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'chpk', 'chpk', 'chpk', 'chpk', 'chpk', 'pickSp', 'pickSp', 'pickSp', 'pickSp', 'spcl', 'spcl', 'spcl', 'spcl', 'spcl', 'p83', 'p83', 'p83'], '🥉 3rd', 2500000],
+  [4, 4, ['jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'chpk', 'chpk', 'chpk', 'chpk', 'pickSp', 'pickSp', 'pickSp', 'spcl', 'spcl', 'spcl', 'spcl', 'p83', 'p83'], '4th', 1750000],
+  [5, 5, ['jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'chpk', 'chpk', 'chpk', 'pickSp', 'pickSp', 'pickSp', 'spcl', 'spcl', 'spcl', 'p83', 'p83'], '5th', 1400000],
+  [6, 7, ['jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'chpk', 'chpk', 'pickSp', 'pickSp', 'spcl', 'spcl', 'spcl', 'p83', 'p83'], '6th–7th', 1000000],
+  [8, 10, ['jumbo', 'jumbo', 'jumbo', 'jumbo', 'jumbo', 'chpk', 'chpk', 'pickSp', 'spcl', 'spcl', 'p83', 'p83'], '8th–10th', 750000],
+  [11, 25, ['jumbo', 'jumbo', 'jumbo', 'chpk', 'spcl', 'spcl', 'p83', 'pickG'], '11th–25th', 300000],
+  [26, 50, ['jumbo', 'jumbo', 'spcl', 'p83', 'pickG'], '26th–50th', 120000],
+  [51, 100, ['jumbo', 'supersonic', 'spcl', 'p83'], '51st–100th', 50000],
+  [101, 9999, ['supersonic', 'supersonic', 'p83', 'gold'], '101st+', 20000]];
+const _srwFor = pos => SRW_TABLE.find(r => pos >= r[0] && pos <= r[1]);
+const _srwPk = L => Object.entries(L.reduce((m, p) => (m[p] = (m[p] || 0) + 1, m), {})).map(([p, n]) => `${n > 1 ? n + '× ' : ''}${esc((CK_PACKS[p] || {}).n || p)}`).join(', ');
+async function _srwStand() { const [teams, races] = await Promise.all([dbGetAll('teams', { fresh: true }), dbGetAll('races', { fresh: true })]);
+  const L = teams.filter(t => t && !t.testAccount && t.userId).map(t => ({ t, p: races.reduce((s, r) => s + (window.fantasyTeamRacePts(t, r, races) || 0), 0) })).filter(x => x.p > 0).sort((a, b) => b.p - a.p);
+  L.forEach((x, i) => { x.pos = i && L[i - 1].p === x.p ? L[i - 1].pos : i + 1; }); return L; }
+window.srwPreview = async function() { if (!adminLoggedIn) return; const out = document.getElementById('srw-out'); out.innerHTML = '⏳ Working out standings…';
+  const L = await _srwStand(), se = document.getElementById('srw-season').value, done = ((await _dbGetRaw('settings', 'seasonRewards').catch(() => null)) || {}).value || {}, paid = done['s' + se] || {};
+  const tot = L.reduce((a, x) => a + _srwFor(x.pos)[4], 0);
+  out.innerHTML = `<div class="text-muted" style="font-size:.8rem;margin-bottom:6px">${L.length} players · ${tot.toLocaleString()} IM$ in total · ${Object.keys(paid).length} already paid</div>
+    <div style="overflow-x:auto;max-height:420px;overflow-y:auto"><table style="width:100%;border-collapse:collapse;font-size:.8rem">${L.map(x => { const R = _srwFor(x.pos);
+      return `<tr style="border-bottom:1px solid var(--border)${x.pos <= 10 ? ';background:rgba(247,207,85,.07)' : ''}"><td style="padding:5px;font-weight:800">P${x.pos}</td><td>${esc(x.t.teamName || x.t.playerName || '?')}</td><td style="text-align:right">${Math.round(x.p)} pts</td><td style="padding-left:8px">${R[4].toLocaleString()} IM$ + ${_srwPk(R[2])}</td><td>${paid[x.t.userId] ? '✅' : ''}</td></tr>`; }).join('')}</table></div>`; };
+window.srwSend = async function() { if (!adminLoggedIn) return; const se = document.getElementById('srw-season').value, out = document.getElementById('srw-out');
+  customConfirm(`Send Season ${esc(se)} rewards to every player now? Their packs land in My Packs and the IM$ goes straight on their balance.`, async () => { try {
+    out.innerHTML = '⏳ Sending…'; const L = await _srwStand(), rd = await _dbGetRaw('settings', 'seasonRewards').catch(() => null), D = Object.assign({}, (rd && rd.value) || {}), P = D['s' + se] = Object.assign({}, D['s' + se] || {}); let n = 0;
+    for (const x of L) { const u = x.t.userId; if (P[u]) continue; const R = _srwFor(x.pos), c = await _betLoadCoins(u), K = c.cards = c.cards || { inv: {} }; K.srw = K.srw || {}; if (K.srw['s' + se]) { P[u] = x.pos; continue; }
+      const t = Date.now(), b = 'srw' + se + '_' + t.toString(36), from = `🏆 Season ${se} final reward — you finished P${x.pos}${x.pos === 1 ? ' and won the season!' : x.pos <= 3 ? ' on the podium!' : x.pos <= 10 ? ' in the top 10!' : ''}`;
+      K.gifts = (K.gifts || []).concat(R[2].map(p => ({ p, from, t, b }))); K.srw['s' + se] = x.pos; c.balance = (c.balance || 0) + R[4]; c.rwIms = (c.rwIms || 0) + R[4];
+      await dbSet('coins', u, { cards: K, balance: c.balance, rwIms: c.rwIms }); P[u] = x.pos; n++; if (n % 10 === 0) { out.innerHTML = `⏳ Sent ${n}…`; await dbSet('settings', 'seasonRewards', { value: D }); } }
+    await dbSet('settings', 'seasonRewards', { value: D }); out.innerHTML = `<div class="alert alert-success">✅ Season ${esc(se)} rewards sent to ${n} player${n === 1 ? '' : 's'}.</div>`; } catch (e) { out.innerHTML = `<div class="alert alert-error">❌ ${esc(e.message || e)} — press Send again, anyone already paid is skipped.</div>`; } }); };
 const _rwIm = R => R && R[4] ? ` + <i class="imc"></i> ${R[4].toLocaleString()}` : '';
 const _rwFor = pos => RW_TABLE.find(r => pos >= r[0] && pos <= r[1]);
 function _rwRank(race, teams, races) { const T = (teams || []).filter(t => t && !t.testAccount && t.userId);
@@ -17332,13 +17370,13 @@ window.qcRun = function() { const out = document.getElementById('qc-out'); if (!
   const best = Object.fromEntries(ks.map(k => [k, 0])), worst = { ...best }, cnt = { ...best }, gap = Object.fromEntries(ks.map(k => [k, []]));
   const body = list.map(r => { const ts = ks.map(k => r.t[k]).filter(x => x != null), lo = Math.min(...ts), hi = Math.max(...ts), many = ts.length >= 2;
     return `<tr><td style="white-space:nowrap">S${esc(r.se)} · ${esc(r.tr)}</td>${ks.map(k => { const t = r.t[k]; if (t == null) return '<td class="text-muted" style="text-align:center">–</td>';
-      cnt[k]++; const f = many && t === lo, w = many && t === hi && hi !== lo; if (f) best[k]++; if (w) worst[k]++; if (many) gap[k].push(t - lo);
+      cnt[k]++; const f = many && t === lo, w = many && t === hi && hi !== lo; if (f) best[k]++; if (w) worst[k]++; if (many) { const o = ks.filter(j => j !== k && r.t[j] != null).map(j => r.t[j]); gap[k].push(t - o.reduce((x, y) => x + y, 0) / o.length); }
       return `<td style="text-align:center;font-variant-numeric:tabular-nums;font-weight:${f ? 800 : 500};background:${f ? 'rgba(34,197,94,.22)' : w ? 'rgba(239,68,68,.22)' : 'transparent'};color:${f ? '#4ade80' : w ? '#f87171' : 'inherit'}">${_qcF(t)} <span style="font-size:.62rem;opacity:.6">${esc(r.d[k] || '')}</span>${many && !f ? `<div style="font-size:.68rem;opacity:.75">+${(t - lo).toFixed(3)}</div>` : ''}</td>`; }).join('')}</tr>`; }).join('');
-  const avg = a => a.length ? (a.reduce((x, y) => x + y, 0) / a.length).toFixed(3) : '–';
+  const avg = a => { if (!a.length) return '–'; const v = a.reduce((x, y) => x + y, 0) / a.length; return `<b style="color:${v < 0 ? '#4ade80' : '#f87171'}">${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(3)}s</b>`; };
   out.innerHTML = (miss.length ? `<div class="alert alert-error">No quali times found for: ${miss.map(k => esc(want.find(w => resolve(w) === k) || k)).join(', ')}</div>` : '')
     + (!list.length ? '<div class="text-muted">No shared quali sessions.</div>' : `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.82rem">
       <thead><tr><th style="text-align:left;padding:6px">Race</th>${ks.map(k => `<th style="padding:6px">${esc(name[k])}</th>`).join('')}</tr>
-      <tr class="text-muted" style="font-size:.72rem"><td style="padding:4px 6px">🟢 fastest · 🔴 slowest · avg gap</td>${ks.map(k => `<td style="text-align:center;padding:4px"><span style="color:#4ade80">${best[k]}</span> · <span style="color:#f87171">${worst[k]}</span> · +${avg(gap[k])}s<div>${cnt[k]} sessions</div></td>`).join('')}</tr></thead>
+      <tr class="text-muted" style="font-size:.72rem"><td style="padding:4px 6px">Fastest · Slowest · vs the rest</td>${ks.map(k => `<td style="text-align:center;padding:4px">Fastest <span style="color:#4ade80">${best[k]}</span> · Slowest <span style="color:#f87171">${worst[k]}</span><div>vs the rest ${avg(gap[k])}</div><div>${cnt[k]} sessions</div></td>`).join('')}</tr></thead>
       <tbody>${body}</tbody></table></div>`); };
 window.showAdminTab = function(tab, btn) { const si = document.getElementById('adm-search'); if (si && si.value) { si.value = ''; admSearch(''); }
   document.querySelectorAll('#admin-panel .section').forEach(s=>s.classList.remove('active'));
@@ -38148,7 +38186,7 @@ async function _ckPackGuard() { document.querySelectorAll('#toast-stack .toast')
   try { const sd = await dbGet('settings', 'ckSpecials'); if (JSON.stringify((sd && sd.value && sd.value.list) || []) !== window._ckSpSig) window._ckPoolC = null; } catch (e) {} return true; }
 // New-version check. APP_BUILD is stamped on every commit (git pre-commit hook). Any device running a newer build records it in
 // settings/appBuild; a device whose own build is older than that number knows it's out of date. Only a real newer build can trigger it.
-const APP_BUILD = 1797260319;
+const APP_BUILD = 1797267353;
 window._appUpd = window._appUpd || { pending: false };
 async function _appVerCheck() { try { const d = await dbGet('settings', 'appBuild'), live = +((d && d.value) || 0);
     if (APP_BUILD > live) { await dbSet('settings', 'appBuild', { value: APP_BUILD }); return; }
