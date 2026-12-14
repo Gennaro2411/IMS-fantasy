@@ -4962,6 +4962,7 @@ body.ck-lock>header,body.ck-lock>main,body.ck-lock #mobile-nav{visibility:hidden
   </div>
   <div id="admin-panel" style="display:none">
     <div id="admin-self-grant" style="margin-bottom:10px"></div>
+    <div style="position:relative;margin-bottom:10px"><input id="adm-search" type="search" placeholder="🔍 Search admin (e.g. merge, licences, quali, odds)" oninput="admSearch(this.value)" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--card,#111);color:inherit;font-size:.95rem"><div id="adm-search-n" class="text-muted" style="font-size:.75rem;margin-top:4px"></div></div>
     <div class="tabs">
       <button class="tab active" onclick="showAdminTab('drivers',this)">Drivers</button>
       <button class="tab" onclick="showAdminTab('constructors',this)">Constructors</button>
@@ -5305,6 +5306,14 @@ body.ck-lock>header,body.ck-lock>main,body.ck-lock #mobile-nav{visibility:hidden
       </div>
     </div>
     <div id="admin-tab-career" class="section">
+      <div class="card">
+        <div class="card-title"><div class="dot"></div>⏱ Quali comparison</div>
+        <p class="text-muted" style="margin-bottom:10px;font-size:.82rem">Pick up to 5 drivers (needs the league .db loaded). Every race where at least two of them set a quali time is shown. Green = fastest of the group that race, red = slowest.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px"><input class="qc-n" list="qc-names" onfocus="if(!document.getElementById('qc-names').children.length&&_imsDb)qcFill()" placeholder="Driver 1" style="flex:1 1 140px;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--card,#111);color:inherit"><input class="qc-n" list="qc-names" onfocus="if(!document.getElementById('qc-names').children.length&&_imsDb)qcFill()" placeholder="Driver 2" style="flex:1 1 140px;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--card,#111);color:inherit"><input class="qc-n" list="qc-names" onfocus="if(!document.getElementById('qc-names').children.length&&_imsDb)qcFill()" placeholder="Driver 3" style="flex:1 1 140px;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--card,#111);color:inherit"><input class="qc-n" list="qc-names" onfocus="if(!document.getElementById('qc-names').children.length&&_imsDb)qcFill()" placeholder="Driver 4" style="flex:1 1 140px;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--card,#111);color:inherit"><input class="qc-n" list="qc-names" onfocus="if(!document.getElementById('qc-names').children.length&&_imsDb)qcFill()" placeholder="Driver 5" style="flex:1 1 140px;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--card,#111);color:inherit"></div>
+        <datalist id="qc-names"></datalist>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px"><select id="qc-season" style="padding:8px;border-radius:8px"><option value="">All seasons</option></select><label class="text-muted" style="font-size:.8rem"><input type="checkbox" id="qc-all"> include races with only one of them</label><button class="btn btn-primary" onclick="qcRun()">Compare</button><button class="btn" onclick="qcFill()">↻ Load names</button></div>
+        <div id="qc-out"></div>
+      </div>
       <div class="card">
         <div class="card-title"><div class="dot"></div>🧭 Driver career lookup</div>
         <p class="text-muted" style="margin-bottom:12px">Every team, division and role a driver has had, season by season, straight from the loaded .db (pre-season and academy rows shown separately). Needs the .db loaded (Add Points → 📂 Load Database).</p>
@@ -17287,7 +17296,51 @@ window.adminLogin = async function() {
   }
 };
 
-window.showAdminTab = function(tab, btn) {
+// ── Admin search: show every card (across all tabs) that matches ──
+window.admSearch = function(q) { q = String(q || '').trim().toLowerCase(); const P = document.getElementById('admin-panel'); if (!P) return; const secs = P.querySelectorAll('.section'), n = document.getElementById('adm-search-n');
+  if (!q) { secs.forEach(s => { s.style.display = ''; s.querySelectorAll(':scope > .card').forEach(c => c.style.display = ''); }); if (n) n.textContent = ''; return; }
+  const words = q.split(/\s+/); let hits = 0;
+  secs.forEach(s => { let any = 0; s.querySelectorAll(':scope > .card').forEach(c => { const t = c.querySelector('.card-title'), tt = (t ? t.textContent : '').toLowerCase(), all = c.textContent.toLowerCase();
+      const ok = words.every(w => tt.includes(w)) || words.every(w => all.includes(w)); c.style.display = ok ? '' : 'none'; if (ok) { any++; hits++; } });
+    s.style.display = any ? 'block' : 'none'; });
+  if (n) n.textContent = hits ? `${hits} section${hits === 1 ? '' : 's'} found` : 'Nothing found'; };
+// ── Quali comparison (from the league .db) ──
+const _qcT = v => { v = String(v || '').trim().replace(',', '.'); if (!v) return null; let t; if (v.includes(':')) { const [m, x] = v.split(':'); t = +m * 60 + +x; } else t = +v; return t > 20 && t < 400 ? t : null; };
+const _qcF = t => { const m = Math.floor(t / 60), x = (t - m * 60).toFixed(3).padStart(6, '0'); return m ? `${m}:${x}` : x; };
+window.qcFill = function() { if (!_imsDb) return void (document.getElementById('qc-out').innerHTML = '<div class="alert alert-error">Load the league .db first.</div>');
+  const q = sql => { const r = _imsDb.exec(sql); return r.length ? r[0].values : []; };
+  document.getElementById('qc-names').innerHTML = q("SELECT DISTINCT COALESCE(NULLIF(col_f,''),col_e) n FROM inputs_rows WHERE col_h!='' ORDER BY n COLLATE NOCASE").map(r => `<option value="${esc(r[0])}">`).join('');
+  const se = q("SELECT DISTINCT col_a FROM inputs_rows").map(r => r[0]).filter(x => /^\d+$/.test(x)).sort((a, b) => b - a), sel = document.getElementById('qc-season'), cur = sel.value;
+  sel.innerHTML = '<option value="">All seasons</option>' + se.map(x => `<option value="${x}">Season ${x}</option>`).join(''); sel.value = cur; };
+window.qcRun = function() { const out = document.getElementById('qc-out'); if (!_imsDb) return void (out.innerHTML = '<div class="alert alert-error">Load the league .db first.</div>');
+  if (!document.getElementById('qc-names').children.length) qcFill();
+  // Part names work too: "gen" → gennaro1173, "dabfoot" → Lord DabFoot. Picks the driver with the most quali sessions.
+  const cnt0 = {}; (_imsDb.exec("SELECT COALESCE(NULLIF(col_f,''),col_e), COUNT(*) FROM inputs_rows WHERE col_h!='' GROUP BY 1")[0] || { values: [] }).values.forEach(([n, c]) => { const k = _wdNorm(n); cnt0[k] = (cnt0[k] || 0) + c; });
+  const resolve = w => { const k = _wdNorm(w), K = Object.keys(cnt0); if (cnt0[k]) return k; const by = f => K.filter(f).sort((a, b) => cnt0[b] - cnt0[a])[0];
+    return by(x => x.startsWith(k)) || by(x => x.split(/[^a-z0-9]+/).some(p => p.startsWith(k))) || by(x => x.includes(k)) || k; };
+  const inp = [...document.querySelectorAll('.qc-n')].filter(i => i.value.trim()), want = inp.map(i => i.value.trim()), keys = [...new Set(want.map(resolve))];
+  if (keys.length < 2) return void (out.innerHTML = '<div class="alert alert-error">Pick at least 2 drivers.</div>');
+  const S = document.getElementById('qc-season').value, all = document.getElementById('qc-all').checked;
+  const rows = _imsDb.exec(`SELECT col_a, col_ad, col_c, COALESCE(NULLIF(col_f,''),col_e), col_h, rowid FROM inputs_rows WHERE col_h!=''${S ? ` AND col_a='${S}'` : ''}`); const V = rows.length ? rows[0].values : [];
+  const name = {}, races = {}, order = [];
+  V.forEach(([se, tr, dv, nm, qt, rid]) => { if (!/^\d+$/.test(se) || !/^[DE]\d$/.test(_normDbDiv(dv))) return; const k = _wdNorm(nm); if (!keys.includes(k)) return; const t = _qcT(qt); if (t == null) return; name[k] = name[k] || nm;
+    // one row per weekend (season + track), whatever division each driver raced in; their fastest time counts
+    const rk = se + '|' + tr; if (!races[rk]) { races[rk] = { se, tr, rid, t: {}, d: {} }; order.push(rk); } races[rk].rid = Math.max(races[rk].rid, rid);
+    if (races[rk].t[k] == null || t < races[rk].t[k]) { races[rk].t[k] = t; races[rk].d[k] = _normDbDiv(dv); } });
+  const miss = keys.filter(k => !name[k]); inp.forEach(i => { const k = resolve(i.value.trim()); if (name[k]) i.value = name[k]; }); const ks = keys.filter(k => name[k]);
+  const list = order.map(r => races[r]).filter(r => Object.keys(r.t).length >= (all ? 1 : 2)).sort((a, b) => (+b.se || 0) - (+a.se || 0) || b.rid - a.rid);
+  const best = Object.fromEntries(ks.map(k => [k, 0])), worst = { ...best }, cnt = { ...best }, gap = Object.fromEntries(ks.map(k => [k, []]));
+  const body = list.map(r => { const ts = ks.map(k => r.t[k]).filter(x => x != null), lo = Math.min(...ts), hi = Math.max(...ts), many = ts.length >= 2;
+    return `<tr><td style="white-space:nowrap">S${esc(r.se)} · ${esc(r.tr)}</td>${ks.map(k => { const t = r.t[k]; if (t == null) return '<td class="text-muted" style="text-align:center">–</td>';
+      cnt[k]++; const f = many && t === lo, w = many && t === hi && hi !== lo; if (f) best[k]++; if (w) worst[k]++; if (many) gap[k].push(t - lo);
+      return `<td style="text-align:center;font-variant-numeric:tabular-nums;font-weight:${f ? 800 : 500};background:${f ? 'rgba(34,197,94,.22)' : w ? 'rgba(239,68,68,.22)' : 'transparent'};color:${f ? '#4ade80' : w ? '#f87171' : 'inherit'}">${_qcF(t)} <span style="font-size:.62rem;opacity:.6">${esc(r.d[k] || '')}</span>${many && !f ? `<div style="font-size:.68rem;opacity:.75">+${(t - lo).toFixed(3)}</div>` : ''}</td>`; }).join('')}</tr>`; }).join('');
+  const avg = a => a.length ? (a.reduce((x, y) => x + y, 0) / a.length).toFixed(3) : '–';
+  out.innerHTML = (miss.length ? `<div class="alert alert-error">No quali times found for: ${miss.map(k => esc(want.find(w => resolve(w) === k) || k)).join(', ')}</div>` : '')
+    + (!list.length ? '<div class="text-muted">No shared quali sessions.</div>' : `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.82rem">
+      <thead><tr><th style="text-align:left;padding:6px">Race</th>${ks.map(k => `<th style="padding:6px">${esc(name[k])}</th>`).join('')}</tr>
+      <tr class="text-muted" style="font-size:.72rem"><td style="padding:4px 6px">🟢 fastest · 🔴 slowest · avg gap</td>${ks.map(k => `<td style="text-align:center;padding:4px"><span style="color:#4ade80">${best[k]}</span> · <span style="color:#f87171">${worst[k]}</span> · +${avg(gap[k])}s<div>${cnt[k]} sessions</div></td>`).join('')}</tr></thead>
+      <tbody>${body}</tbody></table></div>`); };
+window.showAdminTab = function(tab, btn) { const si = document.getElementById('adm-search'); if (si && si.value) { si.value = ''; admSearch(''); }
   document.querySelectorAll('#admin-panel .section').forEach(s=>s.classList.remove('active'));
   document.querySelectorAll('#admin-panel .tab').forEach(t=>t.classList.remove('active'));
   document.getElementById('admin-tab-'+tab).classList.add('active');
@@ -38095,7 +38148,7 @@ async function _ckPackGuard() { document.querySelectorAll('#toast-stack .toast')
   try { const sd = await dbGet('settings', 'ckSpecials'); if (JSON.stringify((sd && sd.value && sd.value.list) || []) !== window._ckSpSig) window._ckPoolC = null; } catch (e) {} return true; }
 // New-version check. APP_BUILD is stamped on every commit (git pre-commit hook). Any device running a newer build records it in
 // settings/appBuild; a device whose own build is older than that number knows it's out of date. Only a real newer build can trigger it.
-const APP_BUILD = 1797257360;
+const APP_BUILD = 1797260319;
 window._appUpd = window._appUpd || { pending: false };
 async function _appVerCheck() { try { const d = await dbGet('settings', 'appBuild'), live = +((d && d.value) || 0);
     if (APP_BUILD > live) { await dbSet('settings', 'appBuild', { value: APP_BUILD }); return; }
