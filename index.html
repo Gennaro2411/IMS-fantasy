@@ -5504,6 +5504,18 @@ body.ck-lock>header,body.ck-lock>main,body.ck-lock #mobile-nav{visibility:hidden
         <div class="form-group"><label>Keep this driver</label><select id="merge-keep-select"></select></div>
         <div class="form-group"><label>Merge &amp; delete this duplicate</label><select id="merge-del-select"></select></div>
         <button class="btn" style="background:#2a0a0a;color:var(--red);border:1px solid var(--red)" onclick="mergeDuplicateDrivers()">🔀 Merge Drivers</button>
+        <hr style="border:none;border-top:1px solid var(--border);margin:14px 0">
+        <div class="card-title" style="font-size:1rem">🔁 Driver changed their name</div>
+        <p class="text-muted" style="margin-bottom:10px;font-size:.82rem">e.g. ceetee19 → ceetee. Keeps everything on one driver: the fantasy driver keeps its id (picks, points, price) and gets the new name; if an import already made a new duplicate it's merged in; every player's cards, wishlists, locks, Original Cards, special cards and card stats move to the new name; future imports recognise both names.</p>
+        <div class="form-group"><label>Driver (old name)</label><select id="rn-old-select"></select></div>
+        <div class="form-group"><label>New name</label><input id="rn-new" type="text" placeholder="e.g. ceetee"></div>
+        <button class="btn btn-primary" onclick="driverRenamed()">🔁 Rename driver</button>
+        <div id="rn-msg" style="margin-top:10px"></div>
+        <hr style="border:none;border-top:1px solid var(--border);margin:14px 0">
+        <div class="card-title" style="font-size:1rem">🪪 Licences</div>
+        <p class="text-muted" style="margin-bottom:10px;font-size:.82rem">Market drivers only. <b>Suggest from .db</b> ranks everyone in their division this season (average points per race, wins, podiums) and gives a licence: L0 = D0, L1 = D1, L2 = D2, L3 = D3/E3. The top of a division moves up one, the bottom moves down one. Tap a driver, then tap a row to move them. Nothing is saved until you press Save.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="btn btn-primary" onclick="licSuggest()">✨ Suggest from .db</button><button class="btn" onclick="licLoad()">↩️ Load saved</button><button class="btn btn-primary" onclick="licSave()">💾 Save</button></div>
+        <div id="lic-msg"></div><div id="lic-board"></div>
         <div id="merge-msg" style="margin-top:10px"></div>
         <hr style="border:none;border-top:1px solid var(--border);margin:14px 0">
         <p class="text-muted" style="margin-bottom:10px;font-size:.82rem">Import created stray <code>driver_reserve_…</code> duplicates (e.g. lots of the same person, or a driver who fell off the market)? This scans every driver, groups them by name, and merges duplicates into one — preferring the real seated driver over auto-created reserves. Results, points and ownership are preserved. ⚠ Permanent.</p>
@@ -8983,6 +8995,7 @@ window.populateMergeSelects = async function() {
   const k = document.getElementById('merge-keep-select'), del = document.getElementById('merge-del-select');
   if (k) k.innerHTML = opts;
   if (del) del.innerHTML = opts;
+  const rn = document.getElementById('rn-old-select'); if (rn) rn.innerHTML = '<option value="">— pick the driver —</option>' + opts;
   const purge = document.getElementById('purge-driver-select');
   if (purge) purge.innerHTML = '<option value="">— pick a driver —</option>' + opts;
   const moved = document.getElementById('movedriver-select');
@@ -9072,6 +9085,86 @@ window.clearMovedDriver = async function() {
   sendNtfyNotification('🔄 Driver Moved Divisions', esc(driver.name) + ' has moved to ' + curDiv + '. If you had them, the slot has been cleared and you\'ve been refunded ' + refundNote + '. Re-sign them in their new division or spend it elsewhere.', '🔄');
   msg.innerHTML = '<div class="alert alert-success">✔ Cleared ' + esc(driver.name) + ' from ' + cleared + ' team(s), refunding $' + Math.round(totalRefunded*10)/10 + 'M total (' + refundNote + ' each). Players notified.</div>';
 };
+// ── Licences: L0–L3 per market driver ──
+window._lic = window._lic || { by: {}, why: {}, sel: null, ds: [] };
+const _LICS = ['L0', 'L1', 'L2', 'L3'], _licDivL = dv => ({ D0: 'L0', D1: 'L1', D2: 'L2', D3: 'L3', E3: 'L3' })[dv] || null;
+const _licSay = (t, c) => { const m = document.getElementById('lic-msg'); if (m) m.innerHTML = t ? `<div class="alert alert-${c || 'info'}">${t}</div>` : ''; };
+window.licLoad = async function() { if (!adminLoggedIn) return; const L = window._lic; L.ds = await dbGetAll('drivers', { fresh: true });
+  const d = await _dbGetRaw('settings', 'licences').catch(() => null), v = (d && d.value) || {}; L.by = Object.assign({}, v.by || {}); L.why = Object.assign({}, v.why || {}); L.sel = null;
+  L.ds.forEach(x => { if (!L.by[x.id]) { L.by[x.id] = _licDivL(_normDbDiv(x.division)) || 'L3'; L.why[x.id] = L.why[x.id] || 'No saved licence, using current division'; } });
+  _licSay(Object.keys(v.by || {}).length ? '' : 'Nothing saved yet. Showing current divisions; press ✨ Suggest to rank them.'); licDraw(); };
+window.licSuggest = async function() { if (!adminLoggedIn) return; const L = window._lic;
+  if (!_imsDb) return _licSay('Load the league .db first (Database section), then press Suggest again.', 'error');
+  if (!L.ds.length) L.ds = await dbGetAll('drivers', { fresh: true });
+  const PTS = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1], q = (sql) => { const r = _imsDb.exec(sql); return r.length ? r[0].values : []; };
+  const seas = q("SELECT DISTINCT col_a FROM inputs_rows").map(r => +r[0]).filter(n => n > 0), S = Math.max(...seas);
+  const rows = q(`SELECT col_c, COALESCE(NULLIF(col_f,''), col_e), COALESCE(NULLIF(col_ao,''), col_n) FROM inputs_rows WHERE col_a='${S}'`);
+  // per driver: main division this season and their results there
+  const per = {}; rows.forEach(([dv, nm, fin]) => { dv = _normDbDiv(dv); if (!_licDivL(dv)) return; const k = _wdNorm(nm); if (!k) return; const f = parseInt(fin);
+    const P = per[k] = per[k] || { n: nm, dv: {} }, D = P.dv[dv] = P.dv[dv] || { r: 0, pts: 0, w: 0, pd: 0, fs: 0, fc: 0 };
+    D.r++; if (f > 0) { D.pts += PTS[f - 1] || 0; if (f === 1) D.w++; if (f <= 3) D.pd++; D.fs += f; D.fc++; } });
+  const main = {}; Object.entries(per).forEach(([k, P]) => { const [dv, D] = Object.entries(P.dv).sort((a, b) => b[1].r - a[1].r)[0]; main[k] = { dv, ...D, ppr: D.pts / D.r, avg: D.fc ? D.fs / D.fc : 99 }; });
+  // rank inside each division by points per race (wins, then podiums break ties)
+  const byDiv = {}; Object.entries(main).forEach(([k, m]) => (byDiv[m.dv] = byDiv[m.dv] || []).push(k));
+  Object.values(byDiv).forEach(ks => { ks.sort((a, b) => main[b].ppr - main[a].ppr || main[b].w - main[a].w || main[b].pd - main[a].pd); ks.forEach((k, i) => { main[k].rk = i + 1; main[k].of = ks.length; }); });
+  // Competitive divisions: lots of winners or a tight top 4 means nobody is really dominant, so don't split them up.
+  const comp = {}; Object.entries(byDiv).forEach(([dv, ks]) => { const T = ks.filter(k => main[k].r >= 3), win = T.filter(k => main[k].w).length, a = T[0] && main[T[0]].ppr, b = T[1] && main[T[1]].ppr, d4 = T[3] && main[T[3]].ppr;
+    comp[dv] = (win >= 4 || (a && d4 && a / d4 < 1.35)) ? { lead: a && b && a / b >= 1.2 ? T[0] : null, why: win >= 4 ? win + ' different winners' : 'tight top 4' } : null; });
+  let up = 0, dn = 0, miss = 0, held = 0;
+  L.ds.forEach(d => { const keys = [d.name, ...(d.oldNames || [])].map(_wdNorm), k = keys.find(x => main[x]); const m = k && main[k];
+    if (!m) { L.by[d.id] = _licDivL(_normDbDiv(d.division)) || 'L3'; L.why[d.id] = `No S${S} results found, kept on current division`; miss++; return; }
+    const base = _LICS.indexOf(_licDivL(m.dv)), p = (m.rk - 1) / Math.max(1, m.of - 1); let i = base, tag = '';
+    const C = comp[m.dv], hit = m.r >= 3 && base > 0 && (p <= 0.12 || m.w >= 3 || (m.w >= 2 && p <= 0.25));
+    if (hit && C && C.lead !== k) { tag = ` · = kept, ${m.dv} is competitive (${C.why})`; held++; }
+    else if (hit) { i--; tag = ' · ⬆ dominant'; up++; }
+    else if (m.r >= 3 && base < 3 && !m.w && (p >= 0.65 || m.ppr < 2 || (m.avg >= 14 && m.pd === 0))) { i++; tag = ' · ⬇ struggled'; dn++; }
+    L.by[d.id] = _LICS[i]; L.why[d.id] = `S${S} ${m.dv}: ${m.rk}/${m.of} · ${m.ppr.toFixed(1)} pts/race · ${m.w}W ${m.pd}P · avg P${m.avg.toFixed(1)} · ${m.r} races${tag}`; });
+  L.sel = null; _licSay(`Season ${S}: ${up} moved up, ${held} held back in competitive divisions (${Object.entries(comp).filter(x => x[1]).map(x => x[0]).join(', ') || 'none'}), ${dn} moved down, ${miss} had no results this season. Check them, swap any you disagree with, then Save.`, 'success'); licDraw(); };
+window.licPick = function(id) { const L = window._lic; L.sel = L.sel === id ? null : id; licDraw(); };
+window.licMove = function(lv) { const L = window._lic; if (!L.sel) return; L.by[L.sel] = lv; L.why[L.sel] = (L.why[L.sel] || '').replace(/ · ✋ moved by admin$/, '') + ' · ✋ moved by admin'; L.sel = null; licDraw(); };
+window.licDraw = function() { const L = window._lic, el = document.getElementById('lic-board'); if (!el) return;
+  const nm = Object.fromEntries(L.ds.map(d => [d.id, d])), cols = { L0: '#e10600', L1: '#ff8a00', L2: '#2f9bff', L3: '#22c55e' };
+  el.innerHTML = _LICS.map(lv => { const ids = Object.keys(L.by).filter(id => L.by[id] === lv && nm[id]).sort((a, b) => (nm[a].name || '').localeCompare(nm[b].name || ''));
+    return `<div onclick="licMove('${lv}')" style="border:1px solid ${L.sel ? cols[lv] : 'var(--border)'};border-left:4px solid ${cols[lv]};border-radius:10px;padding:8px;margin-bottom:8px;cursor:${L.sel ? 'pointer' : 'default'};background:var(--card,#111)">
+      <div style="font-weight:800;margin-bottom:6px;color:${cols[lv]}">${lv} <span class="text-muted" style="font-weight:500;font-size:.78rem">${lv === 'L3' ? 'D3 / E3' : 'D' + lv[1]} · ${ids.length} drivers${L.sel ? ' · tap to move here' : ''}</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">${ids.map(id => { const d = nm[id], pic = d.photo || d.discordAvatar || '', on = L.sel === id;
+        return `<div onclick="event.stopPropagation();licPick('${id}')" title="${esc(L.why[id] || '')}" style="display:flex;align-items:center;gap:6px;padding:4px 8px 4px 4px;border-radius:999px;cursor:pointer;background:${on ? cols[lv] : 'rgba(255,255,255,.06)'};color:${on ? '#000' : 'inherit'};font-size:.8rem">
+          ${pic ? `<img src="${esc(pic)}" onerror="this.style.visibility='hidden'" style="width:24px;height:24px;border-radius:50%;object-fit:cover">` : `<span style="width:24px;height:24px;border-radius:50%;background:#333;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem">${esc((d.name || '?')[0])}</span>`}
+          <span>${esc(d.name)}</span>${/⬆/.test(L.why[id] || '') ? '<span style="color:#22c55e">▲</span>' : /⬇/.test(L.why[id] || '') ? '<span style="color:#ef4444">▼</span>' : ''}${/✋/.test(L.why[id] || '') ? '✋' : ''}</div>`; }).join('') || '<span class="text-muted" style="font-size:.8rem">Nobody</span>'}</div></div>`; }).join('')
+    + (L.sel && nm[L.sel] ? `<div class="text-muted" style="font-size:.8rem">Selected <b>${esc(nm[L.sel].name)}</b>: ${esc(L.why[L.sel] || '')}</div>` : '<div class="text-muted" style="font-size:.78rem">Hover or tap a driver to see why they got their licence.</div>'); };
+window.licSave = async function() { if (!adminLoggedIn) return; const L = window._lic; if (!Object.keys(L.by).length) return _licSay('Nothing to save yet.', 'error');
+  await dbSet('settings', 'licences', { value: { by: L.by, why: L.why, at: Date.now() } }); _licSay('💾 Licences saved.', 'success'); };
+window.driverRenamed = async function() { if (!adminLoggedIn) return; const msg = document.getElementById('rn-msg'), say = (t, c) => { msg.innerHTML = `<div class="alert alert-${c || 'info'}">${t}</div>`; };
+  const oldId = (document.getElementById('rn-old-select') || {}).value, nn = ((document.getElementById('rn-new') || {}).value || '').trim(); if (!oldId || !nn) return say('Pick the driver and type the new name.', 'error');
+  const all = await dbGetAll('drivers', { fresh: true }), od = all.find(d => d.id === oldId); if (!od) return say('Driver not found — refresh.', 'error');
+  const oldName = od.name, ok = _wdNorm(oldName), nk = _wdNorm(nn); if (ok === nk) return say('That is the same name.', 'error');
+  const dupe = all.find(d => d.id !== oldId && (_wdNorm(d.name) === nk || _normName(d.name) === _normName(nn)));
+  customConfirm(`Rename <b>${esc(oldName)}</b> → <b>${esc(nn)}</b>?${dupe ? `<br>The duplicate "${esc(dupe.name)}" will be merged into them.` : ''}<br>Every player's ${esc(oldName)} cards move to ${esc(nn)}.`, async () => {
+    try { say('⏳ Renaming…');
+      // 1) fantasy driver keeps its id, takes the new name, remembers the old one
+      await dbSet('drivers', oldId, { ...od, name: nn, oldNames: [...new Set([...(od.oldNames || []), oldName])] });
+      // 2) rename list (cards + future imports)
+      const rd = await _dbGetRaw('settings', 'driverRenames').catch(() => null), R = Object.assign({}, (rd && rd.value) || {}); Object.keys(R).forEach(k => { if (_wdNorm(R[k]) === ok) R[k] = nn; }); R[ok] = nn;
+      await dbSet('settings', 'driverRenames', { value: R });
+      // 3) cards: move every key "<old>" / "<old>~special" to the new name in every wallet and card setting
+      const mv = (k) => k === ok ? nk : k.startsWith(ok + '~') ? nk + k.slice(ok.length) : k;
+      const moveMap = (m, sum) => { if (!m || typeof m !== 'object' || Array.isArray(m)) return [m, false]; let ch = false; const o = {}; Object.entries(m).forEach(([k, v]) => { const k2 = mv(k); if (k2 !== k) ch = true; o[k2] = (o[k2] != null && sum && typeof v === 'number') ? o[k2] + v : (o[k2] != null ? o[k2] : v); }); return [o, ch]; };
+      const coins = await dbGetAll('coins', { fresh: true }).catch(() => []); let w = 0;
+      for (const c of coins) { const K = (c && c.cards) || null; if (!K) continue; let ch = false; const K2 = Object.assign({}, K);
+        ['inv', 'dex', 'pull', 'trc', 'trr'].forEach(f => { const [o, x] = moveMap(K[f], f === 'inv' || f === 'pull'); if (x) { K2[f] = o; ch = true; } });
+        const [lk, x1] = moveMap(K.lock, true); if (x1) { K2.lock = lk; ch = true; }
+        if (Array.isArray(K.wish) && K.wish.some(k => mv(k) !== k)) { K2.wish = K.wish.map(mv); ch = true; }
+        if (ch) { await dbSet('coins', c.id, { cards: K2 }); w++; } }
+      const fix = async (id, fn) => { const d = await _dbGetRaw('settings', id).catch(() => null); if (!d || !d.value) return; const v = fn(JSON.parse(JSON.stringify(d.value))); if (v) await dbSet('settings', id, { value: v }); };
+      await fix('ckSpecials', v => { let ch = false; (v.list || []).forEach(x => { if (x.k === ok) { x.k = nk; ch = true; } }); return ch && v; });
+      await fix('ckFirst', v => { const [o, x] = moveMap(v); return x && o; });
+      await fix('ckRateLock', v => { const [o, x] = moveMap(v); return x && o; });
+      await fix('ckFreeze', v => { let ch = false; ['sr', 'st'].forEach(p => { if (v[p]) { const [o, x] = moveMap(v[p]); if (x) { v[p] = o; ch = true; } } }); return ch && v; });
+      const cl = await _dbGetRaw('settings', 'ckCtc').catch(() => null); if (cl && cl.value) { const s0 = JSON.stringify(cl.value), s1 = s0.replace(new RegExp('"v":"' + ok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(~[^"]*)?"', 'g'), (m, t) => '"v":"' + nk + (t || '') + '"'); if (s1 !== s0) { await dbSet('settings', 'ckCtc', { value: JSON.parse(s1) }); window._ctcC = null; } }
+      window._ckPoolC = null; say(`✅ ${esc(oldName)} is now <b>${esc(nn)}</b>. Cards moved in ${w} wallet${w === 1 ? '' : 's'}.${dupe ? ' Now merging the duplicate…' : ''}`, 'success');
+      // 4) an import already made a separate "new name" driver → merge it into the renamed one (results, points, picks)
+      if (dupe) { if (typeof populateMergeSelects === 'function') await populateMergeSelects(); const ks = document.getElementById('merge-keep-select'), ds = document.getElementById('merge-del-select'); if (ks && ds) { ks.value = oldId; ds.value = dupe.id; mergeDuplicateDrivers(); } }
+    } catch (e) { say('❌ ' + esc(e.message || e), 'error'); } }); };
 window.mergeDuplicateDrivers = async function() {
   const msg = document.getElementById('merge-msg');
   const keepId = document.getElementById('merge-keep-select').value;
@@ -17659,6 +17752,10 @@ window.importFromSheet = async function() {
   const existing = await dbGetAll('drivers');
   const existingMap = {};
   existing.forEach(d => { existingMap[_normName(d.name)] = d; });
+  // Drivers renamed in admin keep their doc: match their old names and the rename list as well.
+  const _rnDoc = await dbGet('settings', 'driverRenames').catch(() => null), _rn = (_rnDoc && _rnDoc.value) || {};
+  existing.forEach(d => (d.oldNames || []).forEach(o => { if (!existingMap[_normName(o)]) existingMap[_normName(o)] = d; }));
+  Object.entries(_rn).forEach(([ok, nn]) => { const d = existing.find(x => _wdNorm(x.name) === ok || (x.oldNames || []).some(o => _wdNorm(o) === ok)); if (d && !existingMap[_normName(nn)]) existingMap[_normName(nn)] = d; });
 
   // For each imported driver:
   // - if name matches existing → update division only, preserve ID/photo
@@ -17666,7 +17763,7 @@ window.importFromSheet = async function() {
   // - any existing driver NOT in the sheet → delete
   const sheetNames = new Set(drivers.map(d => _normName(d.name)));
 
-  const toDelete = existing.filter(d => !sheetNames.has(_normName(d.name)));
+  const toDelete = existing.filter(d => !sheetNames.has(_normName(d.name)) && !(d.oldNames || []).some(o => sheetNames.has(_normName(o))) && ![...sheetNames].some(n => existingMap[n] === d));
   const ops = [];
   const divisionChanges = []; // track drivers who changed division
 
@@ -37708,8 +37805,13 @@ async function _ckPool() {
   // Freeze (settings/ckFreeze): ratings and/or teams held at a snapshot until admin unfreezes. Drivers not in the
   // snapshot (new to the league) still move — ratings only until they reach Silver (55), then they stay there.
   const FZ = window._ckNoFrz ? {} : ((await dbGet('settings', 'ckFreeze').catch(() => null)) || {}).value || {}; window._ckFZ = FZ;
+  // Renamed drivers (settings/driverRenames {oldKey: newName}): their results under the old name and the new name are one card.
+  const RN = ((await dbGet('settings', 'driverRenames').catch(() => null)) || {}).value || {}; window._ckRN = RN; const ST = Object.assign({}, W.stats || {});
+  Object.entries(RN).forEach(([ok, nn]) => { const nk = _wdNorm(nn); if (!ST[ok] || ok === nk) return; const a = ST[ok], b = ST[nk];
+    if (!b) ST[nk] = Object.assign({}, a, { n: nn }); else { const m = Object.assign({}, b); Object.keys(a).forEach(f => { if (typeof a[f] === 'number' && typeof b[f] === 'number') m[f] = a[f] + b[f]; else if (m[f] == null) m[f] = a[f]; }); ST[nk] = m; }
+    delete ST[ok]; if (!dBy[nk] && dBy[ok]) dBy[nk] = dBy[ok]; });
   const RL = window._ckRL, list = [], by = {};
-  Object.entries(W.stats || {}).forEach(([k, s]) => { if (!s || !s.n) return; const b = WORDLE_BASE[k], d = dBy[k];
+  Object.entries(ST).forEach(([k, s]) => { if (!s || !s.n) return; const b = WORDLE_BASE[k], d = dBy[k];
     const w = s.w || 0, p = Math.round(s.p || 0), pd = Math.max((b ? b[2] || 0 : 0) + (s.pd8 || 0), s.pdA || 0, w);
     const t5 = Math.max(s.t5 != null ? s.t5 : Math.round(pd * 1.6), pd), ch = Math.max(s.ch || 0, chBy[k] || 0), pl = s.pl || 0, R = _ckRate(w, pd, t5, p, ch, pl);
     const rr = R.r, c = { k, n: String((d && d.name) || s.n).replace(/^\[[^\]]*\]\s*/, ''), w, pd, t5, p, ch, pl, r: rr, sc: R.sc, raw: R.raw, t5e: s.t5 == null, calc: rr, nat: (typeof _natFix === 'function' ? _natFix(s.n, s.nat) : s.nat) || '',
@@ -37993,7 +38095,7 @@ async function _ckPackGuard() { document.querySelectorAll('#toast-stack .toast')
   try { const sd = await dbGet('settings', 'ckSpecials'); if (JSON.stringify((sd && sd.value && sd.value.list) || []) !== window._ckSpSig) window._ckPoolC = null; } catch (e) {} return true; }
 // New-version check. APP_BUILD is stamped on every commit (git pre-commit hook). Any device running a newer build records it in
 // settings/appBuild; a device whose own build is older than that number knows it's out of date. Only a real newer build can trigger it.
-const APP_BUILD = 1797176926;
+const APP_BUILD = 1797257360;
 window._appUpd = window._appUpd || { pending: false };
 async function _appVerCheck() { try { const d = await dbGet('settings', 'appBuild'), live = +((d && d.value) || 0);
     if (APP_BUILD > live) { await dbSet('settings', 'appBuild', { value: APP_BUILD }); return; }
