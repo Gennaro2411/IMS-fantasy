@@ -4161,9 +4161,9 @@
     .ck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
     .ck-empty{padding:30px;text-align:center;color:#8b8fb8}
     .ck-fil{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 12px}.ck-fil button{border:1px solid rgba(255,255,255,.12);cursor:pointer;font:inherit;font-weight:800;font-size:.72rem;color:#a5a9d6;background:rgba(255,255,255,.04);padding:6px 11px;border-radius:999px}.ck-fil button.on{color:#fff;border-color:transparent;background:linear-gradient(110deg,#6f74e8,#a779e6 55%,#f0487a)}
-    .ck-feed{display:flex;flex-direction:column;gap:6px;margin-top:6px}
-    .ck-fr{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:13px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px rgba(255,210,74,.3)}.ck-fr.t-dia{box-shadow:inset 0 0 0 1px #7fe9ff;background:linear-gradient(100deg,rgba(127,233,255,.12),transparent 60%)}
-    .ck-fr-r{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font:italic 900 1.3rem/1 'Barlow Condensed',sans-serif;color:#1a1206;background:linear-gradient(140deg,#fff3b8,#ffc800)}.ck-fr.t-dia .ck-fr-r{background:linear-gradient(140deg,#e3fbff,#7c86ff);color:#0b0a14}
+    .ck-feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px;margin-top:6px}.ck-feed>.wl-sh,.ck-feed>.ck-empty,.ck-feed>.ck-fine{grid-column:1/-1}
+    .ck-fr{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:13px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px rgba(255,210,74,.3)}.ck-fr.t-dia{box-shadow:inset 0 0 0 1px #7fe9ff;background:linear-gradient(100deg,rgba(127,233,255,.12),transparent 60%)}
+    .ck-fr-r{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font:italic 900 1.3rem/1 'Barlow Condensed',sans-serif;color:#1a1206;background:linear-gradient(140deg,#fff3b8,#ffc800)}.ck-fr.t-dia .ck-fr-r{background:linear-gradient(140deg,#e3fbff,#7c86ff);color:#0b0a14}
     .ck-fr-t{flex:1;min-width:0;display:flex;flex-direction:column}.ck-fr-t b{font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ck-fr-t small{font-size:.7rem;color:#8b8fb8}.ck-fr-t u{text-decoration:none;color:#d5d7f5}.ck-fr em{font-style:normal;font-size:.68rem;color:#8b8fb8}
     /* opening */
     .ck-ov{position:fixed;inset:0;z-index:10060;display:grid;place-items:center;padding:14px;overflow:auto;background:radial-gradient(70% 60% at 50% 40%,#1d1440,#07060f 72%);opacity:0;transition:opacity .2s}.ck-ov.in{opacity:1}
@@ -30242,7 +30242,7 @@ window.maybeShowSeasonEndCabinet = async function() {
     // Fingerprint of what this player would be shown. Includes their trophies AND their finishing
     // position, so a verdict that changes either re-pops the cabinet; an unchanged result doesn't.
     const fingerprint = JSON.stringify({ w: won.map(t => t.label).sort(), pos: myPtsPos, vpos: (myValTop>0?myValPos:-1), fz: myFanZone ? (myFanZone.name||'y') : null });
-    if (!window._forceSeasonCabinet && localStorage.getItem(seenKey) === fingerprint) {
+    if (!window._forceSeasonCabinet && localStorage.getItem(seenKey)) { // shown once per season, never again (even if positions shift)
       console.log('[SEASON CABINET] unchanged since last shown — not re-popping. forceSeasonCabinet() to preview.');
       return;
     }
@@ -38936,7 +38936,7 @@ async function renderCardsGame(el) {
   else if (tab === 'ctc') { body += await _ctcTab(pool, c); }
   else if (tab === 'trade') { body += await _trTab(pool, c); }
   else if (tab === 'rich') { body += await _ckRichHtml(pool, me); }
-  else if (tab === 'feed') { if (!window._ckFeed || _now() - window._ckFeed.at > 3 * 60e3) { const rows = await _ckAgg('ckAggFeed', 5 * 60e3, async () => { const all = await _gmNoTestCoins(await dbGetAll('coins').catch(() => [])); const rows = []; all.forEach(x => (x && x.cardPulls || []).forEach(p => rows.push(Object.assign({ uid: x.userId }, p)))); rows.sort((a, b) => (b.t || 0) - (a.t || 0)); return rows.filter(p => (pool.by[p.k] || {}).sp).slice(0, 60); }); window._ckFeed = { at: _now(), rows }; }
+  else if (tab === 'feed') { if (!window._ckFeed || _now() - window._ckFeed.at > 60e3) { const rows = await _ckAgg('ckAggFeed', 2 * 60e3, async () => { const all = await _gmNoTestCoins(await dbGetAll('coins', { fresh: true }).catch(() => [])); const rows = []; all.forEach(x => (x && x.cardPulls || []).forEach(p => rows.push(Object.assign({ uid: x.userId }, p)))); rows.sort((a, b) => (b.t || 0) - (a.t || 0)); return rows.filter(p => (pool.by[p.k] || {}).sp).slice(0, 60); }); window._ckFeed = { at: _now(), rows }; }
     const rows = window._ckFeed.rows.filter(p => (pool.by[p.k] || {}).sp), ago = (t) => { const s = (Date.now() - t) / 1e3; return s < 3600 ? Math.max(1, Math.round(s / 60)) + 'm ago' : s < 86400 ? Math.round(s / 3600) + 'h ago' : Math.round(s / 86400) + 'd ago'; };
     body += `<div class="ck-feed"><div class="wl-sh"><span>Everyone's special pulls</span><small>newest first${_ckAgo('ckAggFeed') ? ' · ' + _ckAgo('ckAggFeed') : ''}</small></div>${rows.length ? rows.map(p => { const card = pool.by[p.k], r = card ? card.r : p.r, t = _ckTier(Math.max(r, p.r)).id;
       const SC = card && card.sp && { cent: ['#ff3b3b', '#ffd36b'], champ: ['#ffd24a', '#fff3c4'], dotd: ['#ff6a3d', '#ffd27a'], tots: ['#3b5bff', '#f5cf5a'], rb: ['#ff2bd6', '#00f0ff'], bday: ['#ff6ec4', '#ffd666'], bad: ['#ff2a2a', '#2f6bff'], gs: ['#ffd84a', '#00e5ff'], hh: ['#ff3b5c', '#ffffff'], fw: ['#d6aa3c', '#fff6d8'], mom: ['#a779e6', '#f3e8ff'] }[card.sp];
