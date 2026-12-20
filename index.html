@@ -6129,9 +6129,11 @@ window.logoTap = function() {
 // Makes the TOTS CTCs by itself the first time an admin opens the app (once — never again after it has made them).
 window._totsAuto = async function() { try { if (!adminLoggedIn || window._totsAutoRan) return; window._totsAutoRan = 1;
   const done = await _dbGetRaw('settings', 'totsCtcMade').catch(() => null); if (done && done.value) return;
-  const c = await _dbGetRaw('settings', 'ckCtc').catch(() => null); if (((c && c.value && c.value.list) || []).some(x => x.kind === 'grp' && x.sec === 'Team of the Season' && x.on)) return;
+  const c = await _dbGetRaw('settings', 'ckCtc').catch(() => null); if (((c && c.value && c.value.list) || []).some(x => x.kind === 'grp' && / TOTS$/.test(x.name || '') && x.on)) return;
   await ckTotsCtc(true); } catch (e) { console.warn('TOTS CTC auto', e); } };
-window.revealAdminEntry = function() { setTimeout(() => window._totsAuto && window._totsAuto(), 8000);
+window._totsSecFix = async function() { try { if (!adminLoggedIn) return; const c = await _dbGetRaw('settings', 'ckCtc').catch(() => null), L = (c && c.value && c.value.list) || []; let n = 0;
+  L.forEach(x => { if (x.sec === 'Team of the Season') { x.sec = 'Driver Cards'; n++; } }); if (n) { await _ctcSave(L); showToast(`Moved ${n} TOTS CTC${n === 1 ? '' : 's'} into Driver Cards.`, 'success'); _ckRender && _ckRender(); } } catch (e) {} };
+window.revealAdminEntry = function() { setTimeout(() => window._totsSecFix && window._totsSecFix(), 3000); setTimeout(() => window._totsAuto && window._totsAuto(), 8000);
   const a = document.getElementById('nav-admin-btn'); if (a) a.style.display='';
   const m = document.getElementById('mobile-admin-btn'); if (m) m.style.display='';
 };
@@ -38214,11 +38216,11 @@ window.ckTotsCtc = async function(auto) { if (!adminLoggedIn) return; const _cc 
     for (const [pi, p] of plan.entries()) { const baseK = p.b.base || p.x.k, gid = 'g' + (t + pi).toString(36) + 't', parts = [];
       for (const [i, df] of p.diffs.entries()) { let I = null; for (let a = 0; a < 6 && !I; a++) I = _ctcIdeaDrv(pool, baseK, df) || _ctcIdea(df, pool, false); if (I) parts.push({ df, I }); }
       if (!parts.length) continue; const nm = `${p.b.n} TOTS`.slice(0, 40);
-      list.unshift({ id: gid, kind: 'grp', name: nm, sec: 'Team of the Season', desc: `Complete every part to earn ${p.b.n}'s ${p.x.note || ''} TOTS card (${p.x.r}).`.slice(0, 200), rew: { ims: 0, packs: {}, cards: [p.b.k] }, exp: 0, on: true, t: t + pi });
+      list.unshift({ id: gid, kind: 'grp', name: nm, sec: 'Driver Cards', desc: `Complete every part to earn ${p.b.n}'s ${p.x.note || ''} TOTS card (${p.x.r}).`.slice(0, 200), rew: { ims: 0, packs: {}, cards: [p.b.k] }, exp: 0, on: true, t: t + pi });
       parts.forEach(({ df, I }, i) => list.push({ id: gid + 'p' + i, grp: gid, name: `${df === 'perfect' ? 'Perfect' : 'Insane'}: ${I.ch.name}`.slice(0, 40), desc: '', slots: I.ch.slots, reqs: I.ch.reqs.map(r => Object.assign({}, r)), rew: { ims: 0, packs: {}, cards: [] }, max: 1, exp: 0, on: true, t: t + pi }));
       const e = L2.find(y => y.id === p.x.id); if (e) e.ctc = 1; made++; }
     await _ctcSave(list); await dbSet('settings', 'ckSpecials', { value: { list: L2 } }); if (made) await dbSet('settings', 'totsCtcMade', { value: { at: Date.now(), n: made } }); window._ckPoolC = null; try { dbInvalidate('settings'); } catch (e) {} window._ctcC = { at: _now(), list };
-    say(made ? `🧩 ${made} TOTS CTC${made === 1 ? '' : 's'} made and <b>live</b> in the CTC tab under <b>Team of the Season</b>.` : '❌ The generator couldn\'t build any parts. Press the button again.', made ? 'success' : 'error'); _ckRender && _ckRender(); } catch (e) { say('❌ ' + esc(e.message || String(e)), 'error'); } });
+    say(made ? `🧩 ${made} TOTS CTC${made === 1 ? '' : 's'} made and <b>live</b> in the CTC tab under <b>Driver Cards</b>.` : '❌ The generator couldn\'t build any parts. Press the button again.', made ? 'success' : 'error'); _ckRender && _ckRender(); } catch (e) { say('❌ ' + esc(e.message || String(e)), 'error'); } });
   } catch (e) { say('❌ ' + esc(e.message || String(e)), 'error'); } };
 window.ckSpOdds = async function(ty) { const el = document.getElementById('ck-spodds'); if (!el) return; const sd = await _dbGetRaw('settings', 'ckSpecials').catch(() => null), pool = await _ckPool();
   const L = ((sd && sd.value && sd.value.list) || []).filter(x => x.ty === ty && !x.ctc).map(x => ({ x, b: pool.by[x.k] })).filter(o => o.b); if (!L.length) return void (el.innerHTML = '<p class="text-muted">No cards of this type yet.</p>');
