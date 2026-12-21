@@ -4248,15 +4248,38 @@ body.ck-lock>header,body.ck-lock>main,body.ck-lock #mobile-nav{visibility:hidden
 @media (max-width:760px){.ckx-ix{grid-template-columns:1fr 1fr}.ckx-sr{grid-column:1/-1}.ckx-ix select:last-child{grid-column:1/-1}}
 .ckx-locked{display:grid;gap:6px;place-items:center;padding:70px 20px;text-align:center;color:#9a9cc0}.ckx-locked b{color:#fff;font-size:1.1rem}
 @media (max-width:760px){.ckx-hero{grid-template-columns:1fr;padding:22px 18px 18px;border-radius:22px}.ckx-fan{display:none}.ckx-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.ckx .wd-modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible}.ckx .wd-modes button{flex-direction:column;gap:4px;min-width:0;padding:9px 2px!important;font-size:.58rem!important;letter-spacing:.02em!important;white-space:normal;text-align:center;line-height:1.15}}
-.rw{margin:0 0 16px;padding:16px;border-radius:20px;background:radial-gradient(80% 120% at 100% 0,rgba(240,72,122,.16),transparent 60%),linear-gradient(170deg,#15122b,#0b0a14 72%);box-shadow:inset 0 0 0 1px rgba(124,134,255,.28)}
-.lb-awards .rw{margin:14px 0 0;padding:14px 0 0;border-radius:0;background:none;box-shadow:none;border-top:1px solid rgba(255,255,255,.08)}
-.rw-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:12px}.rw-k{font:800 .74rem/1 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#b9beff}.rw-h small{color:#9a9cc0;font-size:.75rem}
-.rw-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rw-pod{padding:10px 6px 8px;border-radius:14px;text-align:center;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
-.rw-p1{background:linear-gradient(180deg,rgba(255,210,74,.16),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px rgba(255,210,74,.55),0 10px 30px -18px #ffd24a}.rw-p2{box-shadow:inset 0 0 0 1px rgba(201,210,220,.45)}.rw-p3{box-shadow:inset 0 0 0 1px rgba(205,127,50,.5)}
-.rw-pod>b{display:block;font:800 .74rem/1.2 system-ui,sans-serif;color:#fff;margin-bottom:6px}.rw-pks{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
-.rw-p{position:relative;width:42px;height:58px}.rw-p .ckp.sm{position:absolute;left:0;top:0;transform:scale(.4565);transform-origin:top left}.rw-p .ckp-body b{display:none}.rw-p>i{position:absolute;right:-6px;bottom:-4px;padding:1px 5px;border-radius:8px;background:#0b0a14;border:1px solid #f5cf5a;color:#ffd75e;font:900 .6rem/1.3 system-ui;font-style:normal}
-.rw-rest{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;margin-top:10px}.rw-rest div{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.03);font-size:.78rem}.rw-rest b{color:#fff}.rw-rest span{color:#c9cbe8;text-align:right}
-.rw-me{margin-top:10px;padding:9px 12px;border-radius:12px;background:rgba(124,134,255,.1);box-shadow:inset 0 0 0 1px rgba(124,134,255,.3);font-size:.82rem;color:#e7e8ff}.rw-me span{color:#9a9cc0;font-size:.72rem}.rw-f{margin-top:8px;font-size:.7rem;color:#9a9cc0}.rw-f a{color:#b9beff}
+.rw{margin:4px 0 22px}
+.lb-awards .rw{margin:14px 0 0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.08)}
+.rw-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-bottom:12px}
+.rw-h b{font:italic 900 1.5rem/1.1 'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--text)}
+.rw-h small{color:var(--muted);font-size:.78rem}
+.rw-h{position:relative;padding-right:76px}
+.rw-x{position:absolute;right:0;top:-2px;min-height:34px;padding:0 16px;border-radius:99px;border:1px solid rgba(124,134,255,.35);background:rgba(124,134,255,.1);color:#d5d7f5;font:800 .78rem/1 'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+.rw-x:hover{background:rgba(124,134,255,.22)}
+.rw.shut>:not(.rw-h),.rw.shut .rw-h small{display:none}.rw.shut .rw-h{margin-bottom:0;min-height:34px;align-items:center}
+.rw-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rw-pod{--c:255,200,0;padding:14px 8px 12px;border-radius:22px;text-align:center;border:1px solid rgba(var(--c),.4);border-bottom:4px solid rgb(var(--c));background:radial-gradient(120% 70% at 50% 0%,rgba(var(--c),.13),transparent 70%),linear-gradient(170deg,#17142c,#0c0b15)}
+.rw-p2{--c:201,210,220}.rw-p3{--c:205,127,50}
+.rw-pod>b{display:block;font:italic 900 1.15rem/1.2 'Barlow Condensed',sans-serif;letter-spacing:.5px;color:var(--text);margin-bottom:9px}
+.rw-pks{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.rw-p{position:relative;width:42px;height:58px}
+.rw-p .ckp.sm{position:absolute;left:0;top:0;transform:scale(.4565);transform-origin:top left}
+.rw-p .ckp-body b{display:none}
+.rw-p>i{position:absolute;right:-6px;bottom:-4px;padding:1px 5px;border-radius:8px;background:#0b0a14;border:1px solid #f5cf5a;color:#ffd75e;font:900 .6rem/1.3 system-ui;font-style:normal}
+.rw-rest{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.rw-row{display:flex;align-items:center;gap:12px;padding:13px 18px;border-radius:16px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.028)}
+.rw-row>b{flex:none;width:92px;font:italic 900 1.2rem/1 'Barlow Condensed',sans-serif;color:#b9beff}
+.rw-row>span{flex:1;min-width:0;font-size:.8rem;color:var(--muted)}
+.rw-row.me,.rw-pod.me{box-shadow:0 0 0 1px rgba(155,111,212,.75)}.rw-row.me{border-color:transparent}
+.rw-me{display:flex;align-items:center;gap:14px;margin-top:12px;padding:13px 18px;border-radius:16px;border:1px solid rgba(124,134,255,.45);background:radial-gradient(60% 140% at 0% 0%,rgba(124,134,255,.28),transparent 70%),linear-gradient(170deg,#15122b,#0b0a14 72%)}
+.rw-me-p{font:italic 900 1.9rem/1 'Barlow Condensed',sans-serif;color:var(--text)}
+.rw-me>div{flex:1;min-width:0}.rw-me small{display:block;font-size:.7rem;color:var(--muted);margin-bottom:2px}.rw-me span{font-size:.84rem;color:var(--text)}
+.rw-f{margin-top:10px;font-size:.72rem;color:var(--muted)}
+.rw-f a{color:#b9beff}
+.rw-im{flex:none;font:italic 800 1rem/1 'Saira',sans-serif;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rw-pod .rw-im{display:block;margin-top:11px}
+@media(min-width:820px){.rw-rest{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.rw-row{flex-direction:column;align-items:flex-start;gap:6px;padding:12px 14px}.rw-row>b{width:auto}.rw-row>span{line-height:1.35}.rw-pod{padding:12px 8px 10px}.rw-pod>.rw-im{margin-top:8px}}
+@media(max-width:560px){.rw-top{gap:7px}.rw-pod{padding:11px 4px 10px;border-radius:14px}.rw-pod>b{font-size:.92rem}.rw-pks{gap:3px}.rw-p{width:30px;height:42px}.rw-p .ckp.sm{transform:scale(.326)}.rw-row{gap:9px;padding:9px 11px}.rw-row>b{width:70px;font-size:1rem;white-space:nowrap;letter-spacing:-.2px}.rw-row>span{font-size:.74rem}}
 .rlb{display:flex;flex-direction:column;gap:5px;max-height:62vh;overflow:auto;padding-right:2px}
 .rlb-r{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .rlb-r.p1{background:linear-gradient(90deg,rgba(255,210,74,.16),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px rgba(255,210,74,.5)}.rlb-r.p2{box-shadow:inset 0 0 0 1px rgba(201,210,220,.45)}.rlb-r.p3{box-shadow:inset 0 0 0 1px rgba(205,127,50,.5)}
@@ -4829,7 +4852,6 @@ body.ck-lock>header,body.ck-lock>main,body.ck-lock #mobile-nav{visibility:hidden
 .ctc-cf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto}.ctc-cf small{font-size:.72rem;color:#8b8fb8}.ctc-cf .hx-btn{flex:none}
 .ctc-c .up,.ctc-chem .up,.ctc-hd .up{color:#4ade80}.ctc-c .dn,.ctc-chem .dn,.ctc-hd .dn{color:#ffb020}
 .ctc-ad{display:flex;gap:6px;flex-wrap:wrap;padding-top:8px;border-top:1px dashed rgba(239,68,68,.4)}.ctc-ad button,.ctc-rl button{cursor:pointer;font:inherit;font-size:.72rem;color:#fca5a5;background:none;border:1px solid rgba(239,68,68,.45);border-radius:8px;padding:5px 9px}
-.rw-im{display:block;margin-top:6px;font-style:normal;font-weight:900;font-size:.85rem;color:#ffe083}
 .ck.ck-hv:hover{transform:translateY(-3px)}
 .ck-pn{display:block;text-align:center;font-size:.66rem;font-weight:800;color:#b9beff;margin-top:4px}.ck-pn.no{color:#5f6290;font-weight:600}
 .spec-b{position:sticky;top:64px;z-index:30;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;padding:10px 14px;margin:0 0 14px;border-radius:16px;background:linear-gradient(110deg,rgba(239,68,68,.18),rgba(124,134,255,.16));box-shadow:inset 0 0 0 1px rgba(239,68,68,.45),0 10px 30px -14px rgba(0,0,0,.8);backdrop-filter:blur(10px)}
@@ -9167,7 +9189,7 @@ window.licSuggest = async function() { if (!adminLoggedIn) return; const L = win
   if (!L.ds.length) L.ds = await dbGetAll('drivers', { fresh: true });
   const PTS = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1], q = (sql) => { const r = _imsDb.exec(sql); return r.length ? r[0].values : []; };
   const seas = q("SELECT DISTINCT col_a FROM inputs_rows").map(r => +r[0]).filter(n => n > 0), S = Math.max(...seas);
-  const rows = q(`SELECT col_c, COALESCE(NULLIF(col_f,''), col_e), COALESCE(NULLIF(col_ao,''), col_n) FROM inputs_rows WHERE col_a='${S}'`);
+  const rows = q(`SELECT col_c, TRIM(col_e), COALESCE(NULLIF(col_ao,''), col_n) FROM inputs_rows WHERE col_a='${S}'`);
   // per driver: main division this season and their results there
   const per = {}; rows.forEach(([dv, nm, fin]) => { dv = _normDbDiv(dv); if (!_licDivL(dv)) return; const k = _wdNorm(nm); if (!k) return; const f = parseInt(fin);
     const P = per[k] = per[k] || { n: nm, dv: {} }, D = P.dv[dv] = P.dv[dv] || { r: 0, pts: 0, w: 0, pd: 0, fs: 0, fc: 0 };
@@ -16471,14 +16493,24 @@ window._rwRun = async function(teams, races) { const me = typeof currentUser !==
       add = add.concat(R[2].map(p => ({ p, from: `🏁 ${r.name || 'Round ' + (r.raceNum || '')} round reward — you finished P${pos}${pos === 1 ? ' and won the round!' : pos <= 3 ? ' (podium)' : ''}`, t, b }))); });
     if (add.length || got.length || Object.keys(K.rw).length) { K.gifts = (K.gifts || []).concat(add); const up = { cards: K }; if (ims) { c.balance = up.balance = (c.balance || 0) + ims; c.rwIms = up.rwIms = (c.rwIms || 0) + ims; } await dbSet('coins', me, up); if (ims) { try { _ckSetPill(c); _coinPop(ims, 'rw'); } catch (e) {} } if (add.length) setTimeout(() => window._ckGiftPop && window._ckGiftPop(c), 400); } } } } catch (e) { console.warn('round rewards', e); }
   _rwFill(teams, races, me); };
-async function _rwFill(teams, races, me) { const el = document.getElementById('lb-rw'); if (!el) return; if (typeof _ckCan === 'function' && !_ckCan()) { el.innerHTML = ''; return; }
-  const S = _rwSettled(races), last = S[S.length - 1]; let mine = '';
-  if (last && me) { const L = _rwRank(last, teams, races), i = L.findIndex(x => x.t.userId === me); mine = i >= 0 ? `<div class="rw-me">Last round (${esc(last.name || 'R' + last.raceNum)}): you finished <b>P${i + 1}</b> → ${_rwFor(i + 1)[2].map(p => CK_PACKS[p].n).join(' + ')}${_rwIm(_rwFor(i + 1))} <span>packs sent to My Packs</span></div>` : `<div class="rw-me">Score points in a round to earn packs.</div>`; }
-  const pk = ids => { const n = {}; ids.forEach(p => n[p] = (n[p] || 0) + 1); return Object.keys(n).map(p => `<span class="rw-p">${_ckPackArt(p, true)}${n[p] > 1 ? `<i>×${n[p]}</i>` : ''}</span>`).join(''); };
-  el.innerHTML = `<div class="rw"><div class="rw-h"><span class="rw-k">🏁 Round rewards</span><small>Card packs + IM$ for where you finish each race weekend</small></div>
-    <div class="rw-top">${RW_TABLE.slice(0, 3).map((r, i) => `<div class="rw-pod rw-p${i + 1}"><b>${r[3]}</b><div class="rw-pks">${pk(r[2])}</div><em class="rw-im"><i class="imc"></i> ${r[4].toLocaleString()}</em></div>`).join('')}</div>
-    <div class="rw-rest">${RW_TABLE.slice(3).map(r => `<div><b>${r[3]}</b><span>${(() => { const n = {}; r[2].forEach(p => n[p] = (n[p] || 0) + 1); return Object.keys(n).map(p => (n[p] > 1 ? n[p] + '× ' : '') + CK_PACKS[p].n).join(' + '); })()}${_rwIm(r)}</span></div>`).join('')}</div>${mine}
-    <div class="rw-f">IM$ goes straight to your balance and packs are added automatically after each round is settled. Packs land in <a href="#" onclick="showPage('cards');window._ckTab='packs';return false">Cards → My Packs</a>.</div></div>`; }
+// Drawn together with the leaderboard (not added afterwards), so it doesn't pop in and push the page down.
+function _rwHtml(teams, races, me) {
+  // The cards on/off setting can load after this page: until it has, go by what this device saw last time.
+  let ok = typeof _ckCan !== 'function' || _ckCan(); try { if (ok) localStorage.setItem('ims_rw_ok', '1'); else if (window._gamesLock && 'cardsOpen' in window._gamesLock) localStorage.removeItem('ims_rw_ok'); else ok = localStorage.getItem('ims_rw_ok') === '1'; } catch (e) {} if (!ok) return '';
+  const S = _rwSettled(races), last = S[S.length - 1]; let mine = '', pos = 0;
+  const names = ids => { const n = {}; ids.forEach(p => n[p] = (n[p] || 0) + 1); return Object.keys(n).map(p => (n[p] > 1 ? n[p] + '× ' : '') + CK_PACKS[p].n).join(' + '); };
+  const im = v => `<em class="rw-im"><i class="imc"></i> ${v.toLocaleString()}</em>`;
+  if (last && me) { const L = _rwRank(last, teams, races), i = L.findIndex(x => x.t.userId === me), R = i >= 0 && _rwFor(i + 1); pos = i + 1;
+    mine = R ? `<div class="rw-me"><b class="rw-me-p">P${pos}</b><div><small>Your last round · ${esc(last.name || 'R' + last.raceNum)}</small><span>${names(R[2])}</span></div>${im(R[4])}</div>` : `<div class="rw-me"><div><span>Score points in a round to earn packs.</span></div></div>`; }
+  const pk = ids => { const n = {}; ids.forEach(p => n[p] = (n[p] || 0) + 1); return Object.keys(n).map(p => `<span class="rw-p" title="${esc(CK_PACKS[p].n)}">${_ckPackArt(p, true)}${n[p] > 1 ? `<i>×${n[p]}</i>` : ''}</span>`).join(''); }, on = r => pos >= r[0] && pos <= r[1] ? ' me' : '';
+  let shut = false; try { shut = localStorage.getItem('ims_rw_hide') === '1'; } catch (e) {}
+  return `<div class="rw hx-rv${shut ? ' shut' : ''}" data-k="lbrw"><div class="rw-h"><b>Round rewards</b><small>Packs and IM$ for where you finish each race weekend</small><button type="button" class="rw-x" aria-expanded="${!shut}" onclick="_rwTog(this)">${shut ? 'Show' : 'Hide'}</button></div>
+    <div class="rw-top">${RW_TABLE.slice(0, 3).map((r, i) => `<div class="rw-pod rw-p${i + 1}${on(r)}"><b>${r[3]}</b><div class="rw-pks">${pk(r[2])}</div>${im(r[4])}</div>`).join('')}</div>
+    <div class="rw-rest">${RW_TABLE.slice(3).map(r => `<div class="rw-row${on(r)}"><b>${r[3]}</b><span>${names(r[2])}</span>${im(r[4])}</div>`).join('')}</div>${mine}
+    <div class="rw-f">Added automatically once a round is settled. Packs land in <a href="#" onclick="showPage('cards');window._ckTab='packs';return false">Cards → My Packs</a>.</div></div>`; }
+// Hide / show the rewards table; remembered on this device.
+window._rwTog = function(b) { const w = b.closest('.rw'), shut = w.classList.toggle('shut'); b.textContent = shut ? 'Show' : 'Hide'; b.setAttribute('aria-expanded', String(!shut)); try { localStorage.setItem('ims_rw_hide', shut ? '1' : '0'); } catch (e) {} };
+function _rwFill(teams, races, me) { const el = document.getElementById('lb-rw'); if (!el) return; const h = _rwHtml(teams, races, me); if (el._h === undefined && el.firstElementChild && h) { el._h = h; return; } if (el._h === h) return; el._h = h; el.innerHTML = h; el.querySelector('.hx-rv')?.classList.add('in', 'now'); }
 // ===== ROUND WINNER REEL =====
 // Once a round is fully settled (handed over after results + verdicts — the race has its round-end
 // snapshot), the next visit to the Leaderboard plays a short skippable "reel" of that round's top
@@ -16996,7 +17028,7 @@ async function renderLeaderboard() {
         </div>`;
       }
     } catch(e) {}
-    document.getElementById('leaderboard-content').innerHTML = (window._verdictBanner ? window._verdictBanner(races) : '') + '<div id="lb-rw"></div>' + metricToggle + meStrip + (_lbHiddenNoCap ? '<div style="font-size:.78rem;color:var(--muted);text-align:center;margin:0 0 10px">Everyone is on 0 points so far — showing the ' + ranked.length + ' team' + (ranked.length !== 1 ? 's' : '') + ' with a captain picked (' + _lbHiddenNoCap + ' without one hidden until points come in).</div>' : '') + podiumHtml + '<div class="lbr-list hx-rv" data-k="lblist">' + top10 + '</div>'
+    document.getElementById('leaderboard-content').innerHTML = (window._verdictBanner ? window._verdictBanner(races) : '') + '<div id="lb-rw" data-d="1">' + (() => { try { return _rwHtml(teams, races, currentUser && currentUser.userId); } catch (e) { return ''; } })() + '</div>' + metricToggle + meStrip + (_lbHiddenNoCap ? '<div style="font-size:.78rem;color:var(--muted);text-align:center;margin:0 0 10px">Everyone is on 0 points so far — showing the ' + ranked.length + ' team' + (ranked.length !== 1 ? 's' : '') + ' with a captain picked (' + _lbHiddenNoCap + ' without one hidden until points come in).</div>' : '') + podiumHtml + '<div class="lbr-list hx-rv" data-k="lblist">' + top10 + '</div>'
       + (rest ? '<div id="lb-rest" class="lbr-list" style="display:none;margin-top:6px">'+rest+'</div>'
                +'<div style="text-align:center;margin-top:12px">'
                +'<button class="btn btn-secondary" id="lb-show-rest-btn" onclick="toggleLbRest()">Show the rest ('+(ranked.length-10)+')</button>'
@@ -17415,19 +17447,19 @@ const _qcT = v => { v = String(v || '').trim().replace(',', '.'); if (!v) return
 const _qcF = t => { const m = Math.floor(t / 60), x = (t - m * 60).toFixed(3).padStart(6, '0'); return m ? `${m}:${x}` : x; };
 window.qcFill = function() { if (!_imsDb) return void (document.getElementById('qc-out').innerHTML = '<div class="alert alert-error">Load the league .db first.</div>');
   const q = sql => { const r = _imsDb.exec(sql); return r.length ? r[0].values : []; };
-  document.getElementById('qc-names').innerHTML = q("SELECT DISTINCT COALESCE(NULLIF(col_f,''),col_e) n FROM inputs_rows WHERE col_h!='' ORDER BY n COLLATE NOCASE").map(r => `<option value="${esc(r[0])}">`).join('');
+  document.getElementById('qc-names').innerHTML = q("SELECT DISTINCT TRIM(col_e) n FROM inputs_rows WHERE col_h!='' ORDER BY n COLLATE NOCASE").map(r => `<option value="${esc(r[0])}">`).join('');
   const se = q("SELECT DISTINCT col_a FROM inputs_rows").map(r => r[0]).filter(x => /^\d+$/.test(x)).sort((a, b) => b - a), sel = document.getElementById('qc-season'), cur = sel.value;
   sel.innerHTML = '<option value="">All seasons</option>' + se.map(x => `<option value="${x}">Season ${x}</option>`).join(''); sel.value = cur; };
 window.qcRun = function() { const out = document.getElementById('qc-out'); if (!_imsDb) return void (out.innerHTML = '<div class="alert alert-error">Load the league .db first.</div>');
   if (!document.getElementById('qc-names').children.length) qcFill();
   // Part names work too: "gen" → gennaro1173, "dabfoot" → Lord DabFoot. Picks the driver with the most quali sessions.
-  const cnt0 = {}; (_imsDb.exec("SELECT COALESCE(NULLIF(col_f,''),col_e), COUNT(*) FROM inputs_rows WHERE col_h!='' GROUP BY 1")[0] || { values: [] }).values.forEach(([n, c]) => { const k = _wdNorm(n); cnt0[k] = (cnt0[k] || 0) + c; });
+  const cnt0 = {}; (_imsDb.exec("SELECT TRIM(col_e), COUNT(*) FROM inputs_rows WHERE col_h!='' GROUP BY 1")[0] || { values: [] }).values.forEach(([n, c]) => { const k = _wdNorm(n); cnt0[k] = (cnt0[k] || 0) + c; });
   const resolve = w => { const k = _wdNorm(w), K = Object.keys(cnt0); if (cnt0[k]) return k; const by = f => K.filter(f).sort((a, b) => cnt0[b] - cnt0[a])[0];
     return by(x => x.startsWith(k)) || by(x => x.split(/[^a-z0-9]+/).some(p => p.startsWith(k))) || by(x => x.includes(k)) || k; };
   const inp = [...document.querySelectorAll('.qc-n')].filter(i => i.value.trim()), want = inp.map(i => i.value.trim()), keys = [...new Set(want.map(resolve))];
   if (keys.length < 2) return void (out.innerHTML = '<div class="alert alert-error">Pick at least 2 drivers.</div>');
   const S = document.getElementById('qc-season').value, all = document.getElementById('qc-all').checked;
-  const rows = _imsDb.exec(`SELECT col_a, col_ad, col_c, COALESCE(NULLIF(col_f,''),col_e), col_h, rowid FROM inputs_rows WHERE col_h!=''${S ? ` AND col_a='${S}'` : ''}`); const V = rows.length ? rows[0].values : [];
+  const rows = _imsDb.exec(`SELECT col_a, col_ad, col_c, TRIM(col_e), col_h, rowid FROM inputs_rows WHERE col_h!=''${S ? ` AND col_a='${S}'` : ''}`); const V = rows.length ? rows[0].values : [];
   const name = {}, races = {}, order = [];
   V.forEach(([se, tr, dv, nm, qt, rid]) => { if (!/^\d+$/.test(se) || !/^[DE]\d$/.test(_normDbDiv(dv))) return; const k = _wdNorm(nm); if (!keys.includes(k)) return; const t = _qcT(qt); if (t == null) return; name[k] = name[k] || nm;
     // one row per weekend (season + track), whatever division each driver raced in; their fastest time counts
@@ -18388,6 +18420,51 @@ window.backfillSprintsFromDb = async function(btn) {
 };
 let _imsDb = null;
 
+// ── BOTT check: every imported round's constructor points against the .db's official figures. Runs when a .db is loaded. ──
+function _bottFromDb(season, track, divs) { const e2 = v => String(v).replace(/'/g, "''"), q = _imsDb.exec(`SELECT col_e, col_c, col_g, col_as, bott_points_effective, COALESCE(seasonal_license_before, col_bb) FROM inputs_rows
+    WHERE col_a='${e2(season)}' AND col_ad='${e2(track)}' AND col_c IN (${divs.map(d => `'${d}'`).join(',')})`), seen = new Set(), out = [];
+  (q.length ? q[0].values : []).forEach(([nm, dv, tm, pts, eff, lic]) => { const k = String(nm || '').toLowerCase().trim() + '|' + dv; if (!nm || seen.has(k)) return; seen.add(k);
+    const p = parseInt(pts, 10) || 0, e = parseFloat(String(eff == null ? '' : eff).replace(',', '.')), L = String(lic || '').trim().toUpperCase();
+    out.push({ n: String(nm).trim(), dv, tm: String(tm || '').trim(), pts: Math.max(0, isFinite(e) ? Math.round(e) : p + (dv === 'D0' && L && L !== 'L0' ? 5 : 0)) }); });
+  return out; }
+window._bottCheck = async function() { if (!adminLoggedIn || typeof _imsDb === 'undefined' || !_imsDb) return; const msg = document.getElementById('db-import-msg'); if (!msg) return;
+  let box = document.getElementById('bott-sync'); if (!box) { box = document.createElement('div'); box.id = 'bott-sync'; box.style.margin = '10px 0'; msg.after(box); }
+  try { const sn = await dbGet('settings', 'seasonNumber').catch(() => null), S = (sn && sn.value) || window.currentSeason || 8, divs = divisionsForSeason(S);
+    const [races, constrs, drivers, teams] = await Promise.all([dbGetAll('races', { fresh: true }), dbGetAll('constructors'), dbGetAll('drivers'), dbGetAll('teams')]);
+    const cOf = t => constrs.find(c => window.teamKey(c.name) === window.teamKey(t)), dn = {}; drivers.forEach(d => { dn[d.id] = d; }); const fold = x => searchFold(String(x || '').replace(/\[[^\]]*\]/g, '')) || String(x || '').toLowerCase().trim();
+    const fixes = [], skip = [], tot = {}, off = {};
+    races.filter(r => r && r.driverPointsByDivision && r.constructorPoints && Object.values(r.constructorPoints).some(v => v > 0)).sort((a, b) => (a.raceNum || 0) - (b.raceNum || 0)).forEach(r => {
+      const rows = _bottFromDb(S, _dbTrackName(S, r.name), divs), have = new Set(rows.map(x => x.dv)), need = new Set(); Object.values(r.driverPointsByDivision).forEach(by => Object.entries(by || {}).forEach(([d, v]) => { if (divs.includes(d) && v > 0) need.add(d); }));
+      const cp = r.constructorPoints; Object.entries(cp).forEach(([c, v]) => tot[c] = (tot[c] || 0) + (v || 0));
+      if (!rows.length || [...need].some(d => !have.has(d))) { skip.push(r.name); Object.entries(cp).forEach(([c, v]) => off[c] = (off[c] || 0) + (v || 0)); return; } // this .db doesn't have the whole round: leave it alone
+      const want = {}, lost = rows.filter(x => x.pts > 0 && !cOf(x.tm)); rows.forEach(x => { const c = cOf(x.tm); if (c) want[c.id] = (want[c.id] || 0) + x.pts; });
+      if (lost.length) { skip.push(`${r.name} (unknown team ${lost[0].tm})`); Object.entries(cp).forEach(([c, v]) => off[c] = (off[c] || 0) + (v || 0)); return; }
+      Object.entries(want).forEach(([c, v]) => off[c] = (off[c] || 0) + v);
+      const bad = [...new Set([...Object.keys(want), ...Object.keys(cp)])].filter(c => (want[c] || 0) !== (cp[c] || 0)); if (!bad.length) return;
+      // say why: app results that the .db doesn't have (or has twice / with other points)
+      const db = {}; rows.forEach(x => { db[fold(x.n) + '|' + x.dv] = x; }); const why = {}, used = new Set(), add = (c, t) => { if (c && bad.includes(c.id)) (why[c.id] = why[c.id] || []).push(t); };
+      Object.entries(r.driverPointsByDivision).map(([id, by]) => ({ id, by, n: (dn[id] && dn[id].name) || (r.driverNames || {})[id] || id })).sort((a, b) => (!!db[fold(b.n) + '|' + Object.keys(b.by || {})[0]]) - (!!db[fold(a.n) + '|' + Object.keys(a.by || {})[0]])).forEach(({ id, by, n }) => Object.entries(by || {}).forEach(([dv, v0]) => { if (!divs.includes(dv)) return;
+        const v = Math.max(0, (v0 || 0) + ((((r.bottBonusByDivision || {})[id] || {})[dv]) || 0)), tm = ((r.driverTeamByDivision || {})[id] || {})[dv] || (dn[id] || {}).team, c = cOf(tm), k = fold(n) + '|' + dv, x = db[k];
+        if (!x) { if (v) add(c, `${n} ${dv}: ${v} pts counted, but he isn't in the .db for this race (old name or corrected line-up)`); return; }
+        if (used.has(k)) { if (v) add(c, `${n} ${dv}: counted twice (+${v})`); return; } used.add(k); const xc = cOf(x.tm);
+        if (c && xc && c.id !== xc.id) { if (v) add(c, `${n} ${dv}: raced for ${x.tm}, not ${tm}`); if (x.pts) add(xc, `${n} ${dv}: ${x.pts} pts went to ${tm}`); } else if (v !== x.pts) add(c, `${n} ${dv}: ${v} pts in the app, ${x.pts} in the .db`); }));
+      Object.entries(db).forEach(([k, x]) => { if (!used.has(k) && x.pts) add(cOf(x.tm), `${x.n} ${x.dv}: ${x.pts} pts missing from the app`); });
+      Object.entries(r.bottAdj || {}).forEach(([c, v]) => { if (Number(v)) add(constrs.find(z => z.id === c), `manual BOTT adjustment of ${v > 0 ? '+' : ''}${v}`); });
+      fixes.push({ id: r.id, race: r, want, bad, why }); });
+    window._bottFixes = fixes; const nm = id => (constrs.find(c => c.id === id) || {}).name || id, moved = Object.keys({ ...tot, ...off }).filter(c => (tot[c] || 0) !== (off[c] || 0));
+    if (!fixes.length) { box.innerHTML = `<div class="alert alert-success">✔ BOTT matches the .db in every round${skip.length ? ` (not checked, not fully in this .db: ${skip.map(esc).join(', ')})` : ''}.</div>`; return; }
+    // Constructor points also score for fantasy teams that picked that constructor, so show who would move.
+    const af = teams.filter(t => t && !t.testAccount).map(t => ({ t, d: fixes.reduce((a, f) => { if (f.race.excludeFromFantasy) return a; const sn2 = (f.race.teamSnapshots || {})[t.id], c = ((sn2 ? sn2.selections : t.selections) || {}).CONSTRUCTOR; return a + (c ? (f.want[c] || 0) - (f.race.constructorPoints[c] || 0) : 0); }, 0) })).filter(x => x.d);
+    box.innerHTML = `<div class="alert alert-error"><b>BOTT doesn't match the .db.</b><div style="margin:6px 0">${moved.map(c => `${esc(nm(c))}: ${tot[c] || 0} → <b>${off[c] || 0}</b>`).join(' · ') || 'Season totals agree, but some rounds don\'t.'}</div>
+      ${fixes.map(f => `<div style="margin-top:6px"><b>R${esc(f.race.raceNum || '?')} ${esc(f.race.name)}</b>${f.bad.map(c => `<div style="font-size:.8rem;margin-left:8px">${esc(nm(c))} ${f.race.constructorPoints[c] || 0} → ${f.want[c] || 0}${(f.why[c] || []).map(w => `<div style="opacity:.8;margin-left:8px">${esc(w)}</div>`).join('')}</div>`).join('')}</div>`).join('')}
+      ${skip.length ? `<div style="margin-top:6px;font-size:.78rem">Not checked (not fully in this .db): ${skip.map(esc).join(', ')}</div>` : ''}
+      <div style="margin-top:8px;font-size:.8rem">${af.length ? `⚠️ This also changes the fantasy score of ${af.length} team${af.length === 1 ? '' : 's'} that picked one of these constructors: ${af.sort((a, b) => Math.abs(b.d) - Math.abs(a.d)).slice(0, 12).map(x => `${esc(x.t.teamName || x.t.playerName || '?')} ${x.d > 0 ? '+' : ''}${x.d}`).join(', ')}${af.length > 12 ? '…' : ''}` : 'No fantasy scores change.'}</div>
+      <button class="btn btn-primary" style="margin-top:10px" onclick="_bottFix()">Fix BOTT to match the .db</button></div>`;
+  } catch (e) { box.innerHTML = `<div class="alert alert-error">BOTT check failed: ${esc(e.message || e)}</div>`; } };
+window._bottFix = async function() { if (!adminLoggedIn) return; const F = window._bottFixes || [], box = document.getElementById('bott-sync'); if (!F.length) return; window._bottFixes = [];
+  try { for (const f of F) { const adj = Object.fromEntries(Object.keys(f.race.bottAdj || {}).map(c => [c, 0])); await dbSet('races', f.id, { constructorPoints: f.want, bottAdj: adj }); }
+    await window._bottCheck(); if (typeof renderPastRacesList === 'function') renderPastRacesList();
+  } catch (e) { if (box) box.innerHTML = `<div class="alert alert-error">❌ Stopped partway: ${esc(e.message || e)}. Load the .db again to carry on.</div>`; } };
 window.loadDbFile = async function() {
   const file = document.getElementById('db-file-input').files[0];
   const msg = document.getElementById('db-import-msg');
@@ -18402,6 +18479,7 @@ window.loadDbFile = async function() {
     const buf = await file.arrayBuffer();
     _imsDb = new SQL.Database(new Uint8Array(buf));
     window._careerBott = null; window._appBott = null;
+    setTimeout(() => window._bottCheck && window._bottCheck(), 2500); // BOTT vs the .db, every round
     // Card ratings need top 5s in the games stats. If the saved stats don't have them yet, rebuild them from this .db now.
     setTimeout(async () => { try { const d = window._wdDecode(((await dbGet('settings', 'wordleData').catch(() => null)) || {}).value);
       if (!(d && Object.values(d.stats || {}).some(x => x && x.t5 != null)) && typeof buildWordleData === 'function') { await buildWordleData(null); window._ckPoolC = null; showToast('🃏 Card stats rebuilt with real top 5s.', 'success'); } } catch (e) { console.warn('card stats rebuild', e); } }, 0);
@@ -18893,7 +18971,7 @@ window.importDbRound = async function(roundNo, trackName) {
       // already includes it, that figure is used instead (never counted twice).
       const _lic = String(licence || '').trim().toUpperCase(), _d0 = String(raceDiv || '').trim().toUpperCase() === 'D0';
       const _eff = parseFloat(String(bottEff == null ? '' : bottEff).replace(',', '.'));
-      const _bonus = Math.max((_d0 && _lic && _lic !== 'L0') ? 5 : 0, isFinite(_eff) ? Math.round(_eff) - fantasyPts : 0);
+      const _bonus = isFinite(_eff) ? Math.max(0, Math.round(_eff) - fantasyPts) : (_d0 && _lic && _lic !== 'L0') ? 5 : 0; // the .db's figure is the official one; the +5 rule is only for .dbs without it
       if (_bonus > 0 && dId) { (bottBonusByDivision[dId] = bottBonusByDivision[dId] || {})[DIVISIONS.includes(raceDiv) ? raceDiv : 'D0'] = _bonus; }
       // BOTT scrapped / reduced by the stewards: the team loses the difference; the driver keeps their own points.
       if (dId && isFinite(_eff) && Math.round(_eff) < fantasyPts) { (bottBonusByDivision[dId] = bottBonusByDivision[dId] || {})[DIVISIONS.includes(raceDiv) ? raceDiv : 'D0'] = Math.max(0, Math.round(_eff)) - fantasyPts; }
@@ -19037,6 +19115,9 @@ window.importDbRound = async function(roundNo, trackName) {
     // guarantees the constructor total always matches what's actually in driverPointsByDivision,
     // with no possibility of double-counting on a re-import.
     const mergedConstructorPoints = {};
+    // Divisions this batch re-states in full: a stored result in one of them that ISN'T in the .db any more (a driver renamed in the
+    // .db, or a corrected line-up) must not keep scoring for its team — that's how Audi got alexuk's points twice in S8.
+    const _batchDvs = new Set(); Object.values(driverPointsByDivision).forEach(by => Object.keys(by || {}).forEach(d => _batchDvs.add(d)));
     // BOTT bonuses: this batch's divisions overwrite, others carry over from the stored race.
     const mergedBottBonus = JSON.parse(JSON.stringify((existingRace && existingRace.bottBonusByDivision) || {}));
     Object.keys(mergedBottBonus).forEach(dId => { Object.keys(mergedBottBonus[dId] || {}).forEach(dv => { if (IMPORT_DIVS.includes(dv)) delete mergedBottBonus[dId][dv]; }); });
@@ -19044,6 +19125,7 @@ window.importDbRound = async function(roundNo, trackName) {
     Object.entries(mergedDriverPointsByDivision).forEach(([dId, byDiv]) => {
       const teamsForThisDriver = mergedDriverTeamByDivision[dId] || {};
       Object.entries(byDiv).forEach(([div, pts0]) => {
+        if (_batchDvs.has(div) && (driverPointsByDivision[dId] || {})[div] === undefined) return; // not in the .db any more
         const pts = Math.max(0, (pts0 || 0) + (((mergedBottBonus[dId] || {})[div]) || 0)); // bonus can be negative (BOTT scrapped)
         if (pts <= 0) return;
         // Prefer the race-specific team for this exact division; fall back to the driver's
@@ -38116,7 +38198,7 @@ window.ckGrandSlams = async function() { if (!adminLoggedIn) return; showToast('
   // (falls back to grid P1), win = finished P1, fastest lap = quickest lap time — all in the same race + division.
   if (typeof _imsDb !== 'undefined' && _imsDb) { try { src = 'db';
       const tm = (x) => { const t = String(x == null ? '' : x).trim(); if (!/^[0-9:.,]+$/.test(t)) return null; let v = 0; for (const q of t.replace(',', '.').split(':')) v = v * 60 + parseFloat(q); return isFinite(v) && v > 0 ? v : null; };
-      const q = _imsDb.exec(`SELECT col_a, col_ad, col_c, COALESCE(NULLIF(TRIM(col_f), ''), col_e), col_h, col_m, COALESCE(NULLIF(TRIM(col_ao), ''), col_n), col_j FROM inputs_rows WHERE col_e IS NOT NULL AND TRIM(col_e) != ''`);
+      const q = _imsDb.exec(`SELECT col_a, col_ad, col_c, TRIM(col_e), col_h, col_m, COALESCE(NULLIF(TRIM(col_ao), ''), col_n), col_j FROM inputs_rows WHERE col_e IS NOT NULL AND TRIM(col_e) != ''`);
       const R = {}; (q.length ? q[0].values : []).forEach(([se, tr, dv, nm, qt, gp, fp, fl]) => { const d = typeof _normDbDiv === 'function' ? _normDbDiv(dv) : String(dv || '').toUpperCase(); if (!d || /^A/i.test(d) || !nm || !tr) return;
         const k = se + '|' + tr + '|' + d, x = R[k] = R[k] || { se, tr, d, rows: [] }; x.rows.push({ nm: String(nm).trim(), q: tm(qt), g: Number(gp) || 0, f: Number(fp) || 0, fl: tm(fl) }); });
       Object.values(R).forEach(x => { const L = x.rows, w = L.find(r => r.f === 1); if (!w) return;
@@ -38163,21 +38245,26 @@ const HH_COL = { gb: ['#012169', '#ffffff', '#c8102e'], us: ['#b22234', '#ffffff
   sa: ['#006c35', '#ffffff'], qa: ['#8a1538', '#ffffff'], bh: ['#ce1126', '#ffffff'], az: ['#0092bc', '#e4002b', '#00af66'], ie: ['#169b62', '#ffffff', '#ff883e'], nz: ['#012169', '#ffffff', '#c8102e'], in: ['#ff9933', '#ffffff', '#138808'], no: ['#ba0c2f', '#ffffff', '#00205b'], gr: ['#0d5eaf', '#ffffff'], cz: ['#11457e', '#ffffff', '#d7141a'] };
 const HH_TRACK = { Bahrain: 'Bahrain', Brazil: 'Brazil', Monza: 'Italy', Imola: 'Italy', China: 'China', 'Las Vegas': 'United States', Texas: 'United States', Miami: 'United States', Silverstone: 'United Kingdom', 'Abu Dhabi': 'United Arab Emirates', Spa: 'Belgium', Austria: 'Austria', Singapore: 'Singapore', Monaco: 'Monaco', Baku: 'Azerbaijan', Hungary: 'Hungary', Spain: 'Spain', Madring: 'Spain', Barcelona: 'Spain', Portugal: 'Portugal', Australia: 'Australia', Japan: 'Japan', Canada: 'Canada', Jeddah: 'Saudi Arabia', Qatar: 'Qatar', Mexico: 'Mexico', Zandvoort: 'Netherlands' };
 const HH_CC = { Bahrain: 'bh', Brazil: 'br', Italy: 'it', China: 'cn', 'United States': 'us', 'United Kingdom': 'gb', 'United Arab Emirates': 'ae', Belgium: 'be', Austria: 'at', Singapore: 'sg', Monaco: 'mc', Azerbaijan: 'az', Hungary: 'hu', Spain: 'es', Portugal: 'pt', Australia: 'au', Japan: 'jp', Canada: 'ca', 'Saudi Arabia': 'sa', Qatar: 'qa', Mexico: 'mx', Netherlands: 'nl' };
+// Card for a .db driver. col_e = the driver's proper name; col_f = the name shown in game that day (old names, typos), only used as a fallback.
+function _dbCardFn(pool) { const byN = {}, nn = x => _normName(String(x || '').replace(/^\[[^\]]*\]\s*/, '')), alt = {}; pool.list.forEach(c => { if (!c.sp) { byN[_normName(c.n)] = c; byN[nn(c.n)] = c; } });
+  const r = _imsDb.exec("SELECT DISTINCT TRIM(col_e), TRIM(col_f) FROM inputs_rows WHERE col_e IS NOT NULL AND col_f IS NOT NULL AND TRIM(col_f) != ''"); (r.length ? r[0].values : []).forEach(([e, f]) => { (alt[_wdNorm(e)] = alt[_wdNorm(e)] || []).push(f); });
+  const one = n => { const rn = (window._ckRN || {})[_wdNorm(n)]; if (rn) { const c = String(rn).startsWith('#') ? pool.by[String(rn).slice(1)] : (byN[_normName(rn)] || byN[nn(rn)]); if (c) return c; } return byN[_normName(n)] || byN[nn(n)]; }, memo = {};
+  return n => { const k = _wdNorm(n); if (k in memo) return memo[k]; let c = one(n); if (!c) for (const f of alt[k] || []) if ((c = one(f))) break; return memo[k] = c || null; }; }
 // ── First Win cards: every driver's first ever win (main divisions, real seasons). Search, edit ratings, make, change or remove. ──
 // ── TOTS: final championship order per division (from the .db), pick who gets a Team of the Season card and set ratings ──
 window.ckTotsFind = async function(season) { if (!adminLoggedIn) return; if (typeof _imsDb === 'undefined' || !_imsDb) return showToast('Load the league .db in admin first.', 'error');
-  const pool = await _ckPool(), byN = {}, nn = x => _normName(String(x || '').replace(/^\[[^\]]*\]\s*/, '')); pool.list.forEach(c => { if (!c.sp) { byN[_normName(c.n)] = c; byN[nn(c.n)] = c; } });
+  const pool = await _ckPool(), cardOf = _dbCardFn(pool);
   const q = sql => { const r = _imsDb.exec(sql); return r.length ? r[0].values : []; }, seas = q('SELECT DISTINCT col_a FROM inputs_rows').map(r => String(r[0]).trim()).filter(x => /^\d+$/.test(x)).map(Number).sort((a, b) => b - a);
   const S = +season || seas[0], PTS = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1], T = {};
-  q(`SELECT col_c, COALESCE(NULLIF(TRIM(col_f), ''), col_e), COALESCE(NULLIF(TRIM(col_ao), ''), col_n) FROM inputs_rows WHERE TRIM(col_a) = '${S}' AND col_e IS NOT NULL AND TRIM(col_e) != ''`).forEach(([dv, nm, fp]) => {
-    const d = _normDbDiv(dv); if (!/^[DE]\d$/.test(d)) return; const rn = (window._ckRN || {})[_wdNorm(nm)]; if (rn) nm = rn; const f = parseInt(fp, 10), D = T[d] = T[d] || {}, k = _wdNorm(nm);
+  q(`SELECT col_c, TRIM(col_e), COALESCE(NULLIF(TRIM(col_ao), ''), col_n) FROM inputs_rows WHERE TRIM(col_a) = '${S}' AND col_e IS NOT NULL AND TRIM(col_e) != ''`).forEach(([dv, nm, fp]) => {
+    const d = _normDbDiv(dv); if (!/^[DE]\d$/.test(d)) return; const f = parseInt(fp, 10), D = T[d] = T[d] || {}, k = (cardOf(nm) || {}).k || _wdNorm(nm);
     const X = D[k] = D[k] || { nm, p: 0, w: 0, pd: 0, r: 0 }; X.r++; if (f > 0) { X.p += PTS[f - 1] || 0; if (f === 1) X.w++; if (f <= 3) X.pd++; } });
   const sd = await _dbGetRaw('settings', 'ckSpecials').catch(() => null), have = {};
   // TOTS cards made earlier with the position in the title ("S8 D1 · P2") → just season + division
   { const L = (sd && sd.value && sd.value.list) || []; let ch = 0; L.forEach(x => { if (x.ty === 'tots' && / · P\d+$/.test(x.note || '')) { x.note = x.note.replace(/ · P\d+$/, ''); ch++; } }); if (ch) { await dbSet('settings', 'ckSpecials', { value: { list: L } }); window._ckPoolC = null; showToast(`Updated ${ch} TOTS title${ch === 1 ? '' : 's'} to season + division.`, 'success'); } }
   (((sd && sd.value && sd.value.list) || []).filter(x => x.ty === 'tots')).forEach(x => have[x.k + '|' + (x.note || '')] = x);
   const bonus = i => [8, 6, 5][i] != null ? [8, 6, 5][i] : i < 10 ? 3 : 2;
-  window._totsRows = []; Object.keys(T).sort().forEach(d => Object.values(T[d]).sort((a, b) => b.p - a.p || b.w - a.w || b.pd - a.pd).forEach((x, i) => { const c = byN[_normName(x.nm)] || byN[nn(x.nm)], note = `S${S} ${d}`, h = c && have[c.k + '|' + note];
+  window._totsRows = []; Object.keys(T).sort().forEach(d => Object.values(T[d]).sort((a, b) => b.p - a.p || b.w - a.w || b.pd - a.pd).forEach((x, i) => { const c = cardOf(x.nm), note = `S${S} ${d}`, h = c && have[c.k + '|' + note];
     window._totsRows.push({ d, pos: i + 1, x, c, note, r: h ? h.r : c ? Math.min(97, c.r + bonus(i)) : 0, has: !!h, pick: false }); }));
   window._totsS = S; window._totsSeas = seas; window._totsQ = '';
   document.getElementById('ck-tots')?.remove(); const o = document.createElement('div'); o.id = 'ck-tots'; o.className = 'ck-ov in ctc-pk'; o.onclick = e => { if (e.target === o) o.remove(); };
@@ -38257,17 +38344,19 @@ window.ckDupMerge = function(gi) { const g = (window._dupG || [])[gi]; if (!g) r
   customConfirm(`Merge ${rest.map(c => '<b>' + esc(c.n) + '</b>').join(', ')} into <b>${esc(keep.n)}</b>? Every player's copies move to ${esc(keep.n)}.`, async () => { try {
     let w = 0; for (const c of rest) w += await _ckMoveKeys(c.k, keep.n, keep.k); window._ckPoolC = null; showToast(`🧩 Merged — cards moved in ${w} wallet${w === 1 ? '' : 's'}.`, 'success'); ckDupes(); } catch (e) { showToast('❌ ' + (e.message || e), 'error'); } }); };
 window.ckFirstWins = async function() { if (!adminLoggedIn) return; if (typeof _imsDb === 'undefined' || !_imsDb) return showToast('Load the league .db in admin first.', 'error');
-  const pool = await _ckPool(), byN = {}, nn = x => _normName(String(x || '').replace(/^\[[^\]]*\]\s*/, '')); pool.list.forEach(c => { if (!c.sp) { byN[_normName(c.n)] = c; byN[nn(c.n)] = c; } });
-  const q = _imsDb.exec(`SELECT col_a, col_ad, col_c, COALESCE(NULLIF(TRIM(col_f), ''), col_e), COALESCE(NULLIF(TRIM(col_ao), ''), col_n), rowid FROM inputs_rows WHERE col_e IS NOT NULL AND TRIM(col_e) != ''`), F = {};
+  const pool = await _ckPool(), cardOf = _dbCardFn(pool), ALL = {};
+  const q = _imsDb.exec(`SELECT col_a, col_ad, col_c, TRIM(col_e), COALESCE(NULLIF(TRIM(col_ao), ''), col_n), rowid FROM inputs_rows WHERE col_e IS NOT NULL AND TRIM(col_e) != ''`), F = {};
   (q.length ? q[0].values : []).forEach(([se, tr, dv, nm, fp, rid]) => { const d = _normDbDiv(dv); if (!/^\d+$/.test(String(se).trim()) || !/^[DE]\d$/.test(d) || parseInt(fp, 10) !== 1) return;
-    const rn = (window._ckRN || {})[_wdNorm(nm)]; if (rn) nm = rn; const c = byN[_normName(nm)] || byN[nn(nm)]; if (!c) return; const o = { se: +se, rid, tr: String(tr || '').replace(/-R.*$/, '').trim(), d };
+    const c = cardOf(nm); if (!c) return; const o = { se: +se, rid, tr: String(tr || '').replace(/-R.*$/, '').trim(), d };
+    (ALL[c.k] = ALL[c.k] || new Set()).add(`S${o.se} ${o.tr} (${o.d})`);
     if (!F[c.k] || o.se < F[c.k].se || (o.se === F[c.k].se && o.rid < F[c.k].rid)) F[c.k] = Object.assign(o, { c }); });
   const sd = await _dbGetRaw('settings', 'ckSpecials').catch(() => null), have = {}; (((sd && sd.value && sd.value.list) || []).filter(x => x.ty === 'fw')).forEach(x => have[x.k] = x);
-  window._fwRows = Object.values(F).map(x => ({ ...x, auto: `S${x.se} ${x.tr} (${x.d})`, note: have[x.c.k] && have[x.c.k].note || `S${x.se} ${x.tr} (${x.d})`, r: have[x.c.k] ? have[x.c.k].r : Math.min(95, x.c.r + 6), has: !!have[x.c.k] })).sort((a, b) => a.se - b.se || a.rid - b.rid);
+  window._fwRows = Object.values(F).map(x => ({ ...x, auto: `S${x.se} ${x.tr} (${x.d})`, note: have[x.c.k] && have[x.c.k].note || `S${x.se} ${x.tr} (${x.d})`, r: have[x.c.k] ? have[x.c.k].r : Math.min(95, x.c.r + 6), has: !!have[x.c.k] })).map(x => { if (x.has && x.note !== x.auto && ALL[x.c.k].has(x.note)) { x.was = x.note; x.note = x.auto; } return x; }).sort((a, b) => a.se - b.se || a.rid - b.rid);
   window._fwOut = new Set(window._fwRows.filter(x => !x.has).map(x => x.c.k)); window._fwQ = ''; // nobody picked to start with
   document.getElementById('ck-fw')?.remove(); const o = document.createElement('div'); o.id = 'ck-fw'; o.className = 'ck-ov in ctc-pk'; o.onclick = e => { if (e.target === o) o.remove(); };
   o.innerHTML = `<div class="ctc-pkb" style="max-width:680px"><button class="ma-x" onclick="document.getElementById('ck-fw').remove()">✕</button><div class="ck-k">🍾 First Win</div><div class="ck-ttl" style="font-size:1.3rem">${window._fwRows.length} drivers have won a race</div>
     <div class="ck-fine" style="margin:4px 0 10px">Each driver's first ever win (D0–D3/E3, academy and pre-season left out), oldest first. Suggested rating = normal card +6 (max 95). Nobody is picked to start with: <b>tap a name to pick them</b> (✔), change the rating in the box if you want, then Save. Drivers who already have a card show ✅ and Save updates their rating; 🗑 removes their card.</div>
+    ${(W => W.length ? `<div class="alert alert-error" style="margin-bottom:8px;font-size:.8rem"><b>${W.length} card${W.length === 1 ? ' has' : 's have'} the wrong race.</b> Press Save to correct: ${W.map(x => `${esc(x.c.n)} (${esc(x.was)} → <b>${esc(x.auto)}</b>)`).join(', ')}</div>` : '')(window._fwRows.filter(x => x.was))}
     <input type="search" placeholder="🔍 Search driver, track or season (e.g. S3, Monza)" oninput="window._fwQ=this.value.toLowerCase();_fwDraw()" style="width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface2,#1c1c27);color:inherit;margin-bottom:8px">
     <div id="ck-fw-b"></div></div>`; document.body.appendChild(o); _fwDraw(); };
 window._fwDraw = function() { const b = document.getElementById('ck-fw-b'); if (!b) return; const _sc = b.firstElementChild ? b.firstElementChild.scrollTop : 0; requestAnimationFrame(() => { if (b.firstElementChild) b.firstElementChild.scrollTop = _sc; }); const R = window._fwRows || [], out = window._fwOut, Q = window._fwQ || '';
@@ -38294,24 +38383,34 @@ window.ckFwSave = async function() { if (!adminLoggedIn) return; const R = windo
   customConfirm(`${mk ? `Make ${mk} First Win card${mk === 1 ? '' : 's'} (hidden until you press 🚀 Release)` : ''}${mk && up ? ' and ' : ''}${up ? `update ${up} rating${up === 1 ? '' : 's'}` : ''}?`, async () => {
     await dbSet('settings', 'ckSpecials', { value: { list } }); window._ckPoolC = null; _fwDraw(); showToast(`🍾 Saved: ${mk} made, ${up} updated.`, 'success'); _ckRender && _ckRender(); }); };
 window.ckHomeHeroes = async function() { if (!adminLoggedIn) return; if (typeof _imsDb === 'undefined' || !_imsDb) return showToast('Load the league .db in admin first.', 'error');
-  const pool = await _ckPool(), byN = {}, nn = (x) => _normName(String(x || '').replace(/^\[[^\]]*\]\s*/, '')); pool.list.forEach(c => { if (!c.sp) { byN[_normName(c.n)] = c; byN[nn(c.n)] = c; } });
-  const q = _imsDb.exec(`SELECT col_a, col_ad, col_c, COALESCE(NULLIF(TRIM(col_f), ''), col_e), COALESCE(NULLIF(TRIM(col_ao), ''), col_n) FROM inputs_rows WHERE col_e IS NOT NULL AND TRIM(col_e) != ''`), H = {};
+  const pool = await _ckPool(), cardOf = _dbCardFn(pool);
+  const q = _imsDb.exec(`SELECT col_a, col_ad, col_c, TRIM(col_e), COALESCE(NULLIF(TRIM(col_ao), ''), col_n) FROM inputs_rows WHERE col_e IS NOT NULL AND TRIM(col_e) != ''`), H = {};
   (q.length ? q[0].values : []).forEach(([se, tr, dv, nm, fp]) => { const d = _normDbDiv(dv); if (!/^\d+$/.test(String(se).trim()) || /^A/i.test(d)) return; const p = parseInt(fp, 10); if (!(p >= 1 && p <= 3)) return;
-    const base = String(tr || '').replace(/-R.*$/, '').trim(), cn = HH_TRACK[base], c = byN[_normName(nm)] || byN[nn(nm)]; if (!cn || !c || (natCode(c.nat) || '') !== HH_CC[cn]) return;
+    const base = String(tr || '').replace(/-R.*$/, '').trim(), cn = HH_TRACK[base], c = cardOf(nm); if (!cn || !c || (natCode(c.nat) || '') !== HH_CC[cn]) return;
     const h = H[c.k] = H[c.k] || { c, w: 0, p: 0, L: [] }; if (p === 1) h.w++; h.p++; h.L.push(`S${se} ${base} (${d}) · P${p}`); });
   window._hhRows = Object.values(H).sort((a, b) => b.w - a.w || b.p - a.p || a.c.n.localeCompare(b.c.n)); window._hhOut = new Set();
+  // Cards already made: compare what they say with the .db. Titles typed by hand are left alone.
+  { const sd = await _dbGetRaw('settings', 'ckSpecials').catch(() => null); window._hhFix = ((sd && sd.value && sd.value.list) || []).filter(x => x.ty === 'hh' && H[x.k] && (!x.note || /^S\d+ .+ · P[123]$|^\d+ home (win|podium)s?$/.test(x.note))).map(x => { const t = _hhText(H[x.k]), sig = (n, g) => JSON.stringify([n || '', (g || []).slice().sort()]);
+      return sig(x.note, x.gsr) === sig(t.note, t.gsr) ? null : { id: x.id, n: H[x.k].c.n, old: x.gsr && x.gsr.length ? x.gsr.join(', ') : x.note || 'nothing', now: t.gsr ? t.gsr.join(', ') : t.note, t }; }).filter(Boolean); }
   document.getElementById('ck-hh')?.remove(); const o = document.createElement('div'); o.id = 'ck-hh'; o.className = 'ck-ov in ctc-pk'; o.onclick = e => { if (e.target === o) o.remove(); };
   o.innerHTML = '<div class="ctc-pkb" style="max-width:640px" id="ck-hh-b"></div>'; document.body.appendChild(o); _hhDraw(); };
 function _hhDraw() { const b = document.getElementById('ck-hh-b'); if (!b) return; const R = window._hhRows || [], out = window._hhOut, n = R.filter(x => !out.has(x.c.k)).length;
   b.innerHTML = `<button class="ma-x" onclick="document.getElementById('ck-hh').remove()">✕</button><div class="ck-k">🏠 Home Heroes</div><div class="ck-ttl" style="font-size:1.3rem">${R.length} drivers won or podiumed at home</div>
     <div class="ck-fine" style="margin:4px 0 10px">Win or podium at a race in their own country, every season in the .db (academy and pre-season left out). <b>Tap a driver to leave them out.</b> Rating = normal card +5, +4 per home win, +2 per other home podium (max 99).</div>
+    ${(F => F.length ? `<div class="alert alert-error" style="margin-bottom:10px;font-size:.8rem"><b>${F.length} card${F.length === 1 ? ' has' : 's have'} the wrong description.</b>${F.map(x => `<div style="margin-top:5px"><b>${esc(x.n)}</b>: ${esc(x.old)} → <b>${esc(x.now)}</b></div>`).join('')}<button class="hx-btn" style="margin-top:8px" onclick="ckHhFix()">🏠 Fix ${F.length === 1 ? 'it' : 'all ' + F.length}</button></div>` : '')(window._hhFix || [])}
     ${R.map(x => { const off = out.has(x.c.k); return `<div class="ck-inv-f" style="cursor:pointer;${off ? 'opacity:.35;text-decoration:line-through' : ''}" onclick="_hhTog('${esc(x.c.k)}')">${natFlagImg(x.c.nat, 18)} <b>${esc(x.c.n)}</b> — ${x.w ? x.w + ' home win' + (x.w === 1 ? '' : 's') + ', ' : ''}${x.p} podium${x.p === 1 ? '' : 's'} · ${x.c.r} → <b>${_hhRate(x)}</b><div style="font-size:.72rem;color:var(--muted);margin-top:3px">${x.L.map(esc).join(' · ')}</div></div>`; }).join('') || '<p class="text-muted">None found.</p>'}
     ${n ? `<button class="hx-btn" style="margin-top:10px" onclick="ckHhMake()">🏠 Make ${n} Home Heroes cards</button>` : ''}`; }
+// What a Home Heroes card should say: the race for one win, "N home wins" plus the list for more.
+function _hhText(x) { const W = x.L.filter(t => / P1$/.test(t)); return { note: x.w ? (x.w === 1 ? W[0] : `${x.w} home wins`) : `${x.p} home podium${x.p === 1 ? '' : 's'}`, gsr: x.w > 1 ? W : undefined }; }
+window.ckHhFix = async function() { if (!adminLoggedIn) return; try { const sd = await _dbGetRaw('settings', 'ckSpecials'), list = ((sd && sd.value && sd.value.list) || []); if (!list.length) return; let n = 0;
+  (window._hhFix || []).forEach(f => { const x = list.find(y => y.id === f.id && y.ty === 'hh'); if (!x) return; x.note = f.t.note; if (f.t.gsr) x.gsr = f.t.gsr; else delete x.gsr; n++; });
+  if (!n) return; await dbSet('settings', 'ckSpecials', { value: { list } }); window._ckPoolC = null; window._hhFix = []; _hhDraw(); showToast(`🏠 ${n} description${n === 1 ? '' : 's'} fixed.`, 'success'); _ckRender && _ckRender();
+  } catch (e) { const b = document.getElementById('ck-hh-b'); if (b) b.insertAdjacentHTML('afterbegin', `<div class="alert alert-error">❌ Nothing was saved: ${esc(e.message || e)}</div>`); } };
 const _hhRate = (x) => Math.min(99, x.c.r + 5 + 4 * x.w + 2 * (x.p - x.w));
 window._hhTog = function(k) { const o = window._hhOut; o.has(k) ? o.delete(k) : o.add(k); _hhDraw(); };
 window.ckHhMake = async function() { if (!adminLoggedIn) return; const R = (window._hhRows || []).filter(x => !window._hhOut.has(x.c.k));
   const sd = await _dbGetRaw('settings', 'ckSpecials').catch(() => null), list = ((sd && sd.value && sd.value.list) || []), has = new Set(list.filter(x => x.ty === 'hh').map(x => x.k)), t = Date.now();
-  const add = R.filter(x => !has.has(x.c.k)).map((x, i) => ({ id: (t + i).toString(36) + 'h', k: x.c.k, ty: 'hh', r: _hhRate(x), note: x.w ? (x.w === 1 ? x.L.find(t => / P1$/.test(t)) : `${x.w} home wins`) : `${x.p} home podium${x.p === 1 ? '' : 's'}`, gsr: x.w > 1 ? x.L.filter(t => / P1$/.test(t)) : undefined, t: t + i }));
+  const add = R.filter(x => !has.has(x.c.k)).map((x, i) => ({ id: (t + i).toString(36) + 'h', k: x.c.k, ty: 'hh', r: _hhRate(x), ..._hhText(x), t: t + i }));
   if (!add.length) return showToast('They all have a Home Heroes card already.', 'info');
   customConfirm(`Create ${add.length} Home Heroes card${add.length === 1 ? '' : 's'}?${R.length - add.length ? ` (${R.length - add.length} already have one)` : ''}`, async () => {
     await dbSet('settings', 'ckSpecials', { value: { list: list.concat(add) } }); window._ckPoolC = null; document.getElementById('ck-hh')?.remove(); showToast(`🏠 ${add.length} Home Heroes cards created — change any rating in the specials list.`, 'success'); _ckRender && _ckRender(); }); };
