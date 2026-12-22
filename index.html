@@ -1553,6 +1553,37 @@
   #page-results .rr-std{border-radius:24px!important;border-color:rgba(255,255,255,.07)!important;background:radial-gradient(110% 50% at 100% 0%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 60%),linear-gradient(170deg,#15122b,#0b0a14 72%)!important;box-shadow:0 26px 60px -38px rgba(90,94,201,.75)!important}
   .rs-dtop{margin:2px 0 12px}
   .rs-dh{cursor:default;grid-template-columns:1fr;gap:18px;margin-bottom:14px}.rs-dh .rs-hero-trk{left:auto;right:2%;transform:translateY(-50%) rotate(-6deg);opacity:.26}.rs-dh .rs-hero-n{left:auto;right:36%}
+  .cz{position:fixed;inset:0;z-index:9000;overflow:hidden;cursor:pointer}.cz>i{position:absolute;inset:0;opacity:0;background:radial-gradient(60% 60% at 50% 44%,#2a2458,#0d0c16 72%)}
+  .cz>img{position:absolute;object-fit:contain;filter:invert(1) drop-shadow(0 0 9px rgba(150,115,255,.95));will-change:transform,opacity}
+  .cz-t{position:absolute;left:16px;right:16px;bottom:11%;text-align:center;opacity:0}.cz-t small{display:block;color:#b9bcff;font-size:1rem;font-weight:700}.cz-t b{display:block;margin-top:4px;font:italic 900 clamp(2.6rem,9vw,5.2rem)/.92 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fff}
+  /* finished season: the champions next to a wall calendar of every track */
+  .sc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:34px;align-items:center;overflow:hidden;isolation:isolate;padding:32px 34px}
+  .sc::before{content:'';position:absolute;inset:0;z-index:-2;background:radial-gradient(60% 110% at 0% 0%,rgba(255,200,40,.17),transparent 60%),radial-gradient(60% 100% at 78% 30%,rgba(143,147,255,.25),transparent 65%),radial-gradient(50% 90% at 100% 100%,rgba(240,72,122,.2),transparent 65%)}
+  .sc-l{min-width:0}.sc-l h3{margin:9px 0 18px;font:italic 900 clamp(2.7rem,6vw,4.4rem)/.88 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:-.5px}
+  .sc-l h3 em{font-style:inherit;padding-right:.1em;background:linear-gradient(100deg,#fff1b8,#ffc93c 55%,#f0923a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .sc-b{display:flex;align-items:center;gap:15px;padding:13px 17px 13px 13px;margin-bottom:10px;border-radius:18px;background:linear-gradient(100deg,rgba(255,205,60,.24),rgba(255,205,60,.05));box-shadow:inset 0 0 0 1px rgba(255,210,74,.45)}
+  .sc-b>span:first-child{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:15px;color:#ffd24a;background:#14121f}.sc-b img{width:44px;height:44px;object-fit:contain}.sc-b svg{width:28px;height:28px}
+  .sc-b>div{flex:1;min-width:0}.sc-b small{display:block;color:#f3d98a;font-size:.8rem;font-weight:600}.sc-b b{display:block;margin-top:2px;font:900 1.75rem/1.05 'Barlow Condensed',sans-serif;overflow-wrap:anywhere}
+  .sc-b em,.sc .rs-win em{font-style:normal;white-space:nowrap}.sc-b em{font:900 1.5rem/1 'Barlow Condensed',sans-serif;color:#ffd24a}.sc-b em i{font:700 .66rem/1 system-ui,sans-serif;margin-left:3px;color:#cdb878}
+  .sc-d{display:grid;gap:6px}.sc .rs-win{padding:8px 13px 8px 8px;border-radius:14px}.sc .rs-win-av{width:36px;height:36px}.sc .rs-win u{font-size:1rem}
+  .cal{position:relative;padding:20px 8px 26px;perspective:1300px}
+  .cal::before{content:'';position:absolute;left:50%;top:0;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#8d90a5 60%,#3b3c4a);box-shadow:0 3px 5px rgba(0,0,0,.6);z-index:3}
+  /* IMS look: scratched black like the logo's badge, blue edge, red to purple fade */
+  .cal-p{position:relative;overflow:hidden;padding:0 0 10px;border-radius:9px;color:#fff;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27400%27 height=%27400%27%3E%3Cg stroke=%27%23fff%27 fill=%27none%27%3E%3Cpath d=%27M318 130l44 -39%27 stroke-width=%270.5%27 opacity=%270.1%27/%3E%3Cpath d=%27M397 127l17 -11%27 stroke-width=%270.5%27 opacity=%270.1%27/%3E%3Cpath d=%27M240 126l46 -41%27 stroke-width=%270.5%27 opacity=%270.16%27/%3E%3Cpath d=%27M127 6l25 32%27 stroke-width=%270.7%27 opacity=%270.06%27/%3E%3Cpath d=%27M392 199l27 -21%27 stroke-width=%270.5%27 opacity=%270.16%27/%3E%3Cpath d=%27M316 227l25 -17%27 stroke-width=%270.5%27 opacity=%270.06%27/%3E%3Cpath d=%27M107 396l34 -23%27 stroke-width=%270.5%27 opacity=%270.1%27/%3E%3Cpath d=%27M160 101l69 -46%27 stroke-width=%270.5%27 opacity=%270.16%27/%3E%3Cpath d=%27M100 196l41 -32%27 stroke-width=%270.7%27 opacity=%270.1%27/%3E%3Cpath d=%27M84 74l37 -29%27 stroke-width=%270.7%27 opacity=%270.1%27/%3E%3Cpath d=%27M308 300l10 -9%27 stroke-width=%271%27 opacity=%270.16%27/%3E%3Cpath d=%27M173 33l46 -26%27 stroke-width=%270.7%27 opacity=%270.1%27/%3E%3Cpath d=%27M356 161l23 29%27 stroke-width=%270.7%27 opacity=%270.16%27/%3E%3Cpath d=%27M90 29l36 -28%27 stroke-width=%271%27 opacity=%270.1%27/%3E%3Cpath d=%27M206 9l52 66%27 stroke-width=%270.7%27 opacity=%270.1%27/%3E%3Cpath d=%27M296 4l56 -44%27 stroke-width=%271%27 opacity=%270.06%27/%3E%3Cpath d=%27M319 100l24 -16%27 stroke-width=%270.7%27 opacity=%270.1%27/%3E%3Cpath d=%27M262 181l70 -40%27 stroke-width=%270.7%27 opacity=%270.06%27/%3E%3Cpath d=%27M301 383l53 -30%27 stroke-width=%270.5%27 opacity=%270.1%27/%3E%3Cpath d=%27M46 106l42 -38%27 stroke-width=%271%27 opacity=%270.1%27/%3E%3Cpath d=%27M75 174l36 -33%27 stroke-width=%270.5%27 opacity=%270.1%27/%3E%3Cpath d=%27M351 162l44 -30%27 stroke-width=%270.5%27 opacity=%270.16%27/%3E%3Cpath d=%27M76 369l33 42%27 stroke-width=%270.5%27 opacity=%270.16%27/%3E%3Cpath d=%27M24 41l67 -60%27 stroke-width=%270.7%27 opacity=%270.06%27/%3E%3Cpath d=%27M121 379l78 -45%27 stroke-width=%270.7%27 opacity=%270.1%27/%3E%3Cpath d=%27M333 215l25 -20%27 stroke-width=%271%27 opacity=%270.06%27/%3E%3Cpath d=%27M252 171l33 -22%27 stroke-width=%271%27 opacity=%270.16%27/%3E%3Cpath d=%27M67 322l52 -41%27 stroke-width=%270.5%27 opacity=%270.1%27/%3E%3Cpath d=%27M190 76l13 17%27 stroke-width=%270.7%27 opacity=%270.06%27/%3E%3Cpath d=%27M232 317l26 -23%27 stroke-width=%270.7%27 opacity=%270.1%27/%3E%3Cpath d=%27M352 373l33 43%27 stroke-width=%270.7%27 opacity=%270.1%27/%3E%3Cpath d=%27M240 206l25 -20%27 stroke-width=%270.7%27 opacity=%270.16%27/%3E%3Cpath d=%27M91 321l67 -38%27 stroke-width=%270.5%27 opacity=%270.06%27/%3E%3Cpath d=%27M251 139l59 -53%27 stroke-width=%271%27 opacity=%270.1%27/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(150deg,#17171c,#0b0b0e 55%,#131318);transform:rotate(1.6deg) rotateY(-5deg);box-shadow:inset 0 0 0 2.5px #5b66cf,3px 5px 0 -1px #1d1d2a,3px 5px 0 0 #3c4490,6px 9px 0 -1px #14141d,6px 9px 0 0 #2b3168,0 36px 55px -14px rgba(0,0,0,.9),0 0 60px -12px rgba(110,100,230,.55);transition:transform .5s cubic-bezier(.2,.9,.25,1)}
+  .cal-p::before{content:'';position:absolute;left:50%;top:56%;width:78%;aspect-ratio:1;transform:translate(-50%,-50%);background:url(icons/icon-512.png?v=3) center/contain no-repeat;opacity:.07;filter:grayscale(1);pointer-events:none}
+  .sc:hover .cal-p,.sc:hover .cal-r{transform:none}
+  .cal-r{position:absolute;left:6%;right:6%;top:12px;height:19px;transform:rotate(1.6deg);transition:transform .5s cubic-bezier(.2,.9,.25,1);z-index:2;background:repeating-linear-gradient(90deg,transparent 0 6px,#4a4b58 6px 7px,#e9eaf2 7.5px 9px,#777a8b 9.5px 10px,transparent 10px 17px);border-radius:3px}
+  .cal-h{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:24px 20px 14px}
+  .cal-h::after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#ff4d4d,#d9569b 38%,#a052d8 68%,#5b66cf)}
+  .cal-h img{height:66px;width:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.7))}.cal-h>div{text-align:right;min-width:0}.cal-h b{display:block;font:italic 900 2.3rem/.9 'Barlow Condensed',sans-serif;text-transform:uppercase}.cal-h span{display:block;margin-top:5px;color:#b9b6d2;font-size:.82rem;font-weight:600;line-height:1.25}
+  .cal-g{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:10px 12px 0}
+  .cal-g button{position:relative;display:flex;flex-direction:column;min-width:0;padding:7px 7px 8px;border:0;border-right:1px solid rgba(143,150,255,.17);border-bottom:1px solid rgba(143,150,255,.17);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .2s}
+  .cal-g button:nth-child(4n){border-right:0}.cal-g.n3 button:nth-child(4n){border-right:1px solid rgba(143,150,255,.17)}.cal-g.n3 button:nth-child(3n){border-right:0}.cal-g button:hover{background:rgba(120,110,240,.2)}.cal-g button:focus-visible{outline:2px solid #8f96ff;outline-offset:-2px}.cal-g.n3{grid-template-columns:repeat(3,1fr)}.cal-g.n5{grid-template-columns:repeat(5,1fr)}
+  .cal-g .t{display:flex;align-items:center;justify-content:space-between}.cal-g .t b{font:italic 900 1.2rem/1 'Barlow Condensed',sans-serif;color:transparent;background:linear-gradient(100deg,#ff5a55,#c55bc4 60%,#8a63f0);-webkit-background-clip:text;background-clip:text;padding-right:.15em}.cal-g .t img{width:19px!important;height:13px!important;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+  .cal-g .o{display:grid;place-items:center;height:62px;margin:4px 0 5px}.cal-g .o img{max-width:100%;max-height:62px;object-fit:contain;filter:invert(1) drop-shadow(0 0 5px rgba(140,110,255,.95))}
+  .cal-g .m{font-size:.76rem;font-weight:700;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+  @media (max-width:900px){.sc{grid-template-columns:1fr;gap:22px;padding:22px 16px 18px}.cal{padding:18px 0 14px}.cal-p{transform:rotate(-.8deg)}.cal-r{transform:rotate(-.8deg);top:9px}.cal-g,.cal-g.n5{grid-template-columns:repeat(3,1fr);padding:8px 8px 0}.sc-b b{font-size:1.45rem}.cal-h{padding:22px 15px 13px}.cal-h img{height:52px}.cal-h b{font-size:1.75rem}.cal-g button:nth-child(4n){border-right:1px solid rgba(143,150,255,.17)}.cal-g button:nth-child(3n){border-right:0}}
+  @media (prefers-reduced-motion:reduce){.cal-p{transition:none}}
   .rs-navs{display:flex;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px solid rgba(255,255,255,.07)}
   .rs-nav{display:inline-flex;align-items:center;gap:10px;min-width:0;cursor:pointer;color:#fff;font:inherit;text-align:left;padding:8px 14px 8px 10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);transition:border-color .2s,background .2s,transform .2s}
   .rs-nav.fwd{text-align:right;padding:8px 10px 8px 14px}.rs-nav:hover{border-color:#7c86ff;background:rgba(124,134,255,.12)}.rs-nav:not(.fwd):hover{transform:translateX(-3px)}.rs-nav.fwd:hover{transform:translateX(3px)}
@@ -28474,7 +28505,7 @@ async function renderResults() {
     </div>` : ''}</div>`;
 
   html += `<div id="results-tab-content-current">`;
-  let _vb = '', _bott = '', _champ = ''; // verdict banner + the two standings cards, laid out together below the rounds
+  let _bottL = [], _vb = '', _bott = '', _champ = ''; // verdict banner + the two standings cards, laid out together below the rounds
 
   if (!completedRaces.length) {
     html += seasonNotStartedCard(races, currentSeason);
@@ -28508,7 +28539,7 @@ async function renderResults() {
       } catch(e) { window._bottClinchInfo = { racesLeft: 0, totalKnown: false }; }
       window._rxLatestName = ((completedRaces || [])[0] || {}).name || ''; // latest circuit drawn behind the standings headers
       _vb = window._verdictBanner ? window._verdictBanner(window._lbAllRaces && window._lbAllRaces.length ? window._lbAllRaces : completedRaces) : '';
-      _bott = buildBottStandings(constrRanked);
+      _bott = buildBottStandings(constrRanked); _bottL = constrRanked;
     }
 
     // ===== DRIVER CHAMPIONSHIP STANDINGS — per division =====
@@ -28679,7 +28710,9 @@ async function renderResults() {
 
     // Order: provisional-points notice, latest-round spotlight, every round, then the standings side by side.
     const _nSc = completedRaces.length;
-    html += _vb + _rsHero(completedRaces[0], 'Latest round') + buildRaceList(completedRaces)
+    // Last round of the season done and its verdicts in: the champions take over from the latest round.
+    await window._finLoad(); const _lastR = completedRaces.filter(r => window._finRound > 0 && Number(r.raceNum) >= window._finRound), _over = _lastR.length && _lastR.every(r => r.verdictsAt);
+    html += _vb + ((_over && _rsSeason(currentSeason, completedRaces, _bottL, constrs)) || _rsHero(completedRaces[0], 'Latest round')) + buildRaceList(completedRaces)
       + ((_bott || _champ) ? `<div class="hx-h hx-rv" data-k="rsh2"><div><small>Season ${currentSeason} · after ${_nSc} round${_nSc === 1 ? '' : 's'}</small><h2>Championship <em>standings</em></h2></div></div>
         <div class="rs-std${_bott && _champ ? '' : ' one'} hx-rv" data-k="rsstd">${_bott}${_champ}</div>` : '');
   }
@@ -28710,7 +28743,7 @@ async function renderResults() {
       .sort((a,b) => b.pts - a.pts);
 
     html += `<div id="results-tab-content-s${archive.season}" style="display:none">`;
-    html += archiveRaces.length ? _rsHero(archiveRaces[0], 'Season ' + archive.season + ' finale') + buildRaceList(archiveRaces, false) : '<div class="card"><p class="text-muted">No results found for this season.</p></div>';
+    html += archiveRaces.length ? (_rsSeason(archive.season, archiveRaces, archiveConstrRanked, constrs) || _rsHero(archiveRaces[0], 'Season ' + archive.season + ' finale')) + buildRaceList(archiveRaces, false) : '<div class="card"><p class="text-muted">No results found for this season.</p></div>';
     if (archiveConstrRanked.length) {
       html += `<div class="hx-h hx-rv" data-k="rsh3"><div><small>Season ${esc(String(archive.season))} · final table</small><h2>Final <em>standings</em></h2></div></div><div class="rs-std one hx-rv" data-k="rsstd2">${buildBottStandings(archiveConstrRanked, true)}</div>`;
     }
@@ -28720,6 +28753,50 @@ async function renderResults() {
   el.innerHTML = html;
   try { window._hxInit('page-results'); } catch (e) {}
 }
+// Tap a track on the calendar: it flies off the page, fills the screen, then settles into the top of that race's results.
+window.calZoom = async function(btn, id) {
+  const img = btn && btn.querySelector('.o img'), b = img && img.getBoundingClientRect();
+  if (window._calZ) return; if (!b || !b.width || !img.animate || matchMedia('(prefers-reduced-motion:reduce)').matches) return showRaceResults(id);
+  window._calZ = 1; const V = innerWidth, H = innerHeight, ar = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : b.width / b.height, w = Math.min(V * .78, H * .56 * ar, 900), h = w / ar;
+  const o = document.createElement('div'), t = new Image(), c = document.createElement('div'); o.className = 'cz'; o.setAttribute('aria-hidden', 'true'); c.className = 'cz-t'; t.src = img.src;
+  c.innerHTML = `<small>Round ${esc(btn.querySelector('.t b').textContent)}</small><b>${esc(btn.querySelector('.m').textContent)}</b>`; const bg = document.createElement('i'); o.append(bg, t, c);
+  // Drawn at full size and shrunk down to start with, so it stays sharp when it's big.
+  t.style.cssText = `width:${w}px;height:${h}px;left:${(V - w) / 2}px;top:${H * .44 - h / 2}px`; const at = (cx, cy, k, r) => `translate3d(${cx - V / 2}px,${cy - H * .44}px,0) scale(${k}) rotate(${r}deg)`, big = at(V / 2, H * .44, 1, 0);
+  document.body.append(o); let skip = false; o.addEventListener('click', () => { skip = true; o.getAnimations({ subtree: true }).forEach(a => a.finish()); });
+  const go = (e, k, d, ease) => e.animate(k, { duration: d, easing: ease || 'cubic-bezier(.5,0,.15,1)', fill: 'forwards' }).finished.catch(() => {}), wait = ms => new Promise(r => setTimeout(r, skip ? 0 : ms));
+  try {
+    img.style.visibility = 'hidden'; go(bg, [{ opacity: 0 }, { opacity: 1 }], 420, 'ease-out'); go(c, [{ opacity: 0, transform: 'translate3d(0,26px,0)' }, { opacity: 0, transform: 'translate3d(0,26px,0)', offset: .45 }, { opacity: 1, transform: 'none' }], 720, 'ease-out');
+    await go(t, [{ transform: at(b.left + b.width / 2, b.top + b.height / 2, Math.min(b.width, b.height * ar) / w, 1.6) }, { transform: big }], 640);
+    showRaceResults(id); await wait(260);
+    const n = document.querySelector('#results-content .rs-dh .rs-hero-trk'), q = n && n.getBoundingClientRect(); c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' });
+    if (n && q.width) { n.style.visibility = 'hidden'; const k = Math.min(n.offsetWidth, n.offsetHeight * ar) / w; go(bg, [{ opacity: 1 }, { opacity: 0 }], 430, 'ease-in-out');
+      await go(t, [{ transform: big, opacity: 1 }, { transform: at(q.left + q.width / 2, q.top + q.height / 2, k, -6), opacity: .26 }], skip ? 1 : 560); n.style.visibility = ''; }
+    else { go(bg, [{ opacity: 1 }, { opacity: 0 }], 380); await go(t, [{ transform: big, opacity: 1 }, { transform: at(V / 2, H * .44, 1.8, 0), opacity: 0 }], 380); }
+  } catch (e) { console.warn('calendar zoom', e); if (document.body.contains(btn)) showRaceResults(id); }
+  img.style.visibility = ''; o.remove(); window._calZ = 0; };
+// Finished season: every division champion and the BOTT champion, next to a wall calendar of the season's tracks.
+function _rsSeason(season, races, constrRanked, constrs) { const n = Number(String(season).replace(/\D/g, '')), dm = (window._resultsData && window._resultsData.driverMap) || {}, clean = x => String(x || '').replace(/^\[[^\]]*\]\s*/, '');
+  const HUE = { D0: '#ffc800', D1: '#e8002d', D2: '#9b6fd4', D3: '#27f4d2', D4: '#2ecc71', D5: '#38bdf8', E1: '#ff7a3d', E2: '#ff5fb4', E3: '#2ecc71' }, ORD = Object.keys(HUE);
+  // Points per driver per division, added up over the season (same name = same person).
+  const T = {}; races.forEach(r => { if (r.excludeFromFantasy && !r.driverPointsByDivision) return; Object.entries(r.driverPointsByDivision || {}).forEach(([id, by]) => { const nm = (r.driverNames && r.driverNames[id]) || (dm[id] && dm[id].name); if (!nm) return; const k = _wdNorm(nm);
+    Object.entries(by || {}).forEach(([dv, p]) => { if (!/^[DE]\d$/.test(dv)) return; const x = (T[dv] = T[dv] || {})[k] = (T[dv] || {})[k] || { k, nm, id, p: 0, w: 0 }; x.p += Number(p) || 0; if (Number(((r.positionByDivision || {})[id] || {})[dv]) === 1) x.w++; if (dm[id]) x.id = id; }); }); });
+  // Confirmed champions (DRIVER_CHAMPS) come first; later seasons are worked out from the final points.
+  const known = {}; DRIVER_CHAMPS.forEach(([l, nm]) => { const m = /^S(\d+) (\w\d)$/.exec(l); if (m && +m[1] === n) known[m[2]] = nm; });
+  const dvs = [...new Set(Object.keys(known).length ? Object.keys(known) : Object.keys(T))].sort((a, b) => ORD.indexOf(a) - ORD.indexOf(b));
+  const rows = dvs.map(dv => { const L = Object.values(T[dv] || {}).sort((a, b) => b.p - a.p || b.w - a.w), top = L[0], kn = known[dv]; if (!kn && !(top && top.p > 0)) return '';
+    const nm = kn || top.nm, k = _wdNorm(nm), d = (top && top.k === k && dm[top.id]) || Object.values(dm).find(x => x && _wdNorm(x.name) === k), ph = driverPhoto(d || { name: nm }), pts = top && top.k === k ? Math.round(top.p) : 0;
+    return `<div class="rs-win" style="--h:${HUE[dv] || '#9b6fd4'}"><b>${esc(dv)}</b><span class="rs-win-av">${ph ? `<img src="${esc(ph)}" alt="" loading="lazy" onerror="this.outerHTML=_ico('user')">` : _ico('user')}</span><u>${esc(clean(nm))}</u>${pts ? `<em>${pts}<i>pts</i></em>` : ''}</div>`; }).filter(Boolean);
+  if (!rows.length) return '';
+  const low = x => String(x || '').toLowerCase().trim(), bn = BOTT_KNOWN[n] || (constrRanked[0] && constrRanked[0].name), br = bn && constrRanked.find(c => low(c.name) === low(bn)), bl = bn && ((br && br.logo) || (constrs.find(c => low(c.name) === low(bn)) || {}).logo), bp = br && br === constrRanked[0] ? Math.round(br.pts) : 0;
+  // One square per round, first to last.
+  const seen = new Set(), R = races.slice().sort((a, b) => (a.raceNum || 0) - (b.raceNum || 0)).filter(r => { const k = r.raceNum ? 'r' + r.raceNum : r.id; return seen.has(k) ? false : seen.add(k); });
+  return `<section class="hx-card hx-gb sc hx-rv" data-k="rssc">
+    <div class="sc-l"><small class="rs-k"><i style="background:#ffd24a;box-shadow:0 0 10px #ffd24a"></i>Season ${esc(String(n || season))} complete</small><h3>Season <em>champions</em></h3>
+      ${bn ? `<div class="sc-b"><span>${bl ? `<img src="${esc(bl)}" alt="" onerror="this.outerHTML=_ico('trophy')">` : _ico('trophy')}</span><div><small>BOTT champion</small><b>${esc(bn)}</b></div>${bp ? `<em>${bp.toLocaleString()}<i>pts</i></em>` : ''}</div>` : ''}
+      <div class="sc-d">${rows.join('')}</div></div>
+    <div class="cal"><div class="cal-r"></div><div class="cal-p"><div class="cal-h"><img src="${CK_LOGO_CLR}" alt="IMS Fantasy"><div><b>Season ${esc(String(n || season))}</b><span>${R.length} round${R.length === 1 ? '' : 's'}, ${esc(R[0].name)} to ${esc(R[R.length - 1].name)}</span></div></div>
+      <div class="cal-g${R.length <= 9 ? ' n3' : R.length > 16 ? ' n5' : ''}">${R.map((r, i) => { const o = getTrackOutlineUrl(r.name); return `<button type="button" onclick="calZoom(this,'${r.id}')" title="${esc(r.name)}: see the full result"><span class="t"><b>${r.raceNum || i + 1}</b>${getRaceFlag(r.name)}</span><span class="o">${o ? `<img src="${o}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span><span class="m">${esc(r.name)}</span></button>`; }).join('')}</div></div></div>
+  </section>`; }
 // Spotlight card for one round: the circuit, the round, and who won each division. Opens the full classification.
 function _rsHero(race, kick) { if (!race) return '';
   const dm = (window._resultsData && window._resultsData.driverMap) || {}, HUE = { D0: '#ffc800', D1: '#e8002d', D2: '#9b6fd4', D3: '#27f4d2', D4: '#2ecc71', E3: '#2ecc71' }, ORD = ['D0', 'D1', 'D2', 'D3', 'D4', 'D5', 'E1', 'E2', 'E3'];
