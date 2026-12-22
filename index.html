@@ -2010,15 +2010,38 @@ const FC_TEAMS = {
   cadillac: { c: '#f3f4f7', r: '#0f1014', s: '#0f1014', a: '#c9ccd4', n: '#f3f4f7', w: '#0f1014', h: '#d8b24a' }
 };
 const _fcKey = n => { const k = String(n || '').toLowerCase().replace(/[^a-z]/g, ''); return k.includes('racingbull') || k.includes('vcarb') ? 'vcarb' : Object.keys(FC_TEAMS).find(t => k.includes(t)) || ''; };
-// Small copies of the team logos kept on this device, so the cars have them before the database has loaded.
+// Team logos turned into car decals and kept on this device, so the cars have them before the database has loaded.
+// Each logo gets two: s for the sidepod, w for the rear wing. Any solid background is cut away. If its own colours stand out
+// on that paint they stay; if not it's painted on in one colour (white, or near-black on light paint), like the real cars do.
 window._fcLogos = (() => { try { return JSON.parse(localStorage.getItem('ims_fc_logos') || '{}') || {}; } catch (e) { return {}; } })();
+const _fcLum = (r, g, b) => { const f = v => (v /= 255) <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
+window._fcDecal = function(im, T) {
+  const W0 = im.naturalWidth || 240, H0 = im.naturalHeight || 240, z = Math.min(im.naturalWidth ? 1 : 9, 240 / Math.max(W0, H0)), W = Math.max(1, Math.round(W0 * z)), H = Math.max(1, Math.round(H0 * z)), N = W * H;
+  const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }, c = mk(W, H), x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, W, H);
+  const I = x.getImageData(0, 0, W, H), d = I.data;
+  // Solid background? Look round the edge: if it's nearly all one opaque colour, flood it away from the outside in.
+  const E = []; for (let a = 0; a < W; a++) E.push(a, (H - 1) * W + a); for (let b = 0; b < H; b++) E.push(b * W, b * W + W - 1);
+  const op = E.filter(q => d[q * 4 + 3] > 200);
+  if (op.length > E.length * .8) { const md = k => op.map(q => d[q * 4 + k]).sort((a, b) => a - b)[op.length >> 1], B = [md(0), md(1), md(2)], df = q => Math.hypot(d[q * 4] - B[0], d[q * 4 + 1] - B[1], d[q * 4 + 2] - B[2]);
+    if (op.filter(q => df(q) < 40).length > op.length * .8) { const seen = new Uint8Array(N), st = E.filter(q => df(q) < 90); st.forEach(q => { seen[q] = 1; });
+      while (st.length) { const q = st.pop(), v = df(q); d[q * 4 + 3] = v < 34 ? 0 : Math.round(d[q * 4 + 3] * Math.min(1, (v - 34) / 90)); if (v >= 34) continue; const px = q % W; [px ? q - 1 : -1, px < W - 1 ? q + 1 : -1, q - W, q + W].forEach(m => { if (m >= 0 && m < N && !seen[m] && df(m) < 124) { seen[m] = 1; st.push(m); } }); } } }
+  let x0 = W, y0 = H, x1 = -1, y1 = -1; const L = new Float32Array(N), S = [];
+  for (let q = 0; q < N; q++) if (d[q * 4 + 3] > 60) { const px = q % W, py = q / W | 0; if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py; L[q] = _fcLum(d[q * 4], d[q * 4 + 1], d[q * 4 + 2]); }
+  // Is it one flat colour or a detailed badge? Judge by the inside of the shapes only, not their blurry edges.
+  for (const g of [4, 2, 0]) { S.length = 0; const ok = m => m >= 0 && m < N && d[m * 4 + 3] > 200; for (let q = 0; q < N; q++) if (ok(q) && (!g || (ok(q - g) && ok(q + g) && ok(q - g * W) && ok(q + g * W)))) S.push(L[q]); if (S.length > 60) break; }
+  S.sort((a, b) => a - b); const lo = S[S.length * .12 | 0] || 0, hi = S[S.length * .88 | 0] || 0;
+  if (x1 < x0) return null; const w = x1 - x0 + 1, h = y1 - y0 + 1;
+  const make = on => { const n = parseInt(on.slice(1), 16), P = _fcLum(n >> 16, n >> 8 & 255, n & 255), cr = l => (Math.max(l, P) + .05) / (Math.min(l, P) + .05); let vis = 0, all = 0;
+    for (let q = 0; q < N; q++) if (d[q * 4 + 3] > 120) { all++; if (cr(L[q]) > 2.9) vis++; }
+    const keep = vis / all > .62, light = P < .5, two = hi - lo > .34, ink = light ? 255 : 14, o = x.createImageData(W, H), D = o.data;
+    for (let q = 0; q < N; q++) { const k = q * 4, a = d[k + 3]; if (!a) continue; const sh = 1 - .2 * Math.max(0, Math.min(1, ((q / W | 0) - y0) / h)); // a touch darker towards the bottom, like the bodywork
+      if (keep) { D[k] = d[k] * sh; D[k + 1] = d[k + 1] * sh; D[k + 2] = d[k + 2] * sh; D[k + 3] = a; }
+      else { let t = two ? Math.max(0, Math.min(1, (L[q] - lo) / (hi - lo))) : 1; if (two && !light) t = 1 - t; D[k] = D[k + 1] = ink * sh; D[k + 2] = Math.min(255, ink * (sh + .02)); D[k + 3] = a * (two ? .22 + .78 * t : 1); } } // detailed badges keep their detail as light and shade
+    const f = mk(W, H); f.getContext('2d').putImageData(o, 0, 0); const r = mk(w, h); r.getContext('2d').drawImage(f, -x0, -y0); return r.toDataURL('image/png'); };
+  return { s: make(T.s), w: make(T.w), q: +(w / h).toFixed(2) }; };
 window._fcSaveLogos = function(list) { if (window._fcSaved) return; window._fcSaved = 1; let left = 0, ch = false; const done = () => { if (!--left && ch) try { localStorage.setItem('ims_fc_logos', JSON.stringify(window._fcLogos)); } catch (e) {} };
-  (list || []).forEach(t => { const k = _fcKey(t && t.name), src = t && t.logo; if (!k || !src || typeof src !== 'string') return; const sig = src.length + src.slice(-24); if ((window._fcLogos[k] || {}).g === sig) return; left++;
-    const im = new Image(); if (!/^data:/.test(src)) im.crossOrigin = 'anonymous'; im.onerror = done; im.onload = () => { try { const W = im.naturalWidth || 96, H = im.naturalHeight || 96, z = Math.min(1, 120 / Math.max(W, H)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(W * z)); c.height = Math.max(1, Math.round(H * z));
-      const x = c.getContext('2d'); x.drawImage(im, 0, 0, c.width, c.height); const d = x.getImageData(0, 0, c.width, c.height).data; let r = 0, g = 0, b = 0, n = 0, x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
-      for (let q = 0; q < d.length; q += 4) if (d[q + 3] > 100) { r += d[q]; g += d[q + 1]; b += d[q + 2]; n++; const px = (q / 4) % c.width, py = Math.floor(q / 4 / c.width); if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py; }
-      if (!n) return done(); const o = document.createElement('canvas'); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1; o.getContext('2d').drawImage(c, -x0, -y0); // trimmed, so every logo fills its space
-      window._fcLogos[k] = { g: sig, u: o.toDataURL('image/png'), m: [r / n, g / n, b / n].map(Math.round), q: +(o.width / o.height).toFixed(2) }; ch = true; } catch (e) {} done(); }; im.src = src; }); };
+  (list || []).forEach(t => { const k = _fcKey(t && t.name), src = t && t.logo; if (!k || !src || typeof src !== 'string') return; const sig = 'd1' + src.length + src.slice(-24); if ((window._fcLogos[k] || {}).g === sig) return; left++;
+    const im = new Image(); if (!/^data:/.test(src)) im.crossOrigin = 'anonymous'; im.onerror = done; im.onload = () => { try { const r = window._fcDecal(im, FC_TEAMS[k]); if (r) { window._fcLogos[k] = Object.assign({ g: sig }, r); ch = true; } } catch (e) {} done(); }; im.src = src; }); };
 window.fillF1Cars = function() {
   // The floodlit grandstand behind the boards: drawn once as one picture, then it only slides.
   if (!window._fcStand) { window._fcStand = 1; let r = 7, o = ''; const R = n => (r = r * 16807 % 2147483647) % n, C = ['#e8002d', '#f4f4fa', '#ff8000', '#5a7bff', '#19c9b0', '#a779e6', '#ffd400', '#3c3c52', '#50506a', '#2f2f44'];
@@ -2030,9 +2053,8 @@ window.fillF1Cars = function() {
   const wheel = (x, r, g) => `<g transform="translate(${x} ${62 - r})"><circle r="${r}" fill="url(#${g}t)"/><circle r="${r - .5}" fill="none" stroke="#565662" stroke-width=".7" opacity=".8"/><circle r="${r * .66}" fill="#0b0b0e"/><path d="M${-r * .72} ${-r * .55}A${r * .91} ${r * .91} 0 0 1 ${r * .6} ${-r * .68}" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".28"/></g>`;
   const spin = (x, r) => `<i class="wl" style="left:${(x - r) / 3}%;top:${(62 - 2 * r) / .66}%;width:${r / 1.5}%"><svg viewBox="${-r} ${-r} ${2 * r} ${2 * r}"><circle r="${r * .83}" fill="none" stroke="${window._fcTyre}" stroke-width="1.3" stroke-dasharray="${r * 1.7} ${r * .9}"/><circle r="${r * .62}" fill="#5d5f6d"/><circle r="${r * .6}" fill="none" stroke="#9a9dad" stroke-width=".8"/>${[0, 72, 144, 216, 288].map(a => `<path d="M${r * .14} -1L${r * .58} -2.6A${r * .6} ${r * .6} 0 0 1 ${r * .58} 2.6L${r * .14} 1Z" fill="#0d0d11" opacity=".6" transform="rotate(${a})"/>`).join('')}<circle r="${r * .13}" fill="#d5d8e4"/></svg></i>`;
   const g4 = (id, k, c) => `<linearGradient id="${id}${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sh(c, .45)}"/><stop offset=".22" stop-color="${c}"/><stop offset=".68" stop-color="${sh(c, -.34)}"/><stop offset="1" stop-color="${sh(c, -.68)}"/></linearGradient>`;
-  // A team's logo, sitting straight on the paint when it stands out, otherwise on a small light or dark panel.
-  const logo = (k, cx, cy, w, h, on) => { const l = window._fcLogos[k]; if (!l) return ''; const q = l.q || 1, W = Math.min(w, h * q), H = W / q, n = parseInt(on.slice(1), 16), dist = Math.hypot(l.m[0] - (n >> 16), l.m[1] - (n >> 8 & 255), l.m[2] - (n & 255)), lum = l.m[0] * .3 + l.m[1] * .59 + l.m[2] * .11;
-    return `${dist < 150 ? `<rect x="${cx - W / 2 - 1.6}" y="${cy - H / 2 - 1.2}" width="${W + 3.2}" height="${H + 2.4}" rx="1.6" fill="${lum > 128 ? '#0f1014' : '#f6f7fa'}"/>` : ''}<image href="${l.u}" x="${cx - W / 2}" y="${cy - H / 2}" width="${W}" height="${H}"/>`; };
+  // A team's logo, straight on the paint.
+  const logo = (k, cx, cy, w, h, p) => { const l = window._fcLogos[k]; if (!l || !l[p]) return ''; const q = l.q || 1, W = Math.min(w, h * q), H = W / q; return `<image href="${l[p]}" x="${(cx - W / 2).toFixed(2)}" y="${(cy - H / 2).toFixed(2)}" width="${W.toFixed(2)}" height="${H.toFixed(2)}"/>`; };
   const BODY = 'M44 46C62 41 84 34 104 24C112 17 119 13.4 127 13C131 12.9 133 15 134 18.5L137 26L160 27L184 30.4C214 34 246 41 274 51.6C279 53.6 279 56 273 56.2L210 56H64L44 52Z';
   const car = (k, id) => { const T = FC_TEAMS[k], wd = sh(T.w, -.35); return `<svg viewBox="0 0 300 66" aria-hidden="true"><defs>${g4(id, 'b', T.c)}${g4(id, 'e', T.r)}${g4(id, 's', T.s)}${g4(id, 'n', T.n)}<clipPath id="${id}c"><path d="${BODY}"/></clipPath>
     <linearGradient id="${id}r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8d90a0"/><stop offset=".5" stop-color="#3a3b45"/><stop offset="1" stop-color="#777a8a"/></linearGradient>
@@ -2044,12 +2066,12 @@ window.fillF1Cars = function() {
     <path d="M127 13C131 12.9 133 15 134 18.5L135 22H124.6C122 18.4 123 14 127 13Z" fill="#08080b"/><path d="M125.6 13L128.6 8.6H131L130.4 13Z" fill="#17171c"/><rect x="126.4" y="7.4" width="7" height="1.9" rx=".9" fill="#ffd12e"/>
     <path d="M70 53C80 42 102 34.6 126 33.6L160 33.4C169 33.8 174 36.6 175.6 41C177 46 176 52 173 56H68Z" fill="url(#${id}s)"/><path d="M161 33.4C169 33.8 174 36.6 175.6 41L163.6 41.4C160.6 39 159.6 36 161 33.4Z" fill="#060608"/>
     <path d="M92 41C106 36.4 126 35 156 34.9" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/><path d="M86 57C98 51.6 124 49.4 146 49.8C160 50.2 170 52 176 57Z" fill="#07070a" opacity=".72"/><path d="M84 48.6C104 47 150 46.6 175.6 48.6" fill="none" stroke="${T.a}" stroke-width="1.3" opacity=".9"/>
-    ${logo(k, 134, 41.4, 40, 10.4, T.s)}
+    ${logo(k, 133, 41.2, 44, 10.2, 's')}
     <path d="M136 24L172 28.4L168 31.6L140 30Z" fill="#060608"/><path d="M143 28.6C142.6 20.4 147 16.6 152.4 16.6C158 16.6 161 20.6 161 25L160.6 29.4Z" fill="${T.h}"/><path d="M152.6 20.6H160.6L161 25H153.6Z" fill="#101118"/><path d="M153.6 21.6H159.8" stroke="#8fb4ff" stroke-width=".8" opacity=".9"/><path d="M144 22L151 20.6" stroke="${T.a}" stroke-width="1.6" opacity=".8"/>
     <path d="M135 19.4C145 13 160 13.4 172 23.6L178 30.4" fill="none" stroke="#0c0c10" stroke-width="3" stroke-linecap="round"/><path d="M136 18.4C146 12.2 160 12.8 171.6 22.6" fill="none" stroke="#7b7e90" stroke-width=".8"/>
     <path d="M180 31C212 34.6 246 42 272 51.8" fill="none" stroke="#fff" stroke-width="1.1" opacity=".6"/><path d="M178 47C206 49 240 51.6 270 55.6" fill="none" stroke="#000" stroke-width="1.6" opacity=".28"/>
     <path d="M178 30.6L183 26.4" stroke="#3a3b46" stroke-width="1.3"/><path d="M178 23.2H187C188 23.2 188 27.4 187 27.4H179.4Z" fill="${T.a}"/>
-    <path d="M7 15.6C7 14 8 13.4 9.4 13.4L39 12.6C40.8 12.6 41.4 13.6 41.2 15L38.4 39C38 41 37 42 35 42L20 42.6C16 42.4 13.4 39 11.4 33Z" fill="${T.w}"/><path d="M11 32L39.2 31L38.4 39C38 41 37 42 35 42L20 42.6C16 42.4 13.4 39 11.4 33Z" fill="${wd}"/><path d="M8.6 13.6L39.6 12.8" stroke="${sh(T.w, .5)}" stroke-width="1.1"/><path d="M11.4 32.6L39 31.6" stroke="${T.a}" stroke-width="1.6"/>${logo(k, 25, 22.6, 24, 13, T.w)}
+    <path d="M7 15.6C7 14 8 13.4 9.4 13.4L39 12.6C40.8 12.6 41.4 13.6 41.2 15L38.4 39C38 41 37 42 35 42L20 42.6C16 42.4 13.4 39 11.4 33Z" fill="${T.w}"/><path d="M11 32L39.2 31L38.4 39C38 41 37 42 35 42L20 42.6C16 42.4 13.4 39 11.4 33Z" fill="${wd}"/><path d="M8.6 13.6L39.6 12.8" stroke="${sh(T.w, .5)}" stroke-width="1.1"/><path d="M11.4 32.6L39 31.6" stroke="${T.a}" stroke-width="1.6"/>${logo(k, 25, 22.6, 25, 13, 'w')}
     <path d="M250 56.4C264 55 282 55.6 296 58.4V61.4L252 61Z" fill="${wd}"/><path d="M258 53.6C272 52.6 284 54 294 57" fill="none" stroke="${T.w}" stroke-width="2"/><path d="M285 49.6L297.4 53.4C298.4 53.8 298.6 54.4 298.6 55.4V61.6H282.6Z" fill="${T.w}"/><path d="M286 51L297 54.4" stroke="${sh(T.w, .5)}" stroke-width=".9"/><path d="M285.6 57.8H297.6" stroke="${T.a}" stroke-width="1.5"/>
     ${wheel(56, 19, id)}${wheel(240, 18.4, id)}</svg>`; };
   const sp = `<div class="f1sparks">${Array.from({ length: 6 }, (_, i) => `<b style="--d:${-(i * .07).toFixed(3)}s;--x:${-70 - (i * 37) % 80}px;--y:${-2 - (i * 11) % 26}px;--r:${(i * 5) % 18}deg"></b>`).join('')}</div>`;
@@ -16726,7 +16748,12 @@ function _rwRank(race, teams, races) { const T = (teams || []).filter(t => t && 
   const ov = typeof window.getRoundWinOverride === 'function' ? window.getRoundWinOverride(race, T) : null;
   if (ov) { const i = L.findIndex(x => x.t === ov || x.t.userId === ov.userId); if (i > 0) L.unshift(L.splice(i, 1)[0]); }
   return L; }
-const _rwSettled = races => (races || []).filter(r => r && r.priceAfterAt && r.verdictsAt && r.driverPoints && Object.keys(r.driverPoints).length && +new Date(r.priceAfterAt) >= RW_FROM && +new Date(r.verdictsAt) >= RW_FROM) /* paid only once verdicts are in and the round is handed over */.sort((a, b) => (a.raceNum || 0) - (b.raceNum || 0));
+// A round is finished when teams are opened again for the next one (priceAfterAt). The last round of the season has no next one,
+// so it counts as finished as soon as its verdicts are in.
+window._finLoad = async function() { let n = 0; try { n = Number(((await dbGet('settings', 'totalRounds')) || {}).value) || 0; } catch (e) {}
+  if (!n) try { n = Number(window.totalRoundsForSeason && window.totalRoundsForSeason(window.currentSeason)) || 0; } catch (e) {} window._finRound = n || window._finRound || 0; };
+const _rdDoneAt = r => !r ? 0 : r.priceAfterAt || (r.verdictsAt && window._finRound > 0 && Number(r.raceNum) >= window._finRound ? r.verdictsAt : 0);
+const _rwSettled = races => (races || []).filter(r => r && _rdDoneAt(r) && r.verdictsAt && r.driverPoints && Object.keys(r.driverPoints).length && +new Date(_rdDoneAt(r)) >= RW_FROM && +new Date(r.verdictsAt) >= RW_FROM) /* paid only once verdicts are in and the round is handed over */.sort((a, b) => (a.raceNum || 0) - (b.raceNum || 0));
 window._rwRun = async function(teams, races) { const me = typeof currentUser !== 'undefined' && currentUser && currentUser.userId; let got = [];
   try { if (me) { const S = _rwSettled(races); if (S.length) { const c = await _betLoadCoins(me); const K = c.cards = c.cards || { inv: {} }; K.rw = K.rw || {}; let add = [], ims = 0;
     S.forEach(r => { if (K.rw[r.id]) return; const L = _rwRank(r, teams, races), i = L.findIndex(x => x.t.userId === me); if (i < 0) { K.rw[r.id] = -1; return; }
@@ -16762,7 +16789,7 @@ const ROUND_REEL_TRACK = 'https://files.catbox.moe/dxaas1.mp3';
 function _rrAudioEl() { if (!window._rrAudio) { const a = new Audio(); a.preload = 'auto'; a.src = ROUND_REEL_TRACK; try { a.load(); } catch (e) {} window._rrAudio = a; } return window._rrAudio; }
 setTimeout(() => { try { _rrAudioEl(); } catch (e) {} }, 3000);
 function _roundReelPick(teams, races) {
-  const done = (races || []).filter(r => r && r.priceAfterAt && r.driverPoints && Object.keys(r.driverPoints).length).sort((a, b) => (b.raceNum || 0) - (a.raceNum || 0))[0];
+  const done = (races || []).filter(r => r && _rdDoneAt(r) && r.driverPoints && Object.keys(r.driverPoints).length).sort((a, b) => (b.raceNum || 0) - (a.raceNum || 0))[0];
   if (!done) return null;
   let top = typeof window.getRoundWinOverride === 'function' ? window.getRoundWinOverride(done, teams) : null, pts = 0;
   if (top) pts = window.fantasyTeamRacePts(top, done, races) || 0;
@@ -16772,18 +16799,18 @@ function _roundReelPick(teams, races) {
 // Every settled round this season, oldest first — the reel "story" you can step through like Instagram.
 function _roundReelAll(teams, races) {
   const T = (teams || []).filter(t => !t.testAccount);
-  return (races || []).filter(r => r && r.priceAfterAt && r.driverPoints && Object.keys(r.driverPoints).length).sort((a, b) => (a.raceNum || 0) - (b.raceNum || 0)).map(done => {
+  return (races || []).filter(r => r && _rdDoneAt(r) && r.driverPoints && Object.keys(r.driverPoints).length).sort((a, b) => (a.raceNum || 0) - (b.raceNum || 0)).map(done => {
     let top = typeof window.getRoundWinOverride === 'function' ? window.getRoundWinOverride(done, T) : null, pts = 0;
     if (top) pts = window.fantasyTeamRacePts(top, done, races) || 0;
     else T.forEach(t => { const p = window.fantasyTeamRacePts(t, done, races) || 0; if (p > pts) { pts = p; top = t; } });
     let second = 0; T.forEach(t => { if (t === top) return; const p = window.fantasyTeamRacePts(t, done, races) || 0; if (p > second) second = p; });
     return (top && pts > 0) ? { top, race: done, pts: Math.round(pts), margin: Math.round(pts - second) } : null; }).filter(Boolean); }
 function _roundReelOpen(list, idx) { const e = list[idx]; if (e) _roundReel(e.top, e.race, e.pts, e.margin, { list, idx }); }
-window.playRoundReel = async function() { const [teams, races, _cs] = await Promise.all([dbGetAll('teams'), dbGetAll('races'), dbGetAll('constructors').catch(() => [])]); if (!window._allConstrs && _cs.length) window._allConstrs = _cs;
+window.playRoundReel = async function() { await window._finLoad(); const [teams, races, _cs] = await Promise.all([dbGetAll('teams'), dbGetAll('races'), dbGetAll('constructors').catch(() => [])]); if (!window._allConstrs && _cs.length) window._allConstrs = _cs;
   const L = _roundReelAll(teams, races); if (L.length) { window._rrResume = undefined; _roundReelOpen(L, 0); } else if (typeof showToast === 'function') showToast('No settled round yet', 'info'); };
 async function _roundReelMaybe(teams, races) {
   try {
-    const done = (races || []).filter(r => r && r.priceAfterAt && r.driverPoints && Object.keys(r.driverPoints).length).sort((a, b) => (b.raceNum || 0) - (a.raceNum || 0))[0];
+    const done = (races || []).filter(r => r && _rdDoneAt(r) && r.driverPoints && Object.keys(r.driverPoints).length).sort((a, b) => (b.raceNum || 0) - (a.raceNum || 0))[0];
     if (!done) return;
     const key = 'roundReel_' + done.id; let seen = null; try { seen = localStorage.getItem(key); } catch (e) {}
     if (seen) return;
@@ -16946,6 +16973,7 @@ async function renderLeaderboard() {
   const [teams,races,drivers,constrs,lockDoc] = await Promise.all([dbGetAll('teams'),dbGetAll('races'),dbGetAll('drivers'),dbGetAll('constructors'),dbGet('settings','teamsLocked').catch(()=>null)]);
   { const _keep = teams.filter(t => !t.testAccount); teams.length = 0; teams.push(..._keep); }
   const _teamsLocked = !!(lockDoc && lockDoc.value);
+  await window._finLoad();
   setTimeout(() => _roundReelMaybe(teams, races), 0); // settled round's winner reel (once per round)
   setTimeout(() => { if (window._rwRun) window._rwRun(teams, races); }, 600); // round card-pack rewards
   setTimeout(() => { if (window._qsSettleMine) window._qsSettleMine(); }, 1500); // Quali Shootout prize → popup
