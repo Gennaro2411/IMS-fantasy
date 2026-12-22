@@ -1953,6 +1953,20 @@
 #confirm-overlay .cf-btns .btn{flex:1 1 130px;justify-content:center;min-height:48px;font:700 1.02rem/1 'Barlow Condensed',sans-serif;letter-spacing:.6px;text-transform:none}
 #confirm-overlay.is-bad #confirm-yes-btn{background:linear-gradient(180deg,#f4465f,#d3213c);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 22px -10px rgba(232,40,70,.9)}
 .pop-in{margin:-6px 0 18px}
+/* new packs / rewards */
+.ck-ov.ck-gp{background:rgba(5,4,11,.82)}
+.ck-gp .ck-gpb{position:relative;box-sizing:border-box;width:min(430px,100%);padding:28px 22px 20px;border:0;border-radius:24px;text-align:center;background:radial-gradient(95% 240px at 50% 0,var(--gg,rgba(118,124,240,.24)),transparent),#13121e;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 30px 80px -16px rgba(0,0,0,.85);animation:popRise .28s cubic-bezier(.2,.95,.3,1)}
+.gp-m{display:grid;place-items:center;width:78px;height:78px;margin:0 auto 14px;border-radius:24px;color:var(--gm,#b5b8ff);background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1.5px var(--gm,rgba(143,147,255,.5));font:900 2rem/1 'Barlow Condensed',sans-serif}.gp-m svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.gp-k{color:#aaa7c4;font:600 .92rem/1.3 'Barlow',system-ui,sans-serif}
+.gp-t{margin:3px 0 0;color:#fff;font:italic 900 2.2rem/1.02 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.gp-l{display:grid;gap:14px;max-height:46vh;overflow:auto;margin:20px 0;text-align:left;scrollbar-width:thin;scrollbar-color:#4b4a68 transparent}
+.gp-l p{margin:0 0 7px;color:#c9c6dd;font-size:.88rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.gp-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gp-g:has(>div:only-child){grid-template-columns:1fr}
+.gp-g>div{display:flex;align-items:center;gap:11px;min-width:0;padding:10px 12px;border-radius:15px;background:rgba(255,255,255,.055)}
+.gp-g i{position:relative;flex:none;width:27px;height:37px;border-radius:5px;background:linear-gradient(150deg,var(--c),var(--c2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 5px 12px -4px #000}.gp-g i::before,.gp-g i::after{content:'';position:absolute;left:0;right:0;height:4px;background:rgba(255,255,255,.35)}.gp-g i::before{top:0;border-radius:5px 5px 0 0}.gp-g i::after{bottom:0;border-radius:0 0 5px 5px}
+.gp-g b{display:block;color:#fff;font-size:1rem;line-height:1.15}.gp-g small{display:block;color:#aaa7c4;font-size:.78rem;line-height:1.25}
+.gp-b{display:flex;gap:10px}.gp-b .btn{flex:1;justify-content:center;min-height:48px;border:0!important;border-radius:14px!important}.gp-b .btn-primary{color:#fff;background:linear-gradient(180deg,#7a7ff2,#5c60d8);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 22px -10px rgba(98,102,224,.9)}.gp-b .btn-secondary{color:#e4e2f2;background:rgba(255,255,255,.08)}
+@media(prefers-reduced-motion:reduce){.ck-gp .ck-gpb{animation:none}}
 /* the small result boxes inside pages and windows */
 .alert{border-radius:14px;padding:12px 15px;line-height:1.45}
 .alert-success{background:rgba(46,204,113,.1);border-color:rgba(46,204,113,.28);color:#6be5a0}.alert-error{background:rgba(255,62,94,.1);border-color:rgba(255,62,94,.3);color:#ff8b9e}.alert-info{background:rgba(110,140,255,.1);border-color:rgba(110,140,255,.28);color:#a9bbff}.alert-warning{background:rgba(255,200,0,.08);border-color:rgba(255,200,0,.28);color:#f3d06a}
@@ -5546,7 +5560,7 @@ body.ck-lock>header,body.ck-lock>main,body.ck-lock #mobile-nav{visibility:hidden
       <div class="card">
         <div class="card-title"><div class="dot"></div>🏆 End of season rewards</div>
         <p class="text-muted" style="margin-bottom:10px;font-size:.82rem">Final fantasy standings (same points as the leaderboard, test accounts left out). Ties share the higher position. Press Preview, check it, then Send. Each player can only be paid once per season, so pressing Send twice is safe.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px"><label class="text-muted" style="font-size:.8rem">Season <input id="srw-season" type="number" value="8" style="width:70px;padding:6px;border-radius:8px"></label><button class="btn" onclick="srwPreview()">👀 Preview</button><button class="btn btn-gold" onclick="srwSend()">🎁 Send rewards</button><button class="btn" onclick="srwPoster()">🖼 Rewards poster</button></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px"><label class="text-muted" style="font-size:.8rem">Season <input id="srw-season" type="number" value="8" style="width:70px;padding:6px;border-radius:8px"></label><button class="btn" onclick="srwPreview()">👀 Preview</button><button class="btn btn-gold" onclick="srwSend()">🎁 Send rewards</button><button class="btn" onclick="srwFix()">⚖️ Fix after verdicts</button><button class="btn" onclick="srwPoster()">🖼 Rewards poster</button></div>
         <div id="srw-out"></div>
       </div>
       <div class="card">
@@ -16657,6 +16671,30 @@ const _srwPk = L => Object.entries(L.reduce((m, p) => (m[p] = (m[p] || 0) + 1, m
 async function _srwStand() { const [teams, races] = await Promise.all([dbGetAll('teams', { fresh: true }), dbGetAll('races', { fresh: true })]);
   const L = teams.filter(t => t && !t.testAccount && t.userId).map(t => ({ t, p: races.reduce((s, r) => s + (window.fantasyTeamRacePts(t, r, races) || 0), 0) })).filter(x => x.p > 0).sort((a, b) => b.p - a.p);
   L.forEach((x, i) => { x.pos = i && L[i - 1].p === x.p ? L[i - 1].pos : i + 1; }); return L; }
+const _srwText = (se, pos) => `🏆 Season ${se} final reward — you finished P${pos}${pos === 1 ? ' and won the season!' : pos <= 3 ? ' on the podium!' : pos <= 10 ? ' in the top 10!' : ''}`;
+const _srwSeasonNow = async () => Number(((await dbGet('settings', 'seasonNumber').catch(() => null)) || {}).value) || 0;
+// { batch id: corrected wording } for season reward gifts, from the standings as they are now. Only while that season is still the current one.
+window._srwFixText = async function(gifts, uid) { const out = {}; try { const L = gifts.filter(g => /^srw\d+_/.test(String(g.b || ''))); if (!L.length || !uid) return out;
+  const now = await _srwSeasonNow(); let S = null; for (const g of L) { const se = +/^srw(\d+)_/.exec(g.b)[1]; if (se !== now || out[g.b]) continue; S = S || await _srwStand(); const x = S.find(y => y.t.userId === uid); if (x) out[g.b] = _srwText(se, x.pos); } } catch (e) {} return out; };
+// Admin: rewards were sent, then verdicts moved people. Anyone who's higher now gets the difference; nobody loses anything.
+async function _srwMoves(se) { if (await _srwSeasonNow() !== Number(se)) throw new Error('Season ' + se + " isn't the current season any more, so its final standings can't be checked here.");
+  const L = await _srwStand(), P = (((await _dbGetRaw('settings', 'seasonRewards')) || {}).value || {})['s' + se] || {}, up = [], down = [];
+  L.forEach(x => { const was = Number(P[x.t.userId]); if (!was || was === x.pos) return; const A = _srwFor(was), B = _srwFor(x.pos), left = A[2].slice(), pk = x.pos < was ? B[2].filter(p => { const i = left.indexOf(p); if (i >= 0) { left.splice(i, 1); return false; } return true; }) : [];
+    (x.pos < was ? up : down).push({ x, was, im: Math.max(0, B[4] - A[4]), pk }); }); return { up, down }; }
+window.srwFix = async function() { if (!adminLoggedIn) return; const se = document.getElementById('srw-season').value, out = document.getElementById('srw-out'); out.innerHTML = '⏳ Comparing with the final standings…';
+  try { const { up, down } = await _srwMoves(se), nm = m => esc(m.x.t.teamName || m.x.t.playerName || '?');
+    if (!up.length && !down.length) { out.innerHTML = '<div class="alert alert-success">Everyone was paid for the position they finished in. Nothing to fix.</div>'; return; }
+    out.innerHTML = (up.length ? `<p style="margin:0 0 8px"><b>${up.length} finished higher than they were paid for.</b> They'll get the difference:</p><div style="display:grid;gap:6px;margin-bottom:12px">${up.map(m => `<div style="padding:9px 12px;border-radius:12px;background:rgba(46,204,113,.09)"><b>${nm(m)}</b> · P${m.was} → P${m.x.pos}<div class="text-muted" style="font-size:.8rem">${m.im || m.pk.length ? [m.im ? '+' + m.im.toLocaleString() + ' IM$' : '', m.pk.length ? _srwPk(m.pk) : ''].filter(Boolean).join(' and ') : 'Same prize, only the position changes'}</div></div>`).join('')}</div>` : '')
+      + (down.length ? `<p style="margin:0 0 8px"><b>${down.length} finished lower.</b> They keep what they were given:</p><div class="text-muted" style="font-size:.82rem;margin-bottom:12px">${down.map(m => `${nm(m)} (P${m.was} → P${m.x.pos})`).join(' · ')}</div>` : '')
+      + (up.length ? '<button class="btn btn-primary" onclick="srwFixSend(this)">Send the difference</button>' : ''); } catch (e) { out.innerHTML = `<div class="alert alert-error">${esc(e.message || e)}</div>`; } };
+window.srwFixSend = async function(btn) { if (!adminLoggedIn) return; if (btn) btn.disabled = true; const se = document.getElementById('srw-season').value, out = document.getElementById('srw-out');
+  try { const { up } = await _srwMoves(se), rd = await _dbGetRaw('settings', 'seasonRewards'), D = Object.assign({}, (rd && rd.value) || {}), P = D['s' + se] = Object.assign({}, D['s' + se] || {}); let n = 0;
+    for (const m of up) { const u = m.x.t.userId, c = await _betLoadCoins(u), K = c.cards = c.cards || { inv: {} }; K.srw = K.srw || {};
+      if (Number(K.srw['s' + se]) !== m.was) { if (Number(K.srw['s' + se]) === m.x.pos) P[u] = m.x.pos; continue; } // already topped up
+      const t = Date.now(), b = 'srw' + se + '_v' + t.toString(36), from = _srwText(se, m.x.pos); (K.gifts || []).forEach(g => { if (String(g.b || '').startsWith('srw' + se + '_')) g.from = from; });
+      K.gifts = (K.gifts || []).concat(m.pk.map(p => ({ p, from, t, b }))); K.srw['s' + se] = m.x.pos; c.balance = (c.balance || 0) + m.im; c.rwIms = (c.rwIms || 0) + m.im;
+      await dbSet('coins', u, { cards: K, balance: c.balance, rwIms: c.rwIms }); P[u] = m.x.pos; n++; }
+    await dbSet('settings', 'seasonRewards', { value: D }); out.innerHTML = `<div class="alert alert-success">Done. ${n} player${n === 1 ? '' : 's'} got the difference.</div>`; } catch (e) { out.innerHTML = `<div class="alert alert-error">${esc(e.message || e)}. Press Fix after verdicts to carry on. Nobody gets paid twice.</div>`; } };
 window.srwPoster = function() { const se = document.getElementById('srw-season').value, out = document.getElementById('srw-out'), ord = ['legend', 'jumbo', 'chpk', 'pickSp', 'spcl', 'p83', 'pickG', 'supersonic', 'gold'];
   const pk = L => { const m = {}; L.forEach(p => m[p] = (m[p] || 0) + 1); return ord.filter(p => m[p]).map(p => { const P = CK_PACKS[p] || {}; return `<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:linear-gradient(135deg,${P.c || '#888'}33,${P.c2 || '#333'}55);border:1px solid ${P.c || '#888'}66;font-size:.72rem;white-space:nowrap"><b>${m[p]}×</b> ${esc(P.n || p)}</span>`; }).join(' '); };
   const pod = ['#f7cf55', '#d9e1ea', '#d08a4a'];
@@ -16677,7 +16715,7 @@ window.srwSend = async function() { if (!adminLoggedIn) return; const se = docum
   customConfirm(`Send Season ${esc(se)} rewards to every player now? Their packs land in My Packs and the IM$ goes straight on their balance.`, async () => { try {
     out.innerHTML = '⏳ Sending…'; const L = await _srwStand(), rd = await _dbGetRaw('settings', 'seasonRewards').catch(() => null), D = Object.assign({}, (rd && rd.value) || {}), P = D['s' + se] = Object.assign({}, D['s' + se] || {}); let n = 0;
     for (const x of L) { const u = x.t.userId; if (P[u]) continue; const R = _srwFor(x.pos), c = await _betLoadCoins(u), K = c.cards = c.cards || { inv: {} }; K.srw = K.srw || {}; if (K.srw['s' + se]) { P[u] = x.pos; continue; }
-      const t = Date.now(), b = 'srw' + se + '_' + t.toString(36), from = `🏆 Season ${se} final reward — you finished P${x.pos}${x.pos === 1 ? ' and won the season!' : x.pos <= 3 ? ' on the podium!' : x.pos <= 10 ? ' in the top 10!' : ''}`;
+      const t = Date.now(), b = 'srw' + se + '_' + t.toString(36), from = _srwText(se, x.pos);
       K.gifts = (K.gifts || []).concat(R[2].map(p => ({ p, from, t, b }))); K.srw['s' + se] = x.pos; c.balance = (c.balance || 0) + R[4]; c.rwIms = (c.rwIms || 0) + R[4];
       await dbSet('coins', u, { cards: K, balance: c.balance, rwIms: c.rwIms }); P[u] = x.pos; n++; if (n % 10 === 0) { out.innerHTML = `⏳ Sent ${n}…`; await dbSet('settings', 'seasonRewards', { value: D }); } }
     await dbSet('settings', 'seasonRewards', { value: D }); out.innerHTML = `<div class="alert alert-success">✅ Season ${esc(se)} rewards sent to ${n} player${n === 1 ? '' : 's'}.</div>`; } catch (e) { out.innerHTML = `<div class="alert alert-error">❌ ${esc(e.message || e)} — press Send again, anyone already paid is skipped.</div>`; } }); };
@@ -38933,21 +38971,36 @@ window.ckGift = async function(userId, id, note) { const L = [].concat(id).filte
   const K = c.cards = c.cards || { inv: {} }, t = Date.now(), b = t.toString(36) + Math.random().toString(36).slice(2, 6), from = String(note || 'Gift from IMS').slice(0, 400);
   K.gifts = (K.gifts || []).concat(L.map(p => ({ p, from, t, b }))); await dbSet('coins', userId, c); return L.length; };
 // Pop-up for packs a player has been gifted but not been told about yet (g.s = seen).
-window._ckGiftPop = async function(c) { const G = (c && c.cards && c.cards.gifts) || [], fresh = G.filter(g => !g.s); if (!fresh.length || document.getElementById('ck-gp')) return;
+// Shown once: it's marked as seen as soon as it's on screen (and remembered on this device too), so closing the app never brings it back.
+const _gpKey = g => g.b || (g.from + '|' + g.t), _gpSeen = () => { try { return JSON.parse(localStorage.getItem('ims_gp_seen') || '[]'); } catch (e) { return []; } };
+window._ckGiftPop = async function(c) { const L0 = _gpSeen(), G = (c && c.cards && c.cards.gifts) || [], fresh = G.filter(g => !g.s && !L0.includes(_gpKey(g))); if (!fresh.length || window._gpBusy || document.getElementById('ck-gp')) return;
+  window._gpBusy = 1; try {
   if (!window._gamesLock || window._gamesLock.cardsOpen == null) { const lk = await dbGet('settings', 'gamesLock').catch(() => null); window._gamesLock = (lk && lk.value) || {}; }
   if (!_ckCan()) return;
+  // Season rewards say where you finished. Verdicts can change that after they're sent, so use the standings as they are now.
+  const fix = await window._srwFixText(fresh, c.userId || (currentUser || {}).userId);
+  const B = Object.values(fresh.reduce((a, g) => { const k = _gpKey(g); (a[k] = a[k] || { b: String(g.b || ''), from: fix[g.b] || g.from || 'Gift from IMS', n: {} }).n[g.p] = (a[k].n[g.p] || 0) + 1; return a; }, {}));
+  const one = B.length === 1 ? B[0] : null, ps = one && /^s?rw/.test(one.b) && /finished P(\d+)/.exec(one.from), pos = ps ? +ps[1] : 0, ord = n => n + ((n % 100 > 10 && n % 100 < 14) ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+  const col = pos === 1 ? ['#ffd24a', 'rgba(255,200,40,.26)'] : pos === 2 ? ['#dfe6f0', 'rgba(200,215,235,.2)'] : pos === 3 ? ['#e79a5b', 'rgba(220,130,70,.24)'] : null;
+  const clean = t => String(t).replace(/^[^\p{L}\p{N}]+/u, ''), pre = pos ? clean(one.from).split(' — ')[0] : '';
   const o = document.createElement('div'); o.id = 'ck-gp'; o.className = 'ck-ov ck-gp';
-  o.innerHTML = `<div class="ck-gpb"><div class="ck-k">You've been gifted</div><div class="ck-ttl">🎁 <em>${fresh.length === 1 ? 'A CARD PACK' : fresh.length + ' CARD PACKS'}</em></div>
-    <div class="ck-gpl">${Object.values(fresh.reduce((a, g) => { const k = g.b || (g.from + '|' + g.t); (a[k] = a[k] || { from: g.from, n: {} }).n[g.p] = (a[k].n[g.p] || 0) + 1; return a; }, {})).map(B => `<div class="ck-gpi ck-gpg"><div class="ck-gpp">${Object.keys(CK_PACKS).filter(id => B.n[id]).map(id => { const P = CK_PACKS[id]; return `<span style="--c:${P.c};--c2:${P.c2}"><i></i><b>${B.n[id]} × ${esc(P.n)}</b></span>`; }).join('')}</div><small>${esc(B.from || 'Gift from IMS')}</small></div>`).join('')}</div>
-    <div class="ck-acts"><button class="hx-btn" onclick="_ckGiftSeen(1)">Open My Packs</button><button class="hx-btn ghost" onclick="_ckGiftSeen(0)">Later</button></div></div>`;
-  document.body.appendChild(o); requestAnimationFrame(() => o.classList.add('in')); try { fireConfetti({ count: 70 }); } catch (e) {} };
+  o.innerHTML = `<div class="ck-gpb" role="dialog" aria-modal="true"${col ? ` style="--gm:${col[0]};--gg:${col[1]}"` : ''}>
+    <div class="gp-m">${pos ? 'P' + pos : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7.5h18V11H3zM12 7.5V20M12 7.5C9 7.5 7 6.5 7 5s2.5-2 3.5-.8S12 7.5 12 7.5s.5-2.1 1.5-3.3S17 3.500 17 5s-2 2.5-5 2.5z"/></svg>'}</div>
+    <div class="gp-k">${pos ? esc(pre) : fresh.length === 1 ? 'You got a new pack' : 'You got new packs'}</div>
+    <div class="gp-t">${pos ? (pos === 1 ? (/^srw/.test(one.b) ? 'Season champion' : 'Round winner') : 'You finished ' + ord(pos)) : fresh.length + ' pack' + (fresh.length === 1 ? '' : 's') + ' to open'}</div>
+    <div class="gp-l">${B.map(x => `<div>${pos ? '' : `<p>${esc(x.from)}</p>`}<div class="gp-g">${Object.keys(CK_PACKS).filter(id => x.n[id]).map(id => { const P = CK_PACKS[id]; return `<div style="--c:${P.c};--c2:${P.c2}"><i></i><span style="min-width:0"><b>${x.n[id]}×</b><small>${esc(P.n)}</small></span></div>`; }).join('')}</div></div>`).join('')}</div>
+    <div class="gp-b"><button class="btn btn-secondary" onclick="_ckGiftSeen(0)">Later</button><button class="btn btn-primary" onclick="_ckGiftSeen(1)">Open packs</button></div></div>`;
+  o.addEventListener('click', e => { if (e.target === o) window._ckGiftSeen(0); });
+  document.body.appendChild(o); requestAnimationFrame(() => o.classList.add('in')); try { fireConfetti({ count: 70 }); } catch (e) {}
+  try { localStorage.setItem('ims_gp_seen', JSON.stringify([...new Set(L0.concat(fresh.map(_gpKey)))].slice(-60))); } catch (e) {}
+  window._gpSave = (async () => { try { const n = await _betLoadCoins(currentUser.userId), ks = new Set(fresh.map(_gpKey)); let ch = 0; ((n.cards && n.cards.gifts) || []).forEach(g => { if (ks.has(_gpKey(g)) && !g.s) { g.s = 1; ch = 1; } if (fix[g.b] && g.from !== fix[g.b]) { g.from = fix[g.b]; ch = 1; } }); if (ch) await dbSet('coins', currentUser.userId, { cards: n.cards }); } catch (e) { console.warn('gift seen', e); } })();
+  } finally { window._gpBusy = 0; } };
 // Check for new gifts while the site is open: every 60s when the tab is visible, and straight away when the
 // player comes back to the tab. One small read of their own coins doc; skipped while IMS Cards is hidden from them.
 (function() { let busy = false; const chk = async () => { if (busy || document.hidden || typeof currentUser === 'undefined' || !currentUser || !currentUser.userId || document.getElementById('ck-gp') || document.getElementById('ck-ov')) return;
     if (!_ckCan()) return; busy = true; try { const c = await dbGet('coins', currentUser.userId).catch(() => null); if (c) await window._ckGiftPop(c); } catch (e) {} busy = false; };
   setInterval(chk, 60e3); document.addEventListener('visibilitychange', () => { if (!document.hidden) chk(); }); window._ckGiftChk = chk; })();
-window._ckGiftSeen = async function(go) { document.getElementById('ck-gp')?.remove();
-  try { const c = await _betLoadCoins(currentUser.userId); (c.cards && c.cards.gifts || []).forEach(g => g.s = 1); await dbSet('coins', currentUser.userId, c); } catch (e) {}
+window._ckGiftSeen = async function(go) { document.getElementById('ck-gp')?.remove(); try { await window._gpSave; } catch (e) {}
   if (go) { window._ckTab = 'packs'; try { await showPage('cards'); } catch (e) {} } };
 // ── Admin: special cards (DOTD / TOTS / Champion). Stored in settings/ckSpecials {list:[{id,k,ty,r,note,t}]}.
 function _ckSpAdmin(pool) { const base = pool.list.filter(x => !x.sp).slice().sort((a, b) => a.n.localeCompare(b.n)), sp = pool.list.filter(x => x.sp);
