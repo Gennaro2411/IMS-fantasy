@@ -38819,8 +38819,8 @@ function _appUpdBar() { if (document.getElementById('app-upd')) return; const d 
 setTimeout(_appVerCheck, 5000); setInterval(_appVerCheck, 3 * 60e3); document.addEventListener('visibilitychange', () => { if (!document.hidden) _appVerCheck(); });
 // ---- Pack guard: a daily limit for everyone and a quick "are you there?" check, so leaving a bot running gets you nowhere. ----
 // settings/packGuard = { max: packs a day (0 = no limit), chk: bought packs between checks (0 = never) }. Free / reward packs never count.
-window._ckGuard = window._ckGuard || { max: 100, chk: 25, at: 0 };
-async function _ckGuardLoad(live) { const G = window._ckGuard; if (!live && G.at && _now() - G.at < 60e3) return G; try { dbGet._lastFailed = false; const d = await _dbGetRaw('settings', 'packGuard'), v = (d && d.value) || {}; if (!dbGet._lastFailed) { G.max = v.max != null ? +v.max : 100; G.chk = v.chk != null ? +v.chk : 25; G.at = _now(); } } catch (e) {} return G; }
+window._ckGuard = window._ckGuard || { max: 0, chk: 25, at: 0 };
+async function _ckGuardLoad(live) { const G = window._ckGuard; if (!live && G.at && _now() - G.at < 60e3) return G; try { dbGet._lastFailed = false; const d = await _dbGetRaw('settings', 'packGuard'), v = (d && d.value) || {}; if (!dbGet._lastFailed) { G.max = v.max != null ? +v.max : 0; /* 0 = no daily limit */ G.chk = v.chk != null ? +v.chk : 25; G.at = _now(); } } catch (e) {} return G; }
 const _ckSize = id => ((CK_PACKS[id] || {}).cnt || CK_N) / CK_N; // a 6-card pack counts as two
 const _ckToday = K => K && K.day && K.day.d === _ckDay() ? Object.entries(K.day).reduce((a, [id, n]) => a + (id === 'd' ? 0 : (+n || 0) * _ckSize(id)), 0) : 0;
 // One of six cars is facing the wrong way: tap it. Random every time, so clicking the same spot doesn't work. Three misses = a 5 minute break.
