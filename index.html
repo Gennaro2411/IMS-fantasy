@@ -13873,7 +13873,7 @@ async function renderMyTeam() { if (_g3S && _g3S.sync) _g3S.sync(); const _mtOff
         const _bud = (_ss && _ss.budget != null) ? _ss.budget : (myTeam.budget !== undefined && myTeam.budget !== null) ? myTeam.budget : STARTING_BUDGET;
         const _ft = (_ss && _ss.freeTransfers != null) ? _ss.freeTransfers : myTeam.freeTransfers !== undefined ? myTeam.freeTransfers : 1;
         const _tv = (_ss && _ss.teamValue != null) ? _ss.teamValue : totalTeamValue;
-        const _stot = (_es && _es.seasonTotal != null) ? _es.seasonTotal : (_ss && _ss.seasonTotalBefore != null) ? Math.round((_ss.seasonTotalBefore + (racePts(viewedRace) || 0)) * 10) / 10 : totalPts;
+        const _stot = Math.round((!viewedRace ? totalPts : races.some(r => r.id === viewedRace.id) ? races.reduce((s, r) => (r.raceNum || 0) <= (viewedRace.raceNum || 0) ? s + (racePts(r) || 0) : s, 0) : (_es && _es.seasonTotal != null) ? _es.seasonTotal : (_ss && _ss.seasonTotalBefore != null) ? _ss.seasonTotalBefore + (racePts(viewedRace) || 0) : totalPts) * 10) / 10; // always added up from the rounds: a saved total goes stale when points are corrected later (past seasons still use the saved one)
         const _trackBg = (pointsRace && typeof getTrackOutlineUrl === 'function') ? getTrackOutlineUrl(pointsRace.name) : null;
         return '<div class="mt-hero-pts'+(_sprintNext ? ' mt-charged' : '')+'">'
           + (_sprintNext ? window.sprintZapSvg(80, 80, 11) : '')
