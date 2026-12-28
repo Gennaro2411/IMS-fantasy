@@ -2686,6 +2686,27 @@ try { fillF1Cars(); } catch (e) {}
     @media (prefers-reduced-motion:reduce){.wl-tw,.wl-fall,.wl-spider,.wl-hero.lv9,.wl-beam,.wl-truck,.wl-heli,.wl-svan,.wl-svan-r,.wl-yacht,.wl-gull,.wl-orbit,.wl-rocket,.wl-moon,.wl-shoot{animation:none}}
     @media (prefers-reduced-motion:reduce){.wl-coin .imc{animation:none}}
     @media (prefers-reduced-motion:reduce){#hdr-music.playing .hm-eq i,.hdr-search-results{animation:none}}
+    /* ===== Slim top bar. Laptops and up: one row, with search as a button that opens in a box under the bar, so it never covers the menu. Tablets: two slim rows. ===== */
+    @media (min-width:701px){
+      header>.logo{padding:7px 0}header .logo img{width:42px!important;height:42px!important}header>nav{padding:3px 0 5px}header nav>button,.nv-gb{padding:6px 12px}header nav>button.active::after{display:none}
+      header>span .nav-icon-btn,header>span .hdr-wallet{height:34px}header>span .nav-icon-btn{width:34px}#logout-btn.nav-text-btn{padding:9px 13px}
+    }
+    @media (min-width:1180px){
+      header{grid-template-columns:auto minmax(0,1fr) auto auto auto auto;grid-template-areas:"logo nav mid music badge utils";padding:0 20px}
+      header>nav{border-top:0;padding:0 0 0 12px;gap:0}header nav>button,.nv-gb{padding:8px 9px;letter-spacing:.6px}
+      header>#hdr-music{margin-left:0}header>#admin-indicator{margin-left:8px}
+      header>.hdr-search{width:36px;height:36px;margin:0 8px;max-width:none}.hdr-search-results{left:auto;right:0;width:440px}
+    }
+    @media (min-width:1180px) and (max-width:1549px){
+      .hdr-search-kbd{display:none}.hdr-search-icon{left:0;width:36px;text-align:center;z-index:2;opacity:1}
+      #global-search{position:absolute;right:0;top:0;width:36px;height:36px;padding:0;color:transparent;cursor:pointer}#global-search::placeholder{color:transparent}#global-search:hover{background:rgba(124,134,255,.18)}
+      #global-search:focus,#global-search:not(:placeholder-shown){top:calc(100% + 18px);width:440px;height:46px;padding:0 18px;color:#fff;cursor:text;background:#17142c;box-shadow:inset 0 0 0 1.5px #7c86ff,0 18px 40px -12px rgba(0,0,0,.9)}.hdr-search-results{top:calc(100% + 72px)}#global-search:focus::placeholder{color:#9a9ec4}
+      .hdr-search-icon{height:36px;line-height:36px;border-radius:50%}.hdr-search:has(#global-search:focus,#global-search:not(:placeholder-shown)) .hdr-search-icon{background:rgba(124,134,255,.28);box-shadow:inset 0 0 0 1px #7c86ff}
+    }
+    @media (min-width:1180px) and (max-width:1399px){.hm-eq{display:none!important}header>#hdr-music{padding:3px}header>span{margin-left:8px!important;padding-left:8px!important}}
+    header>.hdr-search:focus-within,header>.hdr-search:has(#global-search:not(:placeholder-shown)){z-index:5}#global-search{text-overflow:ellipsis}
+    @media (min-width:1550px){header>.hdr-search{width:280px}}
+    @media (min-width:701px) and (max-width:860px){header>nav{gap:0}header nav>button,.nv-gb{padding:6px 7px;font-size:.84rem;letter-spacing:.2px}}
   </style>
   <span style="display:inline-flex;align-items:center;gap:7px;margin-left:12px;padding-left:12px;border-left:1px solid rgba(255,255,255,0.10)">
     <button id="wallet-btn" class="hdr-wallet" onclick="openWallet()" style="display:none" title="IM$ wallet"><span class="imc"></span><b id="wallet-amt">—</b></button>
@@ -8872,8 +8893,9 @@ function buildRaceHero(nextRace, allRaces, schedule, actionBtnHtml, heroId, isLi
   // Home: the weekend as a timeline. Teams lock first, then each division's race, all in the viewer's own time. The clock counts to whichever is next.
   const rec = (allRaces || []).find(x => window.racesNameMatch(x.name, nextRace.name)), resIn = d => !!(isLive && rec && rec.driverPointsByDivision && Object.values(rec.driverPointsByDivision).some(v => v && v[d] !== undefined));
   const at = d => `${d.toLocaleDateString('en-GB', { weekday: 'short' })} ${d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
-  const div = briefingSessionTimes(nextRace.lockTime).map(x => ({ k: x.div, w: x.local.when })).sort((a, b) => a.w - b.w);
-  const line = (nextRace.lockTime ? [{ k: 'Teams lock', w: new Date(nextRace.lockTime), lock: 1 }] : []).concat(div), up = line.find(x => +x.w > now && !resIn(x.k)), d0 = div[0].w, d1 = div[div.length - 1].w, mon = d => d.toLocaleDateString('en-GB', { month: 'long' });
+  const sch = isLive && sorted.find(r => r.lockTime && window.racesNameMatch(r.name, nextRace.name)), lockAt = (sch && sch.lockTime) || nextRace.lockTime; // "Go Live Now" stamps today, so take the date from the calendar
+  const div = briefingSessionTimes(lockAt).map(x => ({ k: x.div, w: x.local.when })).sort((a, b) => a.w - b.w);
+  const line = (lockAt ? [{ k: 'Teams lock', w: new Date(lockAt), lock: 1 }] : []).concat(div), up = line.find(x => +x.w > now && !resIn(x.k) && !(isLive && x.lock)), d0 = div[0].w, d1 = div[div.length - 1].w, mon = d => d.toLocaleDateString('en-GB', { month: 'long' });
   const dates = d0.toDateString() === d1.toDateString() ? `${d0.getDate()} ${mon(d0)}` : mon(d0) === mon(d1) ? `${d0.getDate()} to ${d1.getDate()} ${mon(d1)}` : `${d0.getDate()} ${mon(d0)} to ${d1.getDate()} ${mon(d1)}`;
   const zone = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').split('/').pop().replace(/_/g, ' '), cc = trackCountryCode(nextRace.name);
   const clock = up ? `<div class="rh-up"><small>Next</small><b>${up.k}</b><span>${at(up.w)}</span></div><div class="rh-ck"><small>${up.lock ? 'Time left' : 'Lights out in'}</small><div class="hero-countdown rh-cd" data-locktime="${+up.w}"${up.lock ? '' : ' data-race="1"'}>${['days', 'hrs', 'min', 'sec'].map(u => `<div class="rh-cd-box"><div class="hero-cd-num">–</div><div class="rh-cd-lbl">${u}</div></div>`).join('')}</div></div>`
@@ -8889,8 +8911,9 @@ function buildRaceHero(nextRace, allRaces, schedule, actionBtnHtml, heroId, isLi
           <div class="rh-nm" style="--n:${nLen};--f:${Math.max(4, String(nextRace.name || '').length)}">${getRaceFlag(nextRace.name)}<span class="rh-title">${esc(nextRace.name)}</span></div>
           ${_rhSprint ? window.sprintTagHtml() : ''}
           <dl class="rh-fx"><div><dt>Dates</dt><dd>${dates}</dd></div><div><dt>Format</dt><dd>${_rhSprint ? 'Sprint, 2 races' : 'Standard race'}</dd></div><div><dt>Teams</dt><dd>${isLive ? 'Locked' : 'Open to edit'}</dd></div></dl>
+          ${liveHtml ? `<div style="margin:0 0 14px">${liveHtml}</div>` : ''}
           <div class="rh-rt"><div class="hd"><h3>Race times</h3>${zone ? `<span>${esc(zone)} time</span>` : ''}</div><div class="cl">${clock}</div>
-            <ol>${line.map(x => { const r = resIn(x.k), past = +x.w <= now; return `<li class="${x === up ? 'on' : r ? 'in' : past ? 'ps' : ''}${x.lock ? ' lk' : ''}"><b>${x.lock ? 'Lock' : x.k}</b><span>${r ? 'Results in' : x.lock && past ? 'Locked' : at(x.w)}</span></li>`; }).join('')}</ol></div>
+            <ol>${line.map(x => { const r = resIn(x.k), past = +x.w <= now || (isLive && x.lock); return `<li class="${x === up ? 'on' : r ? 'in' : past ? 'ps' : ''}${x.lock ? ' lk' : ''}"><b>${x.lock ? 'Lock' : x.k}</b><span>${r ? 'Results in' : x.lock && past ? 'Locked' : at(x.w)}</span></li>`; }).join('')}</ol></div>
           ${actionBtnHtml || ''}
         </div>
       </div>
