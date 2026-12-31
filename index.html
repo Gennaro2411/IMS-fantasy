@@ -890,12 +890,12 @@
   .dmi-k::before{background:linear-gradient(90deg,var(--ta,#6f74e8),#a779e6,#f0487a)!important}
   /* Constructor profile */
   .cx-hero{position:relative;display:flex;align-items:center;gap:18px;padding:26px 22px 22px;overflow:hidden;border-radius:26px 26px 0 0;background:radial-gradient(90% 120% at 0% 0%,color-mix(in srgb,var(--tc) 46%,transparent),transparent 62%),radial-gradient(70% 90% at 100% 100%,rgba(240,72,122,.16),transparent 65%),linear-gradient(170deg,#15122b,#0b0a14 80%)}
-  .cx-hero::before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,color-mix(in srgb,var(--tc) 22%,transparent) 0 2px,transparent 2px 16px);-webkit-mask-image:linear-gradient(100deg,transparent 30%,#000);mask-image:linear-gradient(100deg,transparent 30%,#000);opacity:.55}
+  .cx-hero .cx-id>small:first-child{display:block;padding-right:34px}.cx-hero::before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,color-mix(in srgb,var(--tc) 22%,transparent) 0 2px,transparent 2px 16px);-webkit-mask-image:linear-gradient(100deg,transparent 30%,#000);mask-image:linear-gradient(100deg,transparent 30%,#000);opacity:.55}
   .cx-hero::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--tc),#a779e6 55%,#f0487a)}
   .cx-x{position:absolute;top:14px;right:14px;z-index:2;width:36px;height:36px;border-radius:50%;border:none;cursor:pointer;color:#fff;font-size:1.2rem;background:rgba(8,7,15,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
   .cx-logo{position:relative;z-index:1;flex:none;width:112px;height:84px;display:grid;place-items:center;border-radius:18px;font-size:2rem;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tc) 70%,transparent),0 14px 34px -16px var(--tc)}
   .cx-logo img{max-width:88px;max-height:60px;object-fit:contain}
-  .cx-id{position:relative;z-index:1;min-width:0}.cx-id>small{font:800 .58rem/1 system-ui,sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:#c9cbf5}
+  .cx-id{position:relative;z-index:1;min-width:0}.cx-id>small{font:800 .58rem/1.4 system-ui,sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:#c9cbf5}
   .cx-id h2{margin:6px 0 8px;font:italic 900 2.3rem/.95 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fff;overflow-wrap:anywhere}
   .cx-tags{display:flex;flex-wrap:wrap;gap:6px}.cx-tag{font-size:.68rem;font-weight:800;padding:4px 9px;border-radius:999px;color:#fff;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
   .cx-tag.g{background:linear-gradient(110deg,#6f74e8,#a779e6 55%,#f0487a);box-shadow:none}
@@ -996,7 +996,7 @@
     #now-playing .np-lbl{display:none}#now-playing .np-eq{height:12px;gap:2px}#now-playing .np-eq i{width:2px}#now-playing .np-txt{min-width:0}#now-playing .np-title{font-size:.78rem;max-width:200px}}
   @media (prefers-reduced-motion:reduce){#now-playing .np-eq i{animation:none;transform:scaleY(.6)}}
   /* ===== Results classification tables ===== */
-  .rr-pair{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+  .rr-pair{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:14px}
   .rr-card{background:#14141f;border:1px solid rgba(255,255,255,0.07);border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.25)}
   .rr-card.sprint{border-color:rgba(255,167,81,0.28)}
   .rr-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 22%,transparent),transparent 75%);border-bottom:1px solid rgba(255,255,255,0.06)}
@@ -2867,6 +2867,7 @@ try { fillF1Cars(); } catch (e) {}
     #logout-btn.nav-text-btn{font-size:.76rem;letter-spacing:1.8px;font-weight:900;color:#d5d7f5;padding:10px 15px;border-radius:999px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);transition:box-shadow .2s,color .2s,background .2s}
     #logout-btn.nav-text-btn:hover{color:#fff;background:rgba(240,72,122,.16);box-shadow:inset 0 0 0 1px #f0487a}
     .page-refresh-btn{border:none;background:#12101f;color:#c3c6ff;box-shadow:inset 0 0 0 1px rgba(124,134,255,.4),0 10px 24px -8px rgba(0,0,0,.8)}
+    @media (max-width:380px){header{padding:0 10px!important}header > #hdr-music{margin-left:5px!important}header > span{margin-left:3px!important;padding-left:5px!important;gap:4px!important}header .nav-icon-btn{width:29px!important;height:29px!important}#logout-btn.nav-text-btn{padding:9px 8px!important;letter-spacing:.6px!important}header .hdr-wallet{padding-left:4px!important;padding-right:9px!important}}
     .page-refresh-btn:hover{color:#fff;border:none;background:#1b1838;box-shadow:inset 0 0 0 1px #7c86ff,0 10px 24px -8px rgba(124,134,255,.7)}
     @media (max-width:700px){
       header{padding:0 14px}
@@ -3587,7 +3588,8 @@ try { fillF1Cars(); } catch (e) {}
       #page-leaderboard .lbp-wrap{gap:8px}#page-leaderboard .lbp{padding:18px 6px 14px;border-radius:18px}#page-leaderboard .lbp.first{padding-top:26px;padding-bottom:18px}
       #page-leaderboard .lbp-av{width:50px;height:50px}#page-leaderboard .lbp.first .lbp-av{width:62px;height:62px}
       #page-leaderboard .lbp-name{font-size:.92rem}#page-leaderboard .lbp.first .lbp-name{font-size:1.02rem}
-      #page-leaderboard .lbp-pts{font-size:1.5rem}#page-leaderboard .lbp.first .lbp-pts{font-size:1.95rem}
+      #page-leaderboard .lbp-pts.vm{letter-spacing:0;white-space:nowrap}
+      #page-leaderboard .lbp-pts{font-size:1.5rem}#page-leaderboard .lbp.first .lbp-pts{font-size:1.95rem}#page-leaderboard .lbp-pts.vm{font-size:clamp(1rem,4.6vw,1.3rem)}#page-leaderboard .lbp.first .lbp-pts.vm{font-size:clamp(1.15rem,5.6vw,1.6rem)}
       #page-leaderboard .lbp-medal{width:22px;height:22px;font-size:.78rem;top:8px;left:8px}
     }
   </style>
@@ -4155,7 +4157,7 @@ try { fillF1Cars(); } catch (e) {}
     @keyframes boScroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
     @keyframes boPulse{0%,100%{opacity:1}50%{opacity:.25}}
     @media (prefers-reduced-motion:reduce){#page-bets .bo-tk-run{animation:none}}
-    @media (max-width:860px){ #page-bets .bo-grid > div{min-width:0} #page-bets .bo-divs{flex-wrap:nowrap;overflow-x:auto} #page-bets .bo-divs > button{flex-shrink:0} #page-bets .bo-fmt{flex-shrink:0} #page-bets .bo-card-h > span:first-child{font-size:.8rem} #page-bets .bo-legs{max-height:84px} #page-bets .bo-slip{padding:12px;background:linear-gradient(160deg,#262a55,#14141f 65%)} #page-bets .bo-nm small{max-width:34vw} #page-bets .bo-grid{grid-template-columns:1fr} #page-bets .bo-side{position:static} #page-bets .bo-slip{position:fixed;left:10px;right:10px;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:950} #page-bets .bo-title{font-size:2rem} #page-bets .bo-wallet{width:100%} #page-bets .bo-odd{width:46px;font-size:.84rem;padding:8px 0} #page-bets .bo-cols i{width:46px;font-size:.48rem;letter-spacing:.06em} #page-bets .bo-odd-x{width:46px} #page-bets .bo-row .bo-ph{width:30px;height:30px} #page-bets .bo-row{gap:8px;padding:10px 10px} #page-bets .bo-cols{gap:8px} #page-bets .bo-divs > button{padding:8px 12px} }
+    @media (max-width:860px){ #page-bets .bo-grid > div{min-width:0} #page-bets .bo-divs{flex-wrap:nowrap;overflow-x:auto} #page-bets .bo-divs > button{flex-shrink:0} #page-bets .bo-fmt{flex-shrink:0} #page-bets .bo-card-h > span:first-child{font-size:.8rem} #page-bets .bo-legs{max-height:84px} #page-bets .bo-slip{padding:12px;background:linear-gradient(160deg,#262a55,#14141f 65%)} #page-bets .bo-row>img,#page-bets .bo-row>div:first-child:not(.bo-nm){zoom:.78} #page-bets .bo-odd,#page-bets .bo-odd-x,#page-bets .bo-cols i{width:42px!important} #page-bets .bo-cols{gap:7px} #page-bets .bo-nm b{white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.12;font-size:.84rem} #page-bets .bo-row{gap:7px;padding:9px 11px} #page-bets .bo-nm small{max-width:34vw} #page-bets .bo-grid{grid-template-columns:1fr} #page-bets .bo-side{position:static} #page-bets .bo-slip{position:fixed;left:10px;right:10px;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:950} #page-bets .bo-title{font-size:2rem} #page-bets .bo-wallet{width:100%} #page-bets .bo-odd{width:46px;font-size:.84rem;padding:8px 0} #page-bets .bo-cols i{width:46px;font-size:.48rem;letter-spacing:.06em} #page-bets .bo-odd-x{width:46px} #page-bets .bo-row .bo-ph{width:30px;height:30px} #page-bets .bo-row{gap:8px;padding:10px 10px} #page-bets .bo-cols{gap:8px} #page-bets .bo-divs > button{padding:8px 12px} }
     /* ===== 2026 brand pass (IMS indigo / violet / pink) — styling only, no markup or logic changes ===== */
     #page-bets{--bp:#6f74e8;--bp2:#7c86ff;--bp3:#a9aef5;--bline:rgba(255,255,255,.07);--bcard:#110f20;--bcard2:#191630;--hx-g:linear-gradient(100deg,#7c86ff,#b184e8 48%,#ff5c8a);--hx-b:linear-gradient(110deg,#6f74e8,#a779e6 55%,#f0487a)}
     #page-bets .bo-hero{padding:28px 28px 26px;border-radius:28px;margin-bottom:14px;border:none;background:radial-gradient(70% 110% at 100% 0%,rgba(240,72,122,.20),transparent 62%),radial-gradient(80% 120% at 0% 100%,rgba(111,116,232,.28),transparent 60%),linear-gradient(160deg,#17133a,#08070f 70%);box-shadow:0 34px 80px -44px rgba(124,134,255,.9)}
@@ -4243,7 +4245,7 @@ try { fillF1Cars(); } catch (e) {}
     .xs-k{display:inline-flex;align-items:center;gap:8px;font:800 .6rem/1 system-ui,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#a9aef5}
     .xs-k::before{content:'';width:22px;height:2px;border-radius:2px;background:var(--hx-g)}
     .xs-hero h1{margin:12px 0 0;font:italic 900 clamp(2.3rem,8vw,4.2rem)/.9 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.3px;color:#fff}
-    .xs-hero h1 em{font-style:italic;padding-right:.12em;background:var(--hx-g);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .xs-hero h1 em{-webkit-box-decoration-break:clone;box-decoration-break:clone;font-style:italic;padding-right:.12em;background:var(--hx-g);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
     .xs-hero p{margin:12px 0 0;font-size:.88rem;line-height:1.55;color:#a8abc9;max-width:52ch}
     .xs-ghost{position:absolute!important;right:14px;top:-34px;font:italic 900 13rem/1 'Barlow Condensed',sans-serif;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.07);pointer-events:none;user-select:none}
     #page-extra .extra-card,#page-social .social-card{border:1px solid var(--hx-line);border-left:1px solid var(--hx-line);border-radius:24px;padding:22px;background:linear-gradient(170deg,#15122b,#0b0a14 72%);box-shadow:0 26px 60px -38px rgba(90,94,201,.75)}
@@ -5398,7 +5400,7 @@ body.ck-lock>header,body.ck-lock>main,body.ck-lock #mobile-nav{visibility:hidden
       .st-bub{padding:9px 11px}.st-txt{font-size:.84rem}.st-chat::before{left:15px!important}.st-msg>img,.st-msg>span{width:32px!important;height:32px!important}.st-fia-av{width:32px!important;height:32px!important;font-size:1rem!important}
       .card.st-card{padding:13px 12px!important}
     }
-    @media (max-width:380px){.wd-modes button span{display:none}}
+    @media (max-width:380px){.wd-modes:not(.n9) button span{display:none}}
     .st-room{--sp:#16a34a;--sp2:#2ecc71;--sp3:#86efac;--sr:#0e7a3a;--rc:#facc15}
     .st-hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 18px 16px;margin-bottom:16px;border-radius:20px;border:1px solid rgba(46,204,113,.4);background:radial-gradient(circle at 100% 0,rgba(46,204,113,.22),transparent 45%),linear-gradient(135deg,rgba(46,204,113,.12),#111118 70%);box-shadow:0 14px 40px rgba(0,0,0,.35)}
     .st-hero::before{content:'';position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(135deg,#facc15 0 12px,#111 12px 24px);opacity:.85}
@@ -13189,12 +13191,12 @@ const _edAv = (x, s) => { const i = (x.nm || '?').split(/\s+/).map(w => w[0]).jo
 const _edIn = x => { const it = _edItem(x); return it ? `<div class="glow"></div>${_edAv(it, 82)}<img class="car" src="${_sxCar(it.k)}" alt="">${it.ban ? '<em class="bad">Race ban</em>' : it.out ? '<em class="bad">No seat</em>' : ''}` : ''; };
 // Team badge, then the flag of where the driver's from. The flag fills itself in if nationalities haven't loaded yet.
 const _edNat = it => it.slot === 'CONSTRUCTOR' ? '' : `<span class="ed-nat" data-nf="${esc(it.id)}">${window._drvFlag ? window._drvFlag((window._allDrivers || []).find(d => d.id === it.id) || it, 22) : ''}</span>`;
-const _edTl = it => (it.team ? (it.tl ? `<img class="ed-tl" src="${esc(it.tl)}" alt="${esc(it.team)}" title="${esc(it.team)}" onerror="this.replaceWith(this.alt)">` : esc(it.team)) : '') + _edNat(it);
+const _edTl = it => (it.team ? (it.tl ? `<img class="ed-tl" src="${esc(it.tl)}" alt="${esc(it.team)}" title="${esc(it.team)}" onerror="this.replaceWith(this.alt)">` : `<span>${esc(it.team)}</span>`) : '') + _edNat(it);
 const _edCapOn = () => !!(_ed && _ed.cap && _edPick(_ed.cap)), _edCapNew = () => !!_ed && _ed.cap !== _ed.capWas;
 const _edCapBtn = x => { const it = x !== 'CONSTRUCTOR' && _edItem(x), on = it && _ed.cap === x, t = on ? (_ed.tc ? 'Triple captain' : 'Captain') : 'Make captain'; return !it || (_ed.locked && !on) ? '' : `<button type="button" class="ed-cap${on ? ' on' : ''}${on && _ed.tc ? ' tc' : ''}" aria-pressed="${on}" aria-label="${on ? `${esc(it.nm)} is your ${t.toLowerCase()}` : `Make ${esc(it.nm)} captain`}" onclick="_edCap('${x}')"${_ed.locked ? ' disabled' : ''}>${t}</button>`; };
 const _edCaps = () => _ed.slots.forEach(x => { const e = document.getElementById('ed-cw-' + x); if (e) { const f = e.contains(document.activeElement); e.innerHTML = _edCapBtn(x); if (f && e.firstChild) e.firstChild.focus(); } });
 window._edCap = x => { if (!_ed || _ed.locked || !_edPick(x) || _ed.cap === x) return; _ed.cap = x; _edCaps(); _edTell(); };
-const _edPlate = x => { const it = _edItem(x), w = _edWas(x), nw = it && !_ed.fresh && _edPick(x) !== w; return it ? `${_edNm(it.nm)}<small>${nw ? `<mark>New</mark>` : ''}${_edTl(it)}${it.out ? (_ed.locked ? 'Lost their seat' : 'Swap them for free') : _edM(_edCost(x, it.id))}</small>` : `<strong class="no">Empty</strong><small>${_ed.locked ? 'Nobody picked' : x === 'CONSTRUCTOR' ? 'Pick a team' : 'Pick a driver'}</small>`; };
+const _edPlate = x => { const it = _edItem(x), w = _edWas(x), nw = it && !_ed.fresh && _edPick(x) !== w; return it ? `${_edNm(it.nm)}<small>${nw ? `<mark>New</mark>` : ''}${_edTl(it)}${it.out ? (_ed.locked ? 'Lost their seat' : 'Swap them for free') : `<span>${_edM(_edCost(x, it.id))}</span>`}</small>` : `<strong class="no">Empty</strong><small>${_ed.locked ? 'Nobody picked' : x === 'CONSTRUCTOR' ? 'Pick a team' : 'Pick a driver'}</small>`; };
 const _edBay = x => { const it = _edItem(x); return `<div class="ed-w"><button type="button" class="ed-bay${it ? '' : ' shut'}${_edS.slot === x && !_ed.locked ? ' on' : ''}" id="ed-bay-${x}" style="--c:${it ? it.c : '#8f7bff'}" onclick="_edOpen('${x}',1)" aria-label="${x === 'CONSTRUCTOR' ? 'Constructor' : x + ' driver'}: ${it ? esc(it.nm) : 'empty'}"><span class="sg">${x === 'CONSTRUCTOR' ? 'Constructor' : x}</span><span class="op"><span class="in">${_edIn(x)}</span><span class="sh"><u></u></span></span><span class="pl">${_edPlate(x)}</span></button><div class="ed-cw" id="ed-cw-${x}">${_edCapBtn(x)}</div></div>`; };
 // The badge by your team name is the fan zone you joined. No fan zone, no badge.
 const _edFz = () => { const id = ((_ed.team || {}).fanZone || {}).constructorId, c = id && (window._allConstrs || []).find(x => x.id === id); return c ? { nm: c.name, logo: c.logo || getTeamLogo(c.name) } : null; };
@@ -15017,6 +15019,8 @@ async function renderMyTeam() { if (_g3S && _g3S.sync) _g3S.sync(); const _mtOff
   // If no races yet, use 'pending' so player can still pick a captain. In snapshot view the
   // captain shown is the one from that race.
   const captainKey = viewingLastRace ? viewedRace.id : (latest ? latest.id : 'pending');
+  // Once that race has its points, the captain you're picking is for the next one on the calendar.
+  const _capNext = !latest || pointsRaceScored ? (await dbGetAll('schedule').catch(() => []) || []).filter(r => r && r.lockTime > Date.now()).sort((a, b) => a.lockTime - b.lockTime)[0] : null, _capRace = _capNext ? _capNext.name : latest && !pointsRaceScored ? latest.name : '';
   // In snapshot view the captain shown must come from that race's snapshot (the live captains map
   // only holds the current round's pick), falling back to live only when no snapshot captain exists.
   let latestCaptainId = ((viewingLastRace && _pointsSnap && _pointsSnap.captains) ? _pointsSnap.captains[captainKey] : null)
@@ -15311,7 +15315,7 @@ async function renderMyTeam() { if (_g3S && _g3S.sync) _g3S.sync(); const _mtOff
     + '<button class="btn btn-primary btn-sm" onclick="saveProfileEdit(\''+myTeam.id+'\')">Save Changes</button>'
     + '<div id="edit-profile-msg" style="margin-top:8px"></div>'
     + '</div>'
-    + '<p class="mt-caphint">' + (viewingLastRace ? '' : locked ? 'Your captain is locked in for this round.' : 'Pick a captain' + (latest ? ' for <b>'+esc(latest.name)+'</b>' : '') + '. Their points count <b>'+(tcActiveThisRace?'3x':'2x')+'</b>.') + '</p>';
+    + '<p class="mt-caphint">' + (viewingLastRace ? '' : locked ? 'Your captain is locked in for this round.' : 'Pick a captain' + (_capRace ? ' for <b>'+esc(_capRace)+'</b>' : '') + '. Their points count <b>'+(tcActiveThisRace?'3x':'2x')+'</b>.') + '</p>';
 
   // Snapshot notice + Race History picker
   if (viewingLastRace) {
@@ -16328,11 +16332,13 @@ async function renderBriefingExtras() {
     for (const r of _racesUp) if (_allZero(r)) { try { const { driverPoints, constructorPoints, teamSnapshots, ...keep } = r; await dbSet('races', r.id, keep); Object.keys(r).forEach(k => delete r[k]); Object.assign(r, keep); dbInvalidate('races'); } catch(e) {} }
     const _hasUpcoming = _racesUp.some(r => !r.driverPoints || Object.keys(r.driverPoints).length === 0);
     if (!_hasUpcoming) {
+      const _nx = (await dbGetAll('schedule').catch(() => []) || []).filter(r => r && r.lockTime > Date.now()).sort((a, b) => a.lockTime - b.lockTime)[0];
       ['briefing-header','track-history-section','ai-race-preview'].forEach(id => { const n = document.getElementById(id); if (n) n.innerHTML = ''; });
       el.innerHTML = `<div class="brf-none hx-gb hx-rv" data-k="bfnone">
         <span class="brf-kicker">Race briefing</span>
-        <h2>No upcoming <em>race</em></h2>
-        <p>The briefing returns when the next round is scheduled. Until then, relive the season so far.</p>
+        ${_nx ? `<h2>${esc(_nx.name)} <em>is next</em></h2>
+        <p>Teams lock ${new Date(_nx.lockTime).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })} at ${new Date(_nx.lockTime).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}. The full briefing goes up closer to the race.</p>` : `<h2>No upcoming <em>race</em></h2>
+        <p>The briefing returns when the next round is scheduled. Until then, relive the season so far.</p>`}
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="hx-btn" onclick="showPage('results')">See results</button><button class="hx-btn ghost" onclick="showPage('leaderboard')">Leaderboard</button></div>
       </div>`;
       if (window._hxInit) window._hxInit('page-predictions');
@@ -18228,7 +18234,7 @@ window._rwRun = async function(teams, races) { if (await window._rnAuto(teams, r
     S.forEach(r => { if (K.rw[r.id]) return; const L = _rwRank(r, teams, races), i = L.findIndex(x => x.t.userId === me); if (i < 0) { K.rw[r.id] = -1; return; }
       const pos = i + 1, R = _rwFor(pos), t = Date.now(), b = 'rw' + r.id; K.rw[r.id] = pos; got.push({ r, pos, R }); ims += R[4] || 0;
       add = add.concat(R[2].map(p => ({ p, from: `🏁 ${r.name || 'Round ' + (r.raceNum || '')} round reward — you finished P${pos}${pos === 1 ? ' and won the round!' : pos <= 3 ? ' (podium)' : ''}`, t, b }))); });
-    if (add.length || got.length || Object.keys(K.rw).length) { K.gifts = (K.gifts || []).concat(add); const up = { cards: K }; if (ims) { c.mb = up.mb = (c.mb || 0) + ims; c.rwIms = up.rwIms = (c.rwIms || 0) + ims; } await dbSet('coins', me, up); if (ims) { try { _ckSetPill(c); _coinPop(ims, 'rw'); } catch (e) {} } if (add.length) setTimeout(() => window._ckGiftPop && window._ckGiftPop(c), 400); } } } } catch (e) { console.warn('round rewards', e); }
+    if (add.length || got.length || Object.keys(K.rw).length) { K.gifts = (K.gifts || []).concat(add); const up = { cards: K }; if (ims) { c.mb = up.mb = (c.mb || 0) + ims; c.rwIms = up.rwIms = (c.rwIms || 0) + ims; } await dbSet('coins', me, up); if (ims) { try { _ckSetPill(c); _coinPop(ims, 'rw'); } catch (e) {} } if (document.querySelector('#page-cards.active') && !document.querySelector('#ck-ov,#ck-cs')) try { renderCards(); } catch (e) {} if (add.length) setTimeout(() => window._ckGiftPop && window._ckGiftPop(c), 400); } } } } catch (e) { console.warn('round rewards', e); }
   _rwFill(teams, races, me); _spPayMe(teams, races); };
 // ===== RACE NIGHT =====
 // Your round played back once verdicts are in and it's been handed over: drivers from worst to best, captain last, climbing the
@@ -18399,7 +18405,7 @@ function _roundReel(t, race, pts, margin, nav) {
   const _fzLogo = _fzC ? (_fzC.logo || (typeof getTeamLogo === 'function' ? getTeamLogo(_fzC.name) : '')) : '';
   if (_fzC && typeof getTeamCardColour === 'function') { const _tc = getTeamCardColour(_fzC.name); if (_tc && /^#[0-9a-f]{6}$/i.test(_tc.accent || '')) RV.ac = _tc.accent; }
   const _fzHtml = _fzLogo ? `<div class="fzw"><div class="tint"></div><div class="tile" style="background-image:url('${esc(_fzLogo)}')"></div><img class="big" src="${esc(_fzLogo)}" alt=""><div class="sweep"></div><div class="fzn">${esc(_fzC.name || '')} fan zone</div></div>` : '';
-  const el = document.createElement('div'); el.id = 'rr-reel'; el.style.setProperty('--ac', RV.ac); el.style.setProperty('--ang', RV.ang + 'deg'); el.style.setProperty('--clip', RV.clip);
+  const el = document.createElement('div'); el.id = 'rr-reel'; el.style.setProperty('--ac', RV.ac); el.style.setProperty('--acT', _lift(RV.ac)); el.style.setProperty('--ang', RV.ang + 'deg'); el.style.setProperty('--clip', RV.clip);
   el.innerHTML = `<style>
     /* Cold edit: black & white, hard contrast, blood-red accents, grain, letterbox, shake on the hits. */
     #rr-reel{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.82);animation:rrIn .25s ease-out;font-family:'Barlow Condensed',sans-serif}
@@ -18433,7 +18439,7 @@ function _roundReel(t, race, pts, margin, nav) {
     #rr-reel .tx{position:absolute;left:0;right:0;text-align:center;z-index:9;text-transform:uppercase;font-weight:900;font-style:italic;letter-spacing:-.5px;opacity:0}
     #rr-reel .t0{top:36%;font-size:3rem;line-height:.85;color:#fff;animation:rrSlam .35s cubic-bezier(.2,1.4,.4,1) .25s forwards,rrOut .2s ease-in 1.5s forwards}
     #rr-reel .t0 em{display:block;font-style:italic;color:#e10600}
-    #rr-reel .t1{bottom:13%;font-size:clamp(1.1rem,7vw,2.3rem);padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:rrSlam .3s cubic-bezier(.2,1.4,.4,1) 2.4s forwards,rrOut .2s ease-in 6.4s forwards}
+    #rr-reel .t1{bottom:13%;font-size:clamp(1.1rem,7vw,2.3rem);padding:0 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:rrSlam .3s cubic-bezier(.2,1.4,.4,1) 2.4s forwards,rrOut .2s ease-in 6.4s forwards}
     #rr-reel .t2{bottom:13.5%;font-size:1.1rem;letter-spacing:4px;font-style:normal;color:#aaa;animation:rrSlide .3s ease-out 6.8s forwards,rrOut .2s ease-in 10.4s forwards}
     #rr-reel .t3{bottom:11%;font-size:4rem;color:#fff;animation:rrSlam .3s cubic-bezier(.2,1.4,.4,1) 10.8s forwards,rrOut .2s ease-in 14.2s forwards}
     #rr-reel .t3 span{color:#e10600}
@@ -18441,7 +18447,7 @@ function _roundReel(t, race, pts, margin, nav) {
     #rr-reel .end .ep{position:relative;width:46%;aspect-ratio:1;overflow:hidden;border:3px solid #fff;background:#222;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:2rem;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%)}
     #rr-reel .end .ep img{width:100%;height:100%;object-fit:cover;filter:contrast(1.12) saturate(1.1)}
     #rr-reel .end .tr{font-size:3.6rem;line-height:1;margin-top:-30px;filter:grayscale(.15) saturate(.7);animation:rrTr .45s cubic-bezier(.2,1.6,.4,1) 15s both}
-    #rr-reel .end b{font-size:clamp(1.3rem,8vw,2rem);max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:uppercase;font-style:italic;text-align:center;line-height:1;letter-spacing:-.5px}
+    #rr-reel .end b{padding:0 .14em;font-size:clamp(1.3rem,8vw,2rem);max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:uppercase;font-style:italic;text-align:center;line-height:1;letter-spacing:-.5px}
     #rr-reel .end small{font-family:system-ui,sans-serif;font-weight:800;color:#e10600;letter-spacing:3px;text-transform:uppercase;font-size:.7rem;display:flex;align-items:center;gap:6px}
     #rr-reel .snd{position:absolute;bottom:1.2%;left:0;right:0;text-align:center;font-family:system-ui,sans-serif;font-size:.6rem;letter-spacing:1px;color:#666;z-index:9;text-transform:uppercase}
     #rr-reel .ph.frz .pf,#rr-reel .ph.frz .grain,#rr-reel .ph.frz .bar i{animation-play-state:paused}
@@ -18454,7 +18460,7 @@ function _roundReel(t, race, pts, margin, nav) {
     #rr-reel .fzw .tile{position:absolute;inset:-60%;background-size:58px 58px;background-repeat:repeat;opacity:.07;transform:rotate(-14deg);animation:rrDrift 22s linear infinite;filter:grayscale(.2)}
     #rr-reel .fzw .big{position:absolute;left:50%;top:44%;width:118%;max-width:none;transform:translate(-50%,-50%);opacity:.16;filter:drop-shadow(0 0 28px var(--ac)) drop-shadow(0 0 60px var(--ac));animation:rrBig 16s ease-in-out infinite}
     #rr-reel .fzw .sweep{position:absolute;inset:-30%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.14) 50%,transparent 58%);animation:rrSweep 3.8s cubic-bezier(.6,0,.3,1) 1s infinite}
-    #rr-reel .fzw .fzn{position:absolute;top:10.5%;left:0;right:0;text-align:center;font-family:system-ui,sans-serif;font-size:.58rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--ac);opacity:.85;text-shadow:0 0 10px var(--ac)}
+    #rr-reel .fzw .fzn{position:absolute;top:10.5%;left:0;right:0;text-align:center;font-family:system-ui,sans-serif;font-size:.58rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--acT,var(--ac));opacity:.85;text-shadow:0 0 10px var(--ac)}
     @keyframes rrPulse{0%,100%{opacity:.75}50%{opacity:1}}
     @keyframes rrDrift{from{background-position:0 0}to{background-position:580px 290px}}
     @keyframes rrBig{0%{transform:translate(-50%,-50%) scale(1) rotate(-6deg)}50%{transform:translate(-50%,-50%) scale(1.12) rotate(6deg)}100%{transform:translate(-50%,-50%) scale(1) rotate(-6deg)}}
@@ -18695,7 +18701,8 @@ async function renderLeaderboard() {
       { i: 2, cls: '',      m: 'linear-gradient(135deg,#f0b27a,#a45f2d)', g: 'rgba(205,127,50,0.16)',  b: 'rgba(205,127,50,0.40)' }
     ];
     const initialsOf = (s) => (s||'?').split(/[\s_.\-]+/).map(w=>(w.match(/[a-zA-Z0-9]/)||[''])[0]).join('').slice(0,2).toUpperCase() || '?';
-    const podiumHtml = ranked.length >= 3 ? '<div class="lbp-wrap hx-rv" data-k="lbpod">' + podiumCfg.map(cfg => {
+    const noPts = !isValueMode && !ranked.some(t => t.total); // before the first results nobody's first: no podium, no positions
+    const podiumHtml = ranked.length >= 3 && !noPts ? '<div class="lbp-wrap hx-rv" data-k="lbpod">' + podiumCfg.map(cfg => {
       const t = ranked[cfg.i];
       if (!t) return '<div></div>';
       const isMe = currentUser && t.userId === currentUser.userId;
@@ -18716,7 +18723,7 @@ async function renderLeaderboard() {
         <div class="lbp-av"><div class="lbp-av-in">${avInner}</div></div>
         <div class="lbp-name">${_tmT(t)}</div>
         <div class="lbp-player">${esc(t.playerName)}${fanZoneChip(t)}${isMe?' <span class="lbx-you">YOU</span>':''}</div>
-        <div class="lbp-pts">${isValueMode?formatM(t.total):t.total}${isValueMode?'':'<small>PTS</small>'}</div>
+        <div class="lbp-pts${isValueMode?' vm':''}">${isValueMode?formatM(t.total):t.total}${isValueMode?'':'<small>PTS</small>'}</div>
         ${!isValueMode?`<div style="margin-top:4px">${deltaHtml(t.userId)}</div>`:''}
         ${badgeLine}
       </div>`;
@@ -18761,7 +18768,7 @@ async function renderLeaderboard() {
       // Fan Zone pledgers wear their constructor colour on the row edge and progress bar.
       const fzEdge = fzCols ? ';--fz:'+fzCols[0]+';box-shadow:inset 3px 0 0 '+fzCols[0]+';background:linear-gradient(120deg,'+fzCols[0]+'55 0%,'+fzCols[0]+'33 45%,'+fzCols[0]+'1f 100%),var(--surface2)'+(isMe?'':';border-color:'+fzCols[0]+'55') : '';
       return '<div class="lb-row lbr'+(isMe?' me':'')+'" style="cursor:pointer'+fzEdge+'" onclick="openPlayerProfile(\''+t.userId+'\')">'
-        +'<div class="lbr-rank">'+(i+1)+'</div>'
+        +'<div class="lbr-rank">'+(noPts?'-':i+1)+'</div>'
         +(!isValueMode?deltaHtml(t.userId):'')
         +initialsAvatar(t.teamName, 36, 'border-radius:11px;flex-shrink:0;'+(fzCols?'box-shadow:0 0 0 2px '+fzCols[0]+',0 0 12px '+fzCols[1]+';':''), fzCols, t.discordAvatar)
         +'<div class="lbr-main"><div class="lbr-name"><b>'+_tmT(t)+'</b>'+fanZoneChip(t)+(isMe?' <span class="lbx-you">YOU</span>':'')+'<span class="lbr-chips-pc">'+capName+chipBadges+(trophies?' <span style="margin-left:2px">'+trophies+'</span>':'')+'</span></div>'
@@ -18771,7 +18778,7 @@ async function renderLeaderboard() {
         +'</div>'
         +'<div class="lbr-pts">'+valueStr+(label?'<small>PTS</small>':'')+'</div></div>';
     }
-    const rowsStart = ranked.length >= 3 ? 3 : 0;
+    const rowsStart = ranked.length >= 3 && !noPts ? 3 : 0;
     const top10 = ranked.slice(rowsStart,10).map((t,i)=>buildRow(t,i+rowsStart)).join('');
     const rest = ranked.slice(10).map((t,i)=>buildRow(t,i+10)).join('');
     const metricToggle = '';
@@ -18822,11 +18829,11 @@ async function renderLeaderboard() {
         const ahead = myIdx > 0 ? ranked[myIdx-1] : null;
         const toNext = ahead ? Math.round(((ahead.total||0) - (me.total||0)) * 10) / 10 : 0;
         meStrip = `<div class="lbx-me hx-rv" data-k="lbme" onclick="openPlayerProfile('${me.userId}')">
-          <div class="lbx-me-stat"><span class="lbx-lbl">Your position</span><span class="lbx-me-pos">P${myIdx+1}<span style="font-size:.95rem;color:var(--muted)"> / ${ranked.length}</span></span></div>
+          <div class="lbx-me-stat"><span class="lbx-lbl">Your position</span><span class="lbx-me-pos">${noPts?'-':'P'+(myIdx+1)}<span style="font-size:.95rem;color:var(--muted)"> / ${ranked.length}</span></span></div>
           <div style="width:1px;align-self:stretch;background:rgba(255,255,255,0.08)"></div>
           <div class="lbx-me-stat"><span class="lbx-lbl">${isValueMode?'Value':'Points'}</span><span class="lbx-me-val" style="color:var(--gold)">${fmt(me.total||0)}</span></div>
-          <div class="lbx-me-stat"><span class="lbx-lbl">${myIdx===0?'Lead':'To leader'}</span><span class="lbx-me-val" style="color:${myIdx===0?'#4ade80':'var(--text)'}">${myIdx===0?(ranked[1]?'+'+fmt(Math.round(((me.total||0)-(ranked[1].total||0))*10)/10):'—'):(gap>0?'−'+fmt(gap):'Level')}</span></div>
-          ${ahead?`<div class="lbx-me-stat"><span class="lbx-lbl">To P${myIdx}</span><span class="lbx-me-val">${toNext>0?'−'+fmt(toNext):'Level'}</span></div>`:''}
+          <div class="lbx-me-stat"><span class="lbx-lbl">${noPts?'Gap':myIdx===0?'Lead':'To leader'}</span><span class="lbx-me-val" style="color:${myIdx===0?'#4ade80':'var(--text)'}">${noPts?'Level':myIdx===0?(ranked[1]?'+'+fmt(Math.round(((me.total||0)-(ranked[1].total||0))*10)/10):'—'):(gap>0?'−'+fmt(gap):'Level')}</span></div>
+          ${ahead&&!noPts?`<div class="lbx-me-stat"><span class="lbx-lbl">To P${myIdx}</span><span class="lbx-me-val">${toNext>0?'−'+fmt(toNext):'Level'}</span></div>`:''}
           ${!isValueMode?`<div style="margin-left:auto">${deltaHtml(me.userId)}</div>`:''}
         </div>`;
       }
@@ -27479,8 +27486,10 @@ function constructorPrice(constr) {
   return Math.min(CONSTR_PRICE_CAP, Math.max(PRICE_FLOOR, Math.round((basePrice + cDemandBonus) * 10) / 10));
 }
 
+// Lifts a very dark colour so words in it can be read on a dark background.
+const _lift = h => { const m = /^#([0-9a-f]{6})$/i.exec(h || ''); if (!m) return h; let c = [0, 2, 4].map(i => parseInt(m[1].substr(i, 2), 16)); for (let k = 0; k < 12 && c[0] * .3 + c[1] * .59 + c[2] * .11 < 120; k++) c = c.map(v => Math.round(v + (255 - v) * .12)); return '#' + c.map(v => v.toString(16).padStart(2, '0')).join(''); };
 function formatM(val) {
-  return '$' + Number(val).toFixed(1) + 'M';
+  const n = Number(val), t = Math.abs(n).toFixed(1); return (n < 0 && t !== '0.0' ? '-$' : '$') + t + 'M';
 }
 
 function formatTimeAgo(ts) {
@@ -28244,7 +28253,7 @@ window.generateShareCard = async function(data) {
     { label: 'SEASON TOTAL', value: String(data.seasonTotal), sub: data.racesScored + ' races scored' },
     { label: 'BEST RESULT', value: data.bestScore >= 0 ? String(data.bestScore) : '—', sub: data.bestRaceName || 'No races yet' },
     { label: 'TOP DRIVER', value: data.topDriverName || '—', sub: data.topDriverName ? data.topDriverPts + ' pts this season' : 'No picks yet' },
-    { label: 'PROFIT / LOSS', value: (data.profitLoss > 0 ? '+' : '') + '$' + Math.abs(data.profitLoss).toFixed(1) + 'M', sub: data.profitLoss >= 0 ? 'In profit' : 'In the red' }
+    { label: 'PROFIT / LOSS', value: (data.profitLoss > 0 ? '+' : data.profitLoss < 0 ? '-' : '') + '$' + Math.abs(data.profitLoss).toFixed(1) + 'M', sub: data.profitLoss >= 0 ? 'In profit' : 'In the red' }
   ];
   stats.forEach((s, i) => {
     const col = i % 2, row = Math.floor(i / 2);
@@ -30270,7 +30279,7 @@ window.showRaceResults = function(raceId, season) {
   </section>
   <div class="card rs-dcard">
     ${window._fiaVerdictsHtml ? window._fiaVerdictsHtml(_raceSeason, race.raceNum) : ''}
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;margin-top:10px">`;
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:14px;margin-top:10px">`;
 
   divsToShow.forEach(div => {
     const divDrivers = byDiv[div];
@@ -31730,7 +31739,8 @@ window.openPlayerProfile = async function(userId, big) {
   window._lbConstrsCache = fzConstrs;
   const fz = t.fanZone && t.fanZone.constructorId ? fzConstrs.find(x => x.id === t.fanZone.constructorId) : null;
   const fzTc = fz && getTeamCardColour ? getTeamCardColour(fz.name) : null;
-  const fzAccent = fzTc ? fzTc.accent : null;
+  // Dark team colours (Williams, Red Bull) get lifted so the words can be read on the dark card.
+  const fzAccent = fzTc ? _lift(fzTc.accent) : null;
   // Points this player has contributed to their zone (races after they joined only)
   const fzContribution = fz && teamRacePtsFn
     ? completedRaces.reduce((s, race) => fanZoneRaceCounts(t.fanZone, race) ? s + teamRacePtsFn(t, race) : s, 0)
@@ -33970,9 +33980,9 @@ window.renderBets = async function(dry) {
   const statsHtml = `<div class="card bo-card"><div class="bo-card-h"><span>📊 Book stats</span><small>since ${new Date(_since).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</small></div>
     <div class="bo-stgrid">
       ${_st((_house >= 0 ? '+' : '') + _house.toLocaleString(), '🏦 Bookie profit', _house >= 0 ? '#4ade80' : '#ff5470')}
-      ${_st((-_house >= 0 ? '+' : '') + (-_house).toLocaleString(), '👥 Players profit', -_house >= 0 ? '#4ade80' : '#ff5470')}
+      ${_st((-_house >= 0 ? '+' : '') + (0 - _house).toLocaleString(), '👥 Players profit', -_house >= 0 ? '#4ade80' : '#ff5470')}
       ${_st(_all.length.toLocaleString(), 'Bets placed')}
-      ${_st((_staked + _openB.reduce((a, b) => a + (b.stake || 0), 0)).toLocaleString(), 'Coins staked')}
+      ${_st((_staked + _openB.reduce((a, b) => a + (b.stake || 0), 0)).toLocaleString(), 'IM$ staked')}
       ${_st(_decB.length ? Math.round(_wonB.length / _decB.length * 100) + '%' : '–', 'Player hit rate')}
       ${_st(_liab.toLocaleString(), 'Open liability')}
     </div>
@@ -36283,7 +36293,7 @@ async function renderConnGame(el) {
   if (mode === 'duel') { const r = await _cnDuelBody(pool); if (typeof r === 'string') { el.innerHTML = `<div class="wd-wrap"><div class="wd-top"><button class="wd-back" onclick="openGame('hub')" title="Back to Games">←</button><div class="wd-brand"><img src="icons/icon-192.png?v=3" alt="IMS"><span><em>CONNECTIONS</em></span></div></div><div class="wd-modes">${[['daily', '📅', 'DAILY'], ['inf', '∞', 'INFINITE'], ['duel', '⚔️', 'DUEL']].map(([m, i, l]) => `<button class="${mode === m ? 'on' : ''}" onclick="setConnMode('${m}')"><span>${i}</span>${l}</button>`).join('')}</div>${r}</div>`; return; } st = r.st; duelHdr = r.header; }
   if (mode === 'daily') { const srv = await _dailyPull('cnDaily'); if (srv && (srv.cnv || 1) === CN_V && (!st || st.day !== srv.day || (srv.guesses || []).length > (st.guesses || []).length)) { st = srv; try { localStorage.setItem('imsConn_daily', JSON.stringify(srv)); } catch (e) {} } }
   if (mode !== 'duel' && (!st || (mode === 'daily' && (st.day !== _wdDayKey() || (st.salt || 0) !== _wdSalt() || (st.cnv || 1) !== CN_V)) || !st.groups || st.groups.some(g => g.ids.some(id => !pool.find(p => p.id === id))))) st = await _cnNew(pool, mode);
-  if (!st) { el.innerHTML = '<div class="alert alert-warning">Not enough driver data to build a puzzle yet.</div>'; return; }
+  if (!st) { el.innerHTML = '<div class="wd-wrap"><div class="wd-top"><button class="wd-back" onclick="openGame(\'hub\')" title="Back to Games">←</button></div><div class="alert alert-warning">Not enough driver data to build a puzzle yet.</div></div>'; return; }
   window._cnCur = st; window._cnPool = pool; const sel = window._cnSel || (window._cnSel = []);
   const P = (id) => pool.find(p => p.id === id) || { name: '?' };
   const solvedHtml = st.solved.map(gi => { const g = st.groups[gi]; const c = CN_COLS[g.col];
@@ -36471,7 +36481,7 @@ window.renderGames = async function() {
       if (srv && (!st || st.day !== srv.day || (srv.guesses || []).length > (st.guesses || []).length || (srv.done && !st.done))) { st = srv; try { localStorage.setItem('imsWordle_daily', JSON.stringify(srv)); } catch (e) {} } }
     const _stAns = st && pool.find(p => p.id === st.answer);
     if (!st || !_stAns || (!_stAns.nat && !st.done && pool.some(p => p.nat)) || (mode === 'daily' && (st.day !== _wdDayKey() || (st.salt || 0) !== _wdSalt()))) st = _wdNew(pool, mode);
-    if (!st) { el.innerHTML = '<div class="alert alert-warning">No drivers found.</div>'; return; }
+    if (!st) { el.innerHTML = '<div class="wd-wrap"><div class="wd-top"><button class="wd-back" onclick="openGame(\'hub\')" title="Back to Games">←</button></div><div class="alert alert-warning">No drivers found.</div></div>'; return; }
     const ans = pool.find(p => p.id === st.answer); adminAns = ans;
     window._wdCurGuesses = st.guesses;
     const left = cfg.maxGuesses - st.guesses.length;
@@ -37622,7 +37632,7 @@ async function _gameCoins(kind, amount) {
   } catch (e) { return 0; }
 }
 function _coinPop(n, kind, im) {
-  const lbl = { 'duel-wf': 'Who Finished Where? duel win', 'wf-daily': 'Daily Who Finished Where?', 'wf-win': 'Top 5 solved!', 'cn-hidden': 'Found a hidden group!', 'st-live': 'Called it like the stewards!', 'qs-win': 'Quali Shootout win!', 'qs-daily': 'Daily Shootout', 'st-daily': 'Daily Steward ruling', 'st-win': 'Matched the stewards!', 'duel-cn': 'Connections duel win', 'cn-daily': 'Daily Connections', 'cn-win': 'Connections solved!', 'wd-daily': 'Daily PaddockDle', 'gr-daily': 'Daily Grid', 'wd-win': 'Got the daily driver!', 'gr-win': 'Perfect 9/9 grid!', 'hl-daily': 'Daily Higher or Lower', 'pt-daily': 'Daily Pointless', 'pt-win': 'Pointless — 60 or under!', 'tq-daily': 'Daily Trivia', 'cp-daily': 'Daily Career Path', 'cp-win': 'Career Path in 3 or fewer!', 'tq-win': 'Trivia 8/10 or better!', 'hl-win': '8/10 or better!', 'duel-hl': 'Higher or Lower duel win', 'duel-pt': 'Pointless duel win', 'duel-tq': 'Trivia duel win', 'duel-cp': 'Career Path duel win', 'duel-wd': 'PaddockDle duel win', 'duel-gr': 'Grid duel win' }[kind] || 'Games';
+  const lbl = { rw: 'Race round reward', 'duel-wf': 'Who Finished Where? duel win', 'wf-daily': 'Daily Who Finished Where?', 'wf-win': 'Top 5 solved!', 'cn-hidden': 'Found a hidden group!', 'st-live': 'Called it like the stewards!', 'qs-win': 'Quali Shootout win!', 'qs-daily': 'Daily Shootout', 'st-daily': 'Daily Steward ruling', 'st-win': 'Matched the stewards!', 'duel-cn': 'Connections duel win', 'cn-daily': 'Daily Connections', 'cn-win': 'Connections solved!', 'wd-daily': 'Daily PaddockDle', 'gr-daily': 'Daily Grid', 'wd-win': 'Got the daily driver!', 'gr-win': 'Perfect 9/9 grid!', 'hl-daily': 'Daily Higher or Lower', 'pt-daily': 'Daily Pointless', 'pt-win': 'Pointless — 60 or under!', 'tq-daily': 'Daily Trivia', 'cp-daily': 'Daily Career Path', 'cp-win': 'Career Path in 3 or fewer!', 'tq-win': 'Trivia 8/10 or better!', 'hl-win': '8/10 or better!', 'duel-hl': 'Higher or Lower duel win', 'duel-pt': 'Pointless duel win', 'duel-tq': 'Trivia duel win', 'duel-cp': 'Career Path duel win', 'duel-wd': 'PaddockDle duel win', 'duel-gr': 'Grid duel win' }[kind] || 'Games';
   const el = document.createElement('div'); el.className = 'coin-pop'; const nOpen = [...document.querySelectorAll('.coin-pop')].reduce((a, e) => a + e.offsetHeight + 10, 0); if (nOpen) el.style.top = (84 + nOpen) + 'px';
   // IM$ first, then the Marbles roll in after it.
   el.innerHTML = im ? `<div class="cp-l"><span class="imc"></span><b>+${im} IM$</b></div><div class="cp-l two"><span class="mbc"></span><b>+${n.toLocaleString()} Marbles</b></div><small>${lbl}</small>` : `<span class="mbc" style="font-size:1.6rem"></span><div><b>+${n.toLocaleString()} Marbles</b><small>${lbl}</small></div>`; if (im) el.classList.add('cp2');
@@ -39772,7 +39782,7 @@ function _ckHuman() { return new Promise(done => { document.getElementById('ck-h
   o.addEventListener('click', e => { if (!e.isTrusted) return; if (e.target.closest('.ck-hux')) return end('stop'); const b = e.target.closest('[data-i]'); if (!b || Date.now() - at < 350) return; if (+b.dataset.i === right) return end('ok'); if (++miss >= 3) return end('fail'); draw(`Not that one. ${3 - miss} ${miss === 2 ? 'try' : 'tries'} left.`); });
   draw(); document.body.appendChild(o); }); }
 // Can this player buy a pack right now? c = their wallet (changed and saved here when a check is passed or failed).
-async function _ckGateOk(c, id) { const G = await _ckGuardLoad(), K = c.cards = c.cards || { inv: {} }, n = _ckToday(K);
+async function _ckGateOk(c, id) { if (_ckBusyElse(c)) { showToast(CK_ELSE, 'error'); return false; } const G = await _ckGuardLoad(), K = c.cards = c.cards || { inv: {} }, n = _ckToday(K);
   if (G.max > 0 && n + _ckSize(id) > G.max) { showToast(n >= G.max ? `That's all ${G.max} packs for today. You can open more after midnight.` : `Only ${G.max - n} left today, and this one counts as ${_ckSize(id)}.`, 'error'); return false; }
   if (K.wait > Date.now()) { const m = Math.ceil((K.wait - Date.now()) / 60e3); showToast(`Take a short break. You can open packs again in ${m} minute${m === 1 ? '' : 's'}.`, 'error'); return false; }
   if (window._ckRun || !(G.chk > 0) || (K.chk || 0) < G.chk) return true; // the Auto Opener is meant to run by itself, the daily limit covers it
@@ -39802,7 +39812,7 @@ window.ckBuy = async function(id, gi) { if (!_ckCan() || window._ckBusy) return;
     K.log = (K.log || []).concat([Object.assign({ t: Date.now(), p: id, f: P.im ? 0 : P.price }, P.im ? { im: P.im } : {}, window._ckRun ? { a: 1 } : {})]).slice(-300); } // pack spend log (for the book, like spin fees); a = opened by the Auto Opener
     const big = got.filter(x => (x.r >= CK_FEED_MIN || x.sp)); if (big.length) c.cardPulls = (c.cardPulls || []).concat(big.map(x => ({ k: x.k, n: x.n, r: x.r, t: Date.now(), p: id, by: _wdMe().name }))); if (big.length) c.cardPulls = _ckTrim(c.cardPulls); const og = await _ckOgNew(got), run = !!window._ckRun; if (run) _ckSesOpen(K, id, got);
     if (run && og.length) window._ogWait = (window._ogWait || []).concat(og);
-    await dbSet('coins', currentUser.userId, c); if (run) { if (got.some(x => x.sp)) await _coinFlush(); /* a special is saved straight away, not with the next batch */ } else if (og.length) _ckOgClaim(og, 'pack', true); _ckSetPill(c); if (!gift && P.im) _wlPut(c); window._ckFeed = null;
+    await dbSet('coins', currentUser.userId, c); if (run) { if (got.some(x => x.sp) || (((K.ses || {})[(window._ckRun || {}).sid] || {}).n === 1)) await _coinFlush(); /* a special is saved straight away, not with the next batch */ } else if (og.length) _ckOgClaim(og, 'pack', true); _ckSetPill(c); if (!gift && P.im) _wlPut(c); window._ckFeed = null;
     _ckReveal(id, got, gift);
   } catch (e) { console.error(e); showToast('Couldn\'t open the pack — nothing was charged if your balance is unchanged.', 'error'); }
   window._ckBusy = false; };
@@ -39834,7 +39844,7 @@ window.ckAutoBuy = async function() { const c = await _betLoadCoins(currentUser.
     showToast('⚡ Auto Opener bought! Flip “Auto” on any pack to use it.', 'success'); _ckRender(); }, 'Buy'); };
 window.ckAutoCfg = async function(f, v) { const c = await _betLoadCoins(currentUser.userId); c.cards = c.cards || {}; c.cards.autoCfg = Object.assign(_ckAutoCfg(c), { [f]: v }); await dbSet('coins', currentUser.userId, { cards: c.cards }); window._ckCoinsC = c; _ckRender(); };
 // Buy button: Auto on → start auto-opening that pack; off → open one normally.
-window.ckBuyGo = async function(id) { if (!_ckAutoOnFor(id)) return ckBuy(id); const c = await _betLoadCoins(currentUser.userId); if (!_ckAutoOwned(c)) return ckBuy(id); const AC = _ckAutoCfg(c);
+window.ckBuyGo = async function(id) { if (!_ckAutoOnFor(id)) return ckBuy(id); const c = await _betLoadCoins(currentUser.userId); if (!_ckAutoOwned(c)) return ckBuy(id); if (_ckBusyElse(c)) return showToast(CK_ELSE, 'error'); const AC = _ckAutoCfg(c);
   window._coinMem = null; window._coinBase = null; window._coinPend = 0; // start the run from a fresh read
   window._ckRun = { id, sid: Date.now().toString(36), left: Infinity, done: 0, cfg: AC, step: 0, show: true, spent: 0, sold: 0, soldN: 0, kept: [], all: 0 }; _ckRunBar(); _ckRunNext(); };
 // Which cards in this pack to sell, by the player's rules.
@@ -39858,6 +39868,10 @@ function _ckSesEnd(R, why) { if (!R || !R.sid || _ckSesFin[R.sid]) return; _ckSe
 const _ckSesList = k => { try { return JSON.parse(localStorage.getItem(k) || '[]') || []; } catch (e) { return []; } }, _ckSesSeen = () => _ckSesList('ckSesSeen');
 // stop = finished properly, cut = the browser closed on it, live = another device is probably still running it.
 function _ckSesState(i, S) { return S.e || _ckSesFin[i] ? 'stop' : !_ckSesList('ckSesMine').includes(i) && Date.now() - (S.u || 0) < 180000 ? 'live' : 'cut'; }
+// Is an Auto Opener spending this wallet somewhere else right now (another tab or device)? Each one checks its own copy of the
+// balance, so two at once could spend the same Marbles twice and leave the wallet below zero.
+const _ckBusyElse = c => !window._ckRun && Object.entries((((c || {}).cards || {}).ses) || {}).some(([i, S]) => !S.e && !_ckSesFin[i] && Date.now() - (S.u || 0) < 90e3);
+const CK_ELSE = 'Your Auto Opener is still running in another tab or on another device. Stop it there, or wait a minute and a half.';
 const _ckSesNew = K => Object.entries((K && K.ses) || {}).filter(([i, S]) => _ckSesState(i, S) === 'cut' && !_ckSesSeen().includes(i)).length;
 function _ckSesTab(K, pool) { const L = Object.entries((K && K.ses) || {}).sort((a, b) => b[1].t - a[1].t); if (!L.length) return `<div class="ck-empty">No sessions yet. Start the Auto Opener on any pack and it shows up here, even if your browser closes halfway through.</div>`;
   const seen = _ckSesSeen(), cut = L.filter(([i, S]) => _ckSesState(i, S) === 'cut').map(([i]) => i), fresh = cut.filter(i => !seen.includes(i)); if (fresh.length) try { localStorage.setItem('ckSesSeen', JSON.stringify(seen.concat(fresh).slice(-30))); } catch (e) {}
@@ -41126,7 +41140,7 @@ async function _trAll(force) { if (!force && window._trC && _now() - window._trC
   window._trC = { at: _now(), list }; return list; }
 // Can this wallet pay this side of a trade? (locked cards keep 1 copy, CTC cards never move)
 function _trShort(c, side, pool) { const inv = _ckInv(c), LK = (c.cards && c.cards.lock) || {};
-  if ((side.ims || 0) > (c.mb || 0)) return 'not enough Marbles';
+  if ((side.ims || 0) > (c.mb || 0)) return 'not enough Marbles'; if (side.ims > 0 && _myCoinsId(c.userId) && _ckBusyElse(c)) return 'your Auto Opener is still running somewhere else';
   { const have = _trPk(c); for (const [p, n] of Object.entries(side.packs || {})) if ((have[p] || 0) < n) return `not enough unopened ${(CK_PACKS[p] || {}).n || 'packs'}`; }
   for (const [k, n] of Object.entries(side.cards || {})) { const card = pool.by[k]; if (!card) return 'a card that no longer exists'; if (!_trCan(card)) return 'a CTC card (can\'t be traded)';
     if ((inv[k] || 0) - (LK[k] ? 1 : 0) < n) return `not enough copies of ${card.n}${LK[k] ? ' (locked cards keep 1)' : ''}`; }
@@ -42362,7 +42376,7 @@ async function renderGridGame(el) {
     } else g = _grBuild(pool, seed);
     st = g ? { ...g, day: _wdDayKey(), salt: _wdSalt(), cells: {}, lives, wrong: 0, done: false, won: false } : null; if (st) _grSave(st, mode);
   }
-  if (!st) { el.innerHTML = '<div class="alert alert-warning">Not enough driver data to make a grid yet — an admin needs to run Build PaddockDle Data From .db.</div>'; return; }
+  if (!st) { el.innerHTML = '<div class="wd-wrap"><div class="wd-top"><button class="wd-back" onclick="openGame(\'hub\')" title="Back to Games">←</button></div><div class="alert alert-warning">Not enough driver data to make a grid yet — an admin needs to run Build PaddockDle Data From .db.</div></div>'; return; }
   window._grSt = st;
   const R = st.rows.map(id => byId[id]), K = st.cols.map(id => byId[id]);
   const head = (c) => `<div class="gr-h"><div class="gr-ico">${c.icon}</div><b>${esc(c.label)}</b></div>`;
