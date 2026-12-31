@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>IMS Fantasy</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0a0a0f">
@@ -29,6 +29,8 @@
 
   /* Branded IMS scrollbar — gradient thumb in the logo's blue→purple→red, with a soft glow and a
      subtle grip. Firefox gets the thin themed version; WebKit/Chromium gets the full treatment. */
+  /* no pinch or double tap zoom on phones */
+  @media(hover:none){html,body{touch-action:pan-x pan-y}}
   html{scrollbar-width:thin;scrollbar-color:#5A5EC9 transparent;}
   ::-webkit-scrollbar{width:14px;height:14px;}
   ::-webkit-scrollbar-track{background:linear-gradient(180deg,rgba(90,94,201,0.05),rgba(0,0,0,0.15));border-radius:10px;}
@@ -2618,6 +2620,11 @@ body{--np-au:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 .alert-success{background:rgba(46,204,113,.1);border-color:rgba(46,204,113,.28);color:#6be5a0}.alert-error{background:rgba(255,62,94,.1);border-color:rgba(255,62,94,.3);color:#ff8b9e}.alert-info{background:rgba(110,140,255,.1);border-color:rgba(110,140,255,.28);color:#a9bbff}.alert-warning{background:rgba(255,200,0,.08);border-color:rgba(255,200,0,.28);color:#f3d06a}
 @media(prefers-reduced-motion:reduce){.toast,.toast *,.modal-overlay,.modal-overlay>.modal,#confirm-overlay,#confirm-overlay .cf-box,.pop-ov,.pop-ov>div{animation:none!important}}
 </style>
+<script>
+// iPhones ignore user-scalable=no, so block the pinch itself. Double tap is handled by touch-action.
+['gesturestart', 'gesturechange', 'gestureend'].forEach(n => document.addEventListener(n, e => e.preventDefault(), { passive: false }));
+document.addEventListener('touchmove', e => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false });
+</script>
 </head>
 <body>
 
