@@ -18660,8 +18660,7 @@ async function renderLeaderboard() {
       { i: 2, cls: '',      m: 'linear-gradient(135deg,#f0b27a,#a45f2d)', g: 'rgba(205,127,50,0.16)',  b: 'rgba(205,127,50,0.40)' }
     ];
     const initialsOf = (s) => (s||'?').split(/[\s_.\-]+/).map(w=>(w.match(/[a-zA-Z0-9]/)||[''])[0]).join('').slice(0,2).toUpperCase() || '?';
-    const noPts = !isValueMode && !ranked.some(t => t.total); // before the first results nobody's first: no podium, no positions
-    const podiumHtml = ranked.length >= 3 && !noPts ? '<div class="lbp-wrap hx-rv" data-k="lbpod">' + podiumCfg.map(cfg => {
+    const podiumHtml = ranked.length >= 3 ? '<div class="lbp-wrap hx-rv" data-k="lbpod">' + podiumCfg.map(cfg => {
       const t = ranked[cfg.i];
       if (!t) return '<div></div>';
       const isMe = currentUser && t.userId === currentUser.userId;
@@ -18727,7 +18726,7 @@ async function renderLeaderboard() {
       // Fan Zone pledgers wear their constructor colour on the row edge and progress bar.
       const fzEdge = fzCols ? ';--fz:'+fzCols[0]+';box-shadow:inset 3px 0 0 '+fzCols[0]+';background:linear-gradient(120deg,'+fzCols[0]+'55 0%,'+fzCols[0]+'33 45%,'+fzCols[0]+'1f 100%),var(--surface2)'+(isMe?'':';border-color:'+fzCols[0]+'55') : '';
       return '<div class="lb-row lbr'+(isMe?' me':'')+'" style="cursor:pointer'+fzEdge+'" onclick="openPlayerProfile(\''+t.userId+'\')">'
-        +'<div class="lbr-rank">'+(noPts?'-':i+1)+'</div>'
+        +'<div class="lbr-rank">'+(i+1)+'</div>'
         +(!isValueMode?deltaHtml(t.userId):'')
         +initialsAvatar(t.teamName, 36, 'border-radius:11px;flex-shrink:0;'+(fzCols?'box-shadow:0 0 0 2px '+fzCols[0]+',0 0 12px '+fzCols[1]+';':''), fzCols, t.discordAvatar)
         +'<div class="lbr-main"><div class="lbr-name"><b>'+_tmT(t)+'</b>'+fanZoneChip(t)+(isMe?' <span class="lbx-you">YOU</span>':'')+'<span class="lbr-chips-pc">'+capName+chipBadges+(trophies?' <span style="margin-left:2px">'+trophies+'</span>':'')+'</span></div>'
@@ -18737,7 +18736,7 @@ async function renderLeaderboard() {
         +'</div>'
         +'<div class="lbr-pts">'+valueStr+(label?'<small>PTS</small>':'')+'</div></div>';
     }
-    const rowsStart = ranked.length >= 3 && !noPts ? 3 : 0;
+    const rowsStart = ranked.length >= 3 ? 3 : 0;
     const top10 = ranked.slice(rowsStart,10).map((t,i)=>buildRow(t,i+rowsStart)).join('');
     const rest = ranked.slice(10).map((t,i)=>buildRow(t,i+10)).join('');
     const metricToggle = '';
@@ -18788,11 +18787,11 @@ async function renderLeaderboard() {
         const ahead = myIdx > 0 ? ranked[myIdx-1] : null;
         const toNext = ahead ? Math.round(((ahead.total||0) - (me.total||0)) * 10) / 10 : 0;
         meStrip = `<div class="lbx-me hx-rv" data-k="lbme" onclick="openPlayerProfile('${me.userId}')">
-          <div class="lbx-me-stat"><span class="lbx-lbl">Your position</span><span class="lbx-me-pos">${noPts?'-':'P'+(myIdx+1)}<span style="font-size:.95rem;color:var(--muted)"> / ${ranked.length}</span></span></div>
+          <div class="lbx-me-stat"><span class="lbx-lbl">Your position</span><span class="lbx-me-pos">P${myIdx+1}<span style="font-size:.95rem;color:var(--muted)"> / ${ranked.length}</span></span></div>
           <div style="width:1px;align-self:stretch;background:rgba(255,255,255,0.08)"></div>
           <div class="lbx-me-stat"><span class="lbx-lbl">${isValueMode?'Value':'Points'}</span><span class="lbx-me-val" style="color:var(--gold)">${fmt(me.total||0)}</span></div>
-          <div class="lbx-me-stat"><span class="lbx-lbl">${noPts?'Gap':myIdx===0?'Lead':'To leader'}</span><span class="lbx-me-val" style="color:${myIdx===0?'#4ade80':'var(--text)'}">${noPts?'Level':myIdx===0?(ranked[1]?'+'+fmt(Math.round(((me.total||0)-(ranked[1].total||0))*10)/10):'—'):(gap>0?'−'+fmt(gap):'Level')}</span></div>
-          ${ahead&&!noPts?`<div class="lbx-me-stat"><span class="lbx-lbl">To P${myIdx}</span><span class="lbx-me-val">${toNext>0?'−'+fmt(toNext):'Level'}</span></div>`:''}
+          <div class="lbx-me-stat"><span class="lbx-lbl">${myIdx===0?'Lead':'To leader'}</span><span class="lbx-me-val" style="color:${myIdx===0?'#4ade80':'var(--text)'}">${myIdx===0?(ranked[1]?'+'+fmt(Math.round(((me.total||0)-(ranked[1].total||0))*10)/10):'—'):(gap>0?'−'+fmt(gap):'Level')}</span></div>
+          ${ahead?`<div class="lbx-me-stat"><span class="lbx-lbl">To P${myIdx}</span><span class="lbx-me-val">${toNext>0?'−'+fmt(toNext):'Level'}</span></div>`:''}
           ${!isValueMode?`<div style="margin-left:auto">${deltaHtml(me.userId)}</div>`:''}
         </div>`;
       }
@@ -39707,7 +39706,7 @@ async function _ckPackGuard() { document.querySelectorAll('#toast-stack .toast')
   try { const sd = await dbGet('settings', 'ckSpecials'); if (JSON.stringify((sd && sd.value && sd.value.list) || []) !== window._ckSpSig) window._ckPoolC = null; } catch (e) {} return true; }
 // New-version check. APP_BUILD is stamped on every commit (git pre-commit hook). Any device running a newer build records it in
 // settings/appBuild; a device whose own build is older than that number knows it's out of date. Only a real newer build can trigger it.
-const APP_BUILD = 1798835258;
+const APP_BUILD = 1798836074;
 window._appUpd = window._appUpd || { pending: false };
 async function _appVerCheck() { try { const d = await dbGet('settings', 'appBuild'), live = +((d && d.value) || 0);
     if (APP_BUILD > live) { await dbSet('settings', 'appBuild', { value: APP_BUILD }); return; }
