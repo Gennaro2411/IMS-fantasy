@@ -47,6 +47,18 @@ async function putCol(col, docs) {
   return Date.now().toString(36);       // new version → new URL in the app, so old copies are never reused
 }
 
+// ===== Login: checks passwords here so the app never sees them (see auth.js) =====
+const { onRequest } = require('firebase-functions/v2/https');
+const _login = require('./auth')(db);
+exports.imsAuth = onRequest({ region: 'europe-west2', cors: true, invoker: 'public', memory: '1GiB', timeoutSeconds: 300, maxInstances: 5, concurrency: 20 }, async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  if (req.method !== 'POST') return res.status(405).json({ ok: false, why: 'bad' });
+  // Google adds the real address last; anything before it can be made up by the sender.
+  const ip = String(req.get('x-forwarded-for') || req.ip || '').split(',').map(x => x.trim()).filter(Boolean).pop() || '?';
+  const [code, out] = await _login.handle(req.body, ip);
+  res.status(code).json(out);
+});
+
 exports.imsSnapshot = onSchedule({ schedule: 'every 1 minutes', region: 'europe-west2', timeoutSeconds: 240, memory: '512MiB', maxInstances: 1, retryCount: 0 }, async () => {
   const meta = (await readFile('snap/meta.json')) || { v: {}, full: 0 };
   meta.v = meta.v || {};

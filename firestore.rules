@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // _auth holds the passwords. Nobody can read or change it from a browser; only the imsAuth function can.
+    // Everything else is still open (part 2 locks that down once the database knows who is logged in).
+    match /{col}/{rest=**} {
+      allow read, write: if col != '_auth';
+    }
+  }
+}
