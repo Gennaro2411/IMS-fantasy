@@ -25,6 +25,9 @@ self.addEventListener('activate', event => {
 
 // Fetch — network first, fall back to cache
 self.addEventListener('fetch', event => {
+  // Only pages and files get saved. Logins and other things being sent go straight through.
+  if (event.request.method !== 'GET') return;
+
   // Don't intercept Firebase or Google API calls
   if (event.request.url.includes('firestore.googleapis.com') ||
       event.request.url.includes('script.google.com') ||

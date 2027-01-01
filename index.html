@@ -2776,7 +2776,7 @@ try { fillF1Cars(); } catch (e) {}
     <li>Go to <a href="https://console.firebase.google.com" target="_blank">console.firebase.google.com</a> → <strong>Create a project</strong> (disable Analytics, not needed)</li>
     <li>In your project: <strong>Firestore Database</strong> → <strong>Create database</strong> → <strong>Start in test mode</strong> → pick any location → Enable</li>
     <li>Click <strong>⚙️ Project settings</strong> → <strong>Your apps</strong> → <strong>&lt;/&gt; Web</strong> icon → register app → copy the <code>firebaseConfig</code> object</li>
-    <li>In this app: <strong>Admin</strong> (password: admin123) → <strong>Firebase Config</strong> tab → paste your config → Save &amp; Connect</li>
+    <li>In this app: <strong>Admin</strong> → <strong>Firebase Config</strong> tab → paste your config → Save &amp; Connect</li>
     <li>Once connected on your device, everyone who opens the link will share the same data automatically</li>
   </ol>
   <button class="btn btn-gold btn-sm" style="margin-top:8px" onclick="document.getElementById('setup-banner').style.display='none'">Dismiss</button>
@@ -6354,9 +6354,16 @@ body.ck-lock>header,body.ck-lock>main,body.ck-lock #mobile-nav{visibility:hidden
       </div>
       <div class="card">
         <div class="card-title"><div class="dot"></div>Change Admin Password</div>
-        <div class="form-group"><label>New Password</label><input type="password" id="new-admin-pw" placeholder="Min 8 characters"></div>
+        <div class="form-group"><label>Current Password</label><input type="password" id="cur-admin-pw" autocomplete="off"></div>
+        <div class="form-group"><label>New Password</label><input type="password" id="new-admin-pw" autocomplete="new-password" placeholder="Min 8 characters"></div>
         <button class="btn btn-secondary" onclick="changeAdminPw()">Update Password</button>
         <div id="pw-change-msg" style="margin-top:10px"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><div class="dot"></div>Move Passwords</div>
+        <p class="text-muted" style="font-size:.8rem;margin-bottom:12px">Takes everyone's saved password out of the open database and puts it where only the login function can read it. Nobody has to change theirs. Only needs doing once.</p>
+        <button class="btn btn-primary" onclick="movePasswords()">Move Passwords</button>
+        <div id="pw-move-msg" style="margin-top:10px"></div>
       </div>
       <div class="card">
         <div class="card-title"><div class="dot"></div>Season Archive</div>
@@ -6419,16 +6426,6 @@ body.ck-lock>header,body.ck-lock>main,body.ck-lock #mobile-nav{visibility:hidden
           <button class="btn btn-secondary" onclick="setBreakWeek(false)">🟢 Off</button>
           <button class="btn" style="background:#1a0a2a;color:#ce93d8;border:1px solid #9b59b6;" onclick="setBreakWeek(true)">🌿 Break Week</button>
         </div>
-      </div>
-      <div class="card">
-        <div class="card-title"><div class="dot"></div>🤖 AI Race Preview</div>
-        <p class="text-muted" style="font-size:.8rem;margin-bottom:12px">Add your Anthropic API key to enable AI-generated race previews on the Predictions page. Get one at <a href="https://console.anthropic.com" target="_blank" style="color:var(--gold)">console.anthropic.com</a></p>
-        <div class="form-group">
-          <label>Anthropic API Key</label>
-          <input type="password" id="anthropic-key-input" placeholder="sk-ant-..." style="font-family:monospace">
-        </div>
-        <button class="btn btn-primary" onclick="saveAnthropicKey()">Save Key</button>
-        <div id="anthropic-key-msg" style="margin-top:8px"></div>
       </div>
       <div class="card">
         <div class="card-title"><div class="dot"></div>New Season</div>
@@ -9594,45 +9591,34 @@ function lockoutMsg(retryInMs) {
   return '<div class="alert alert-error">🔒 Too many failed attempts. Try again in ' + formatRetry(retryInMs) + '.</div>';
 }
 
-// ===== PASSWORD HASHING =====
-// Salted SHA-256. Each account gets a random 16-byte salt, so two people with the same
-// password no longer share a hash and precomputed (rainbow table) lookups don't work.
-// Stored format: "s1$<saltHex>$<hashHex>". Legacy unsalted hashes (bare 64-char hex) are
-// still accepted at login and silently upgraded to the salted format on success, so no
-// existing account is locked out and nobody has to reset anything.
+// ===== PASSWORDS =====
+// The app never sees saved passwords. It sends what was typed to the imsAuth function, which answers yes or no.
 const PW_MIN_LENGTH = 8;
-
-function _bytesToHex(bytes) {
-  return Array.from(bytes).map(b => b.toString(16).padStart(2,'0')).join('');
+const AUTH_URL = 'https://europe-west2-fantasy-ims.cloudfunctions.net/imsAuth';
+async function _authAsk(a, body) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), a === 'move' ? 300000 : 25000);
+  try {
+    const r = await fetch(AUTH_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ a, ...body }), signal: c.signal });
+    const d = await r.json(); if (!d || typeof d.ok !== 'boolean') throw 0; return d;
+  } catch (e) { return { ok: false, why: 'offline' }; } finally { clearTimeout(t); }
 }
-async function _sha256Hex(str) {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-  return _bytesToHex(new Uint8Array(buf));
+// What to tell somebody when it says no.
+function _authMsg(d, what) {
+  const M = { offline: 'Could not connect. Check your internet and try again.', error: 'Something went wrong on our side. Try again in a minute.', gone: 'This account no longer exists.',
+    short: 'Password must be at least ' + PW_MIN_LENGTH + ' characters.', long: 'That password is too long.', haspw: 'This account already has a password. Go back and log in with it.',
+    discord: 'This account logs in with Discord, so it doesn\'t have a password. Ask an admin if you want one.', noadmin: 'No admin password has been set.' };
+  if (d.why === 'blocked') return lockoutMsg(d.retry || 60000);
+  if (d.why === 'wrong') return '<div class="alert alert-error">' + (what || 'Incorrect password') + '.' + (d.left > 0 ? ' ' + d.left + ' attempt' + (d.left !== 1 ? 's' : '') + ' remaining.' : d.left === 0 ? ' That was your last try for 15 minutes.' : '') + '</div>';
+  return '<div class="alert alert-error">' + (M[d.why] || M.error) + '</div>';
 }
-// Legacy (unsalted) hash — kept only so old stored hashes can still be verified
-async function hashPasswordLegacy(password) {
-  return _sha256Hex(password);
-}
-// Create a NEW salted hash for storing
-async function hashPassword(password) {
-  const salt = _bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
-  const hash = await _sha256Hex(salt + password);
-  return 's1$' + salt + '$' + hash;
-}
-// Verify a password against a stored hash of either format
-async function verifyPassword(password, stored) {
-  if (!stored) return false;
-  if (typeof stored === 'string' && stored.startsWith('s1$')) {
-    const parts = stored.split('$');
-    if (parts.length !== 3) return false;
-    return (await _sha256Hex(parts[1] + password)) === parts[2];
-  }
-  // Legacy unsalted hash
-  return (await hashPasswordLegacy(password)) === stored;
-}
-function isLegacyHash(stored) {
-  return typeof stored === 'string' && !stored.startsWith('s1$');
-}
+const _authWait = '<div class="alert alert-info">⏳ Checking…</div>';
+let _authBusy = false; // one at a time, so a double tap doesn't use up two attempts
+async function _authRun(msg, f) { if (_authBusy) return; _authBusy = true; if (msg) msg.innerHTML = _authWait; try { await f(); } finally { _authBusy = false; } }
+// Asks for the admin password in a box that hides what's typed.
+function _askAdminPw(why) { return new Promise(done => { const o = document.createElement('div'); o.className = 'modal-overlay'; o.id = 'ask-adm'; o.style.zIndex = 100010; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Admin password');
+  o.innerHTML = '<form class="modal" style="max-width:380px"><h3 style="margin:0 0 8px">Admin password</h3><p class="text-muted" style="font-size:.85rem;margin:0 0 12px"></p><div class="form-group"><input type="password" autocomplete="off" aria-label="Admin password"></div><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Continue</button></div></form>';
+  o.querySelector('p').textContent = why; const end = v => { o.remove(); done(v); }; o.querySelector('[type=button]').onclick = () => end(null); o.querySelector('form').onsubmit = e => { e.preventDefault(); const v = o.querySelector('input').value; if (v) end(v); };
+  o.addEventListener('keydown', e => { if (e.key === 'Escape') end(null); }); document.body.append(o); o.querySelector('input').focus(); }); }
 
 let _loginTeamDoc = null;
 
@@ -9658,14 +9644,6 @@ function loginReset() {
   showLoginStep('username');
 }
 
-// The public copies of the teams don't carry passwords, so anything that checks one reads the team itself from the database.
-// Throws if it can't be read: a failed read must never look like an account with no password yet.
-async function _teamLive(team) {
-  dbGet._lastFailed = false;
-  const d = await dbGet('teams', team.id);
-  if (!d) { dbGet.readFailed(); throw new Error('Could not read that account'); }
-  return { ...team, ...d, passwordHash: d.passwordHash || null };
-}
 window.loginCheckUsername = async function() {
   const username = document.getElementById('login-username').value.trim();
   const msg = document.getElementById('login-msg-username');
@@ -9678,68 +9656,48 @@ window.loginCheckUsername = async function() {
     msg.innerHTML='<div class="alert alert-error">❌ Could not connect. Check your internet and try again.</div>';
     return;
   }
-  let team = teams.find(t => t.playerName.toLowerCase() === username.toLowerCase());
-  if (team) try { team = await _teamLive(team); } catch(e) {
-    msg.innerHTML='<div class="alert alert-error">❌ Could not connect. Check your internet and try again.</div>';
-    return;
-  }
+  const team = teams.find(t => t.playerName.toLowerCase() === username.toLowerCase());
   if (!team) {
     _loginTeamDoc = null;
     document.getElementById('login-name-display').textContent = username;
     msg.innerHTML = '';
     showLoginStep('register');
-  } else if (!team.passwordHash) {
-    _loginTeamDoc = team;
-    document.getElementById('login-name-display').textContent = team.playerName;
-    msg.innerHTML = '';
-    showLoginStep('setpassword');
-  } else {
-    _loginTeamDoc = team;
-    document.getElementById('login-name-display').textContent = team.playerName;
-    msg.innerHTML = '';
-    showLoginStep('password');
+    return;
   }
+  const d = await _authAsk('state', { id: team.id });
+  if (!d.ok) { msg.innerHTML = _authMsg(d); return; }
+  if (d.state === 'discord') { msg.innerHTML = '<div class="alert alert-info">This account logs in with Discord. Use the Discord button to get in.</div>'; return; }
+  _loginTeamDoc = team;
+  document.getElementById('login-name-display').textContent = team.playerName;
+  msg.innerHTML = '';
+  showLoginStep(d.state);
 };
 
 window.loginSubmitPassword = async function() {
   const password = document.getElementById('login-password').value;
   const msg = document.getElementById('login-msg-password');
-  const identity = (_loginTeamDoc && _loginTeamDoc.playerName) || 'unknown';
-  const rate = checkLoginRate(identity);
-  if (rate.blocked) { msg.innerHTML = lockoutMsg(rate.retryInMs); return; }
+  if (!_loginTeamDoc) return loginReset();
   if (!password) { msg.innerHTML='<div class="alert alert-error">Enter your password.</div>'; return; }
-  const ok = await verifyPassword(password, _loginTeamDoc.passwordHash);
-  if (!ok) {
-    recordFailedLogin(identity);
-    const after = checkLoginRate(identity);
-    msg.innerHTML = after.remaining > 0
-      ? '<div class="alert alert-error">❌ Incorrect password. ' + after.remaining + ' attempt' + (after.remaining !== 1 ? 's' : '') + ' remaining.</div>'
-      : lockoutMsg(after.retryInMs);
-    return;
-  }
-  clearLoginAttempts(identity);
-  // Silently upgrade an old unsalted hash to the salted format now that we know the password
-  if (isLegacyHash(_loginTeamDoc.passwordHash)) {
-    try {
-      const upgraded = await hashPassword(password);
-      await dbSet('teams', _loginTeamDoc.id, { ..._loginTeamDoc, passwordHash: upgraded });
-      _loginTeamDoc.passwordHash = upgraded;
-    } catch(e) { /* non-fatal — they're logged in either way */ }
-  }
-  completeLogin(_loginTeamDoc);
+  await _authRun(msg, async () => {
+    const team = _loginTeamDoc, d = await _authAsk('login', { id: team.id, pw: password });
+    if (d.ok) { msg.innerHTML = ''; completeLogin(team); return; }
+    if (d.why === 'nopw') { msg.innerHTML = ''; showLoginStep(d.state === 'setpassword' ? 'setpassword' : 'username'); return; }
+    msg.innerHTML = _authMsg(d);
+  });
 };
 
 window.loginSetPassword = async function() {
   const pw = document.getElementById('login-newpassword').value;
   const pw2 = document.getElementById('login-confirmpassword').value;
   const msg = document.getElementById('login-msg-setpassword');
+  if (!_loginTeamDoc) return loginReset();
   if (!pw) { msg.innerHTML='<div class="alert alert-error">Enter a password.</div>'; return; }
   if (pw !== pw2) { msg.innerHTML='<div class="alert alert-error">Passwords do not match.</div>'; return; }
   if (pw.length < PW_MIN_LENGTH) { msg.innerHTML='<div class="alert alert-error">Password must be at least ' + PW_MIN_LENGTH + ' characters.</div>'; return; }
-  const hash = await hashPassword(pw);
-  await dbSet('teams', _loginTeamDoc.id, {..._loginTeamDoc, passwordHash: hash});
-  _loginTeamDoc.passwordHash = hash;
-  completeLogin(_loginTeamDoc);
+  await _authRun(msg, async () => {
+    const team = _loginTeamDoc, d = await _authAsk('first', { id: team.id, pw });
+    if (d.ok) { msg.innerHTML = ''; completeLogin(team); } else msg.innerHTML = _authMsg(d);
+  });
 };
 
 // ===== DISCORD AUTH HANDLER =====
@@ -9861,12 +9819,11 @@ window.loginRegister = async function() {
   if (teams.find(t => t.playerName.toLowerCase() === username.toLowerCase())) {
     msg.innerHTML='<div class="alert alert-error">Username already taken.</div>'; return;
   }
-  const hash = pw ? await hashPassword(pw) : null;
   const userId = 'user_' + Date.now() + '_' + Math.random().toString(36).slice(2);
   const discord = window._pendingDiscord || {};
   const newTeam = {
     userId, playerName: username, teamName, selections: {}, budget: STARTING_BUDGET,
-    freeTransfers: 8, passwordHash: hash, createdAt: Date.now(),
+    freeTransfers: 8, createdAt: Date.now(),
     discordId: discord.discordId || null,
     discordUsername: discord.discordUsername || null,
     discordAvatar: discord.discordAvatar || null
@@ -9874,6 +9831,8 @@ window.loginRegister = async function() {
   window._pendingDiscord = null;
   const ref = await dbAdd('teams', newTeam);
   newTeam.id = ref;
+  // Save their password. If that doesn't go through, the account is fine and they're asked to choose one next time.
+  if (pw) { let d = await _authAsk('first', { id: ref, pw }); if (!d.ok && d.why !== 'haspw') d = await _authAsk('first', { id: ref, pw }); if (!d.ok && d.why !== 'haspw') setTimeout(() => showToast('Your account is made, but the password didn\'t save. Set it again in Settings.', 'error'), 2500); }
   completeLogin(newTeam, true);
   window._myTeamDocId = ref;
   try { localStorage.setItem('imsMyTeamDocId', ref); } catch(e){}
@@ -11137,33 +11096,16 @@ window.saveSettingsProfile = async function() {
 };
 window.settingsChangePw = async function() {
   const msg = document.getElementById('set-pw-msg');
-  let team = window._settingsTeam;
+  const team = window._settingsTeam;
   if (!team) { msg.innerHTML = '<div class="alert alert-error">No team found for your account.</div>'; return; }
   const cur = document.getElementById('set-pw-current').value;
   const nw = document.getElementById('set-pw-new').value;
   const cf = document.getElementById('set-pw-confirm').value;
   if (!nw || nw.length < PW_MIN_LENGTH) { msg.innerHTML = '<div class="alert alert-error">New password must be at least ' + PW_MIN_LENGTH + ' characters.</div>'; return; }
   if (nw !== cf) { msg.innerHTML = '<div class="alert alert-error">New passwords do not match.</div>'; return; }
-  try { team = await _teamLive(team); } catch(e) { msg.innerHTML = '<div class="alert alert-error">Could not connect. Check your internet and try again.</div>'; return; }
-  if (team.passwordHash) {
-    // Same 5-per-15-min limit on verifying the current password, keyed separately from login
-    const pwIdentity = '__pwchange__' + (team.playerName || team.id || '');
-    const rate = checkLoginRate(pwIdentity);
-    if (rate.blocked) { msg.innerHTML = lockoutMsg(rate.retryInMs); return; }
-    const curOk = await verifyPassword(cur, team.passwordHash);
-    if (!curOk) {
-      recordFailedLogin(pwIdentity);
-      const after = checkLoginRate(pwIdentity);
-      msg.innerHTML = after.remaining > 0
-        ? '<div class="alert alert-error">Current password is incorrect. ' + after.remaining + ' attempt' + (after.remaining !== 1 ? 's' : '') + ' remaining.</div>'
-        : lockoutMsg(after.retryInMs);
-      return;
-    }
-    clearLoginAttempts(pwIdentity);
-  }
-  const newHash = await hashPassword(nw);
-  await dbSet('teams', team.id, { ...team, passwordHash: newHash });
-  window._settingsTeam = { ...team, passwordHash: newHash };
+  if (_authBusy) return; _authBusy = true; msg.innerHTML = _authWait;
+  const d = await _authAsk('change', { id: team.id, cur, pw: nw }); _authBusy = false;
+  if (!d.ok) { msg.innerHTML = _authMsg(d, 'Current password is incorrect'); return; }
   ['set-pw-current','set-pw-new','set-pw-confirm'].forEach(id => document.getElementById(id).value = '');
   msg.innerHTML = '<div class="alert alert-success">✔ Password changed.</div>';
   setTimeout(()=>msg.innerHTML='',2500);
@@ -11228,7 +11170,9 @@ window.adminResetPlayerPassword = async function() {
   const teams = await dbGetAll('teams');
   const team = teams.find(t => t.playerName.toLowerCase() === name);
   if (!team) { msg.innerHTML='<div class="alert alert-error">Player not found.</div>'; return; }
-  await dbSet('teams', team.id, {...team, passwordHash: null});
+  const apw = await _askAdminPw(`To reset ${team.playerName}'s password.`); if (!apw) return;
+  msg.innerHTML = _authWait; const d = await _authAsk('reset', { admin: apw, id: team.id });
+  if (!d.ok) { msg.innerHTML = _authMsg(d, 'Incorrect admin password'); return; }
   msg.innerHTML=`<div class="alert alert-success">✔ Password reset for ${esc(team.playerName)}. They'll be asked to set a new one next login.</div>`;
   setTimeout(()=>msg.innerHTML='', 4000);
 };
@@ -11281,8 +11225,6 @@ window.saveFirebaseConfig = async function() {
 async function ensureDefaults() {
   // Only seed defaults when the read SUCCEEDED and the doc truly doesn't exist — a failed or
   // blipped read returns null, and seeding then would overwrite the real password / season.
-  const pw = await dbGet('settings','adminPassword');
-  if (!pw && !dbGet.readFailed()) await dbSet('settings','adminPassword',{value:'admin123'});
   // IMPORTANT: only seed teamsLocked when the read SUCCEEDS and the doc genuinely doesn't exist.
   // Previously any failed read returned null and this wrote {value:false} — silently unlocking
   // every team after a transient network blip on startup.
@@ -19240,29 +19182,16 @@ async function renderAdmin() {
 window.adminLogin = async function() {
   const pw = document.getElementById('admin-pw-input').value;
   const errEl = document.getElementById('admin-login-error');
-  const rate = checkLoginRate('__admin__');
-  if (rate.blocked) {
-    errEl.style.display='block';
-    errEl.textContent='🔒 Too many failed attempts. Try again in ' + formatRetry(rate.retryInMs) + '.';
-    return;
-  }
-  let correct = false;
-  if (!PROJECT_ID) {
-    correct = pw === (localStorage.getItem('imsAdminPw')||'admin123');
-  } else {
-    const stored = await dbGet('settings','adminPassword');
-    correct = stored && stored.value===pw;
-  }
-  if (correct) { clearLoginAttempts('__admin__'); try { localStorage.setItem('imsAdminDevice', '1'); } catch (e) {} adminLoggedIn=true;
-    if (currentUser) { try { await window._adminGrantMe(true); } catch (e) { console.warn('admin grant failed', e); } } if (window.revealAdminEntry) revealAdminEntry(); errEl.style.display='none'; renderAdmin(); }
-  else {
-    recordFailedLogin('__admin__');
-    const after = checkLoginRate('__admin__');
-    errEl.style.display='block';
-    errEl.textContent = after.remaining > 0
-      ? 'Incorrect password. ' + after.remaining + ' attempt' + (after.remaining !== 1 ? 's' : '') + ' remaining.'
-      : '🔒 Too many failed attempts. Try again in ' + formatRetry(after.retryInMs) + '.';
-  }
+  const say = h => { errEl.style.display = 'block'; const t = document.createElement('div'); t.innerHTML = h; errEl.textContent = t.textContent; };
+  if (!pw) { say('Enter the admin password.'); return; }
+  await _authRun(null, async () => {
+    say('Checking…');
+    const d = await _authAsk('admin', { pw }); if (!d.ok) { say(_authMsg(d)); return; }
+    document.getElementById('admin-pw-input').value = '';
+    try { localStorage.setItem('imsAdminDevice', '1'); localStorage.removeItem('imsAdminPw'); } catch (e) {} adminLoggedIn = true;
+    if (currentUser) { try { await window._adminGrantMe(true); } catch (e) { console.warn('admin grant failed', e); } }
+    if (window.revealAdminEntry) revealAdminEntry(); errEl.style.display = 'none'; renderAdmin();
+  });
 };
 
 // ── Admin search: show every card (across all tabs) that matches ──
@@ -26109,14 +26038,24 @@ window.setEditLock = async function(locked) {
 };
 
 window.changeAdminPw = async function() {
-  const pw=document.getElementById('new-admin-pw').value.trim();
-  const msg=document.getElementById('pw-change-msg');
-  if(!pw||pw.length<PW_MIN_LENGTH){msg.innerHTML='<div class="alert alert-error">Min ' + PW_MIN_LENGTH + ' characters.</div>';return;}
-  await dbSet('settings','adminPassword',{value:pw});
-  localStorage.setItem('imsAdminPw',pw);
-  document.getElementById('new-admin-pw').value='';
-  msg.innerHTML='<div class="alert alert-success">✔ Password updated!</div>';
-  setTimeout(()=>msg.innerHTML='',3000);
+  const g = id => document.getElementById(id), pw = g('new-admin-pw').value.trim(), cur = g('cur-admin-pw').value, msg = g('pw-change-msg');
+  if (!cur) { msg.innerHTML = '<div class="alert alert-error">Enter the current password.</div>'; return; }
+  if (!pw || pw.length < PW_MIN_LENGTH) { msg.innerHTML = '<div class="alert alert-error">Min ' + PW_MIN_LENGTH + ' characters.</div>'; return; }
+  await _authRun(msg, async () => {
+    const d = await _authAsk('adminpw', { cur, pw }); if (!d.ok) { msg.innerHTML = _authMsg(d, 'Current password is incorrect'); return; }
+    g('new-admin-pw').value = g('cur-admin-pw').value = '';
+    msg.innerHTML = '<div class="alert alert-success">✔ Password updated!</div>'; setTimeout(() => msg.innerHTML = '', 3000);
+  });
+};
+// Moves everybody's saved password out of the open database. Only needs doing once; pressing it again does nothing.
+window.movePasswords = async function() {
+  const msg = document.getElementById('pw-move-msg'), admin = await _askAdminPw('To move everyone\'s passwords to the safe place.'); if (!admin) return;
+  await _authRun(msg, async () => {
+    msg.innerHTML = '<div class="alert alert-info">⏳ Moving them. This can take a minute, keep this page open.</div>';
+    const d = await _authAsk('move', { admin });
+    msg.innerHTML = !d.ok ? _authMsg(d, 'Incorrect admin password') : d.already ? '<div class="alert alert-success">✔ Already done. Nothing left to move.</div>'
+      : d.left ? `<div class="alert alert-warning">${d.left} still to move. Press it again.</div>` : `<div class="alert alert-success">✔ Done. ${d.moved} passwords moved${d.backups ? `, ${d.backups} cleared out of old backups` : ''}. ${d.none} accounts don't have one.</div>`;
+  });
 };
 
 window.importAllSeason6 = async function() {
@@ -26166,15 +26105,6 @@ window.importAllSeason6 = async function() {
   msg.innerHTML = `<div class="alert alert-${errors.length ? 'warning' : 'success'}">✔ Done — ${done} imported, ${skipped} already existed.${errors.length ? ' Errors: ' + errors.join(', ') : ''}</div>`;
 };
 
-window.saveAnthropicKey = async function() {
-  const key = document.getElementById('anthropic-key-input').value.trim();
-  const msg = document.getElementById('anthropic-key-msg');
-  if (!key) { msg.innerHTML = '<div class="alert alert-error">Enter a key.</div>'; return; }
-  await dbSet('settings', 'anthropicKey', { value: key });
-  document.getElementById('anthropic-key-input').value = '';
-  msg.innerHTML = '<div class="alert alert-success">✔ API key saved.</div>';
-  setTimeout(() => msg.innerHTML = '', 3000);
-};
 
 // ===== START A NEW SEASON =====
 // One button. In order: pay what's owed → save the whole season → read it back and check it → only then wipe and reset.
@@ -32765,7 +32695,7 @@ window.acmUndo = async function(btn) {
     // Exact restore of a doc: write the saved fields and blank any field the merge added.
     const put = async (c, id, data) => { const cur = await dbGet(c, id).catch(() => null);
       if (!data) { if (cur) await dbDelete(c, id); return; }
-      const up = { ...data }; if (cur) Object.keys(cur).forEach(k => { if (k !== 'id' && !(k in data)) up[k] = null; }); await dbSet(c, id, up); };
+      const up = { ...data }; if (cur) Object.keys(cur).forEach(k => { if (k !== 'id' && k !== 'passwordHash' && !(k in data)) up[k] = null; }); await dbSet(c, id, up); };
     const putSnap = (ts, id, v) => { if (v) ts[id] = v; else delete ts[id]; };
     for (const r of B.races || []) { const cur = await dbGet('races', r.id); if (!cur) continue; const ts = cur.teamSnapshots || {};
       putSnap(ts, B.keepId, r.k); putSnap(ts, B.dupId, r.d); await dbSet('races', r.id, { teamSnapshots: ts }); }
@@ -32842,7 +32772,7 @@ window.acmMerge = async function(btn) {
       for (const c of ['wordleScores', 'qualiGuesses', 'stewardVotes']) games[c] = { k: await g(c, sid(c, K.userId)), d: await g(c, sid(c, D.userId)) };
       const strip = t => { const { id, ...r } = t; return r; };
       await dbSet('mergeBackups', 'm' + Date.now(), { at: Date.now(), keepId: K.id, dupId: D.id, keepName: K.playerName || '', dupName: D.playerName || '',
-        keep: strip(await _teamLive(K)), dup: strip(await _teamLive(D)), coinsK: await g('coins', K.userId), coinsD: await g('coins', D.userId), games,
+        keep: strip(K), dup: strip(D), coinsK: await g('coins', K.userId), coinsD: await g('coins', D.userId), games,
         races: P.moveRaces.map(r => ({ id: r.id, k: r.teamSnapshots[K.id] || null, d: r.teamSnapshots[D.id] || null })),
         arch: P.arch.map(a => ({ id: a.id, rs: (a.races || []).map((r, i) => r.teamSnapshots && r.teamSnapshots[D.id] ? { i, k: r.teamSnapshots[K.id] || null, d: r.teamSnapshots[D.id] } : null).filter(Boolean) })),
         bets: P.bets.map(b => b.id), transfers: P.transfers.map(t => ({ id: t.id, userId: t.userId || null, teamId: t.teamId || null })),
@@ -39777,7 +39707,7 @@ async function _ckPackGuard() { document.querySelectorAll('#toast-stack .toast')
   try { const sd = await dbGet('settings', 'ckSpecials'); if (JSON.stringify((sd && sd.value && sd.value.list) || []) !== window._ckSpSig) window._ckPoolC = null; } catch (e) {} return true; }
 // New-version check. APP_BUILD is stamped on every commit (git pre-commit hook). Any device running a newer build records it in
 // settings/appBuild; a device whose own build is older than that number knows it's out of date. Only a real newer build can trigger it.
-const APP_BUILD = 1798821655;
+const APP_BUILD = 1798835258;
 window._appUpd = window._appUpd || { pending: false };
 async function _appVerCheck() { try { const d = await dbGet('settings', 'appBuild'), live = +((d && d.value) || 0);
     if (APP_BUILD > live) { await dbSet('settings', 'appBuild', { value: APP_BUILD }); return; }
