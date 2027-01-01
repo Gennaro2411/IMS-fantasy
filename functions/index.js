@@ -27,7 +27,7 @@ function clean(v) {
   if (typeof v !== 'object') return v;
   if (Array.isArray(v)) return v.map(clean);
   if (v instanceof admin.firestore.Timestamp || v instanceof admin.firestore.DocumentReference || v instanceof admin.firestore.GeoPoint || Buffer.isBuffer(v)) return null;
-  const o = {}; for (const k of Object.keys(v)) o[k] = clean(v[k]); return o;
+  const o = {}; for (const k of Object.keys(v)) if (k !== 'passwordHash') o[k] = clean(v[k]); return o;   // these files are public: never put passwords in them
 }
 const toObj = d => Object.assign({ id: d.id }, clean(d.data()));
 const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
@@ -55,8 +55,9 @@ exports.imsSnapshot = onSchedule({ schedule: 'every 1 minutes', region: 'europe-
     meta.cors = 1;
   }
   const now = Date.now();
-  if (now - (meta.full || 0) > FULL_EVERY || COLS.some(c => !meta.v[c])) {
+  if (!meta.nopw || now - (meta.full || 0) > FULL_EVERY || COLS.some(c => !meta.v[c])) {
     for (const c of COLS) meta.v[c] = await putCol(c, (await readCol(c)).map(toObj));
+    meta.nopw = 1;     // the old copies that still had passwords have been written over
     meta.full = now;   // the queue is left alone: next run re-applies anything changed meanwhile
   } else {
     const q = await db.collection('_snapQ').limit(1000).get();

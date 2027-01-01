@@ -9658,6 +9658,14 @@ function loginReset() {
   showLoginStep('username');
 }
 
+// The public copies of the teams don't carry passwords, so anything that checks one reads the team itself from the database.
+// Throws if it can't be read: a failed read must never look like an account with no password yet.
+async function _teamLive(team) {
+  dbGet._lastFailed = false;
+  const d = await dbGet('teams', team.id);
+  if (!d) { dbGet.readFailed(); throw new Error('Could not read that account'); }
+  return { ...team, ...d, passwordHash: d.passwordHash || null };
+}
 window.loginCheckUsername = async function() {
   const username = document.getElementById('login-username').value.trim();
   const msg = document.getElementById('login-msg-username');
@@ -9670,7 +9678,11 @@ window.loginCheckUsername = async function() {
     msg.innerHTML='<div class="alert alert-error">❌ Could not connect. Check your internet and try again.</div>';
     return;
   }
-  const team = teams.find(t => t.playerName.toLowerCase() === username.toLowerCase());
+  let team = teams.find(t => t.playerName.toLowerCase() === username.toLowerCase());
+  if (team) try { team = await _teamLive(team); } catch(e) {
+    msg.innerHTML='<div class="alert alert-error">❌ Could not connect. Check your internet and try again.</div>';
+    return;
+  }
   if (!team) {
     _loginTeamDoc = null;
     document.getElementById('login-name-display').textContent = username;
@@ -11125,13 +11137,14 @@ window.saveSettingsProfile = async function() {
 };
 window.settingsChangePw = async function() {
   const msg = document.getElementById('set-pw-msg');
-  const team = window._settingsTeam;
+  let team = window._settingsTeam;
   if (!team) { msg.innerHTML = '<div class="alert alert-error">No team found for your account.</div>'; return; }
   const cur = document.getElementById('set-pw-current').value;
   const nw = document.getElementById('set-pw-new').value;
   const cf = document.getElementById('set-pw-confirm').value;
   if (!nw || nw.length < PW_MIN_LENGTH) { msg.innerHTML = '<div class="alert alert-error">New password must be at least ' + PW_MIN_LENGTH + ' characters.</div>'; return; }
   if (nw !== cf) { msg.innerHTML = '<div class="alert alert-error">New passwords do not match.</div>'; return; }
+  try { team = await _teamLive(team); } catch(e) { msg.innerHTML = '<div class="alert alert-error">Could not connect. Check your internet and try again.</div>'; return; }
   if (team.passwordHash) {
     // Same 5-per-15-min limit on verifying the current password, keyed separately from login
     const pwIdentity = '__pwchange__' + (team.playerName || team.id || '');
@@ -32829,7 +32842,7 @@ window.acmMerge = async function(btn) {
       for (const c of ['wordleScores', 'qualiGuesses', 'stewardVotes']) games[c] = { k: await g(c, sid(c, K.userId)), d: await g(c, sid(c, D.userId)) };
       const strip = t => { const { id, ...r } = t; return r; };
       await dbSet('mergeBackups', 'm' + Date.now(), { at: Date.now(), keepId: K.id, dupId: D.id, keepName: K.playerName || '', dupName: D.playerName || '',
-        keep: strip(K), dup: strip(D), coinsK: await g('coins', K.userId), coinsD: await g('coins', D.userId), games,
+        keep: strip(await _teamLive(K)), dup: strip(await _teamLive(D)), coinsK: await g('coins', K.userId), coinsD: await g('coins', D.userId), games,
         races: P.moveRaces.map(r => ({ id: r.id, k: r.teamSnapshots[K.id] || null, d: r.teamSnapshots[D.id] || null })),
         arch: P.arch.map(a => ({ id: a.id, rs: (a.races || []).map((r, i) => r.teamSnapshots && r.teamSnapshots[D.id] ? { i, k: r.teamSnapshots[K.id] || null, d: r.teamSnapshots[D.id] } : null).filter(Boolean) })),
         bets: P.bets.map(b => b.id), transfers: P.transfers.map(t => ({ id: t.id, userId: t.userId || null, teamId: t.teamId || null })),
@@ -39764,7 +39777,7 @@ async function _ckPackGuard() { document.querySelectorAll('#toast-stack .toast')
   try { const sd = await dbGet('settings', 'ckSpecials'); if (JSON.stringify((sd && sd.value && sd.value.list) || []) !== window._ckSpSig) window._ckPoolC = null; } catch (e) {} return true; }
 // New-version check. APP_BUILD is stamped on every commit (git pre-commit hook). Any device running a newer build records it in
 // settings/appBuild; a device whose own build is older than that number knows it's out of date. Only a real newer build can trigger it.
-const APP_BUILD = 1797267353;
+const APP_BUILD = 1798821655;
 window._appUpd = window._appUpd || { pending: false };
 async function _appVerCheck() { try { const d = await dbGet('settings', 'appBuild'), live = +((d && d.value) || 0);
     if (APP_BUILD > live) { await dbSet('settings', 'appBuild', { value: APP_BUILD }); return; }
